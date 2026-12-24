@@ -1,0 +1,82 @@
+{
+  "name": "@bugtrack/rrweb",
+  "version": "2.48.2",
+  "description": "record and replay the web",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/rrweb-io/rrweb.git"
+  },
+  "keywords": [
+    "rrweb"
+  ],
+  "main": "./dist/rrweb.umd.cjs",
+  "module": "./dist/rrweb.js",
+  "unpkg": "./dist/rrweb.umd.cjs",
+  "typings": "dist/rrweb.d.ts",
+  "typesVersions": {
+    "<3.9": {
+      "canvas-manager": [
+        "dist/ts3.8/canvas-manager.d.ts"
+      ],
+      "dist/rrweb.d.ts": [
+        "dist/ts3.8/rrweb.d.ts"
+      ],
+      "dist/canvas-manager.d.ts": [
+        "dist/ts3.8/canvas-manager.d.ts"
+      ]
+    },
+    "*": {
+      "canvas-manager": [
+        "dist/canvas-manager.d.ts"
+      ]
+    }
+  },
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/rrweb.d.ts",
+        "default": "./dist/rrweb.js"
+      },
+      "require": {
+        "types": "./dist/rrweb.d.cts",
+        "default": "./dist/rrweb.cjs"
+      }
+    },
+    "./canvas-manager": {
+      "import": {
+        "types": "./dist/canvas-manager.d.ts",
+        "default": "./dist/canvas-manager.js"
+      },
+      "require": {
+        "types": "./dist/canvas-manager.d.cts",
+        "default": "./dist/canvas-manager.cjs"
+      }
+    },
+    "./dist/style.css": "./dist/style.css"
+  },
+  "files": [
+    "dist",
+    "package.json"
+  ],
+  "sideEffects": false,
+  "author": "yanzhen@smartx.com",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/rrweb-io/rrweb/issues"
+  },
+  "homepage": "https://github.com/rrweb-io/rrweb#readme",
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@bugtrack/rrdom": "2.48.2",
+    "@bugtrack/rrweb-snapshot": "2.48.2",
+    "@bugtrack/rrweb-types": "2.48.2",
+    "@types/css-font-loading-module": "0.0.7",
+    "@xstate/fsm": "^1.4.0",
+    "base64-arraybuffer": "^1.0.1",
+    "fflate": "^0.4.9",
+    "mitt": "^3.0.0"
+  }
+}

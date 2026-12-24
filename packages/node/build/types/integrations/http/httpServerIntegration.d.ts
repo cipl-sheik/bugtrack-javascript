@@ -1,0 +1,66 @@
+import type { RequestOptions } from 'node:http';
+import type { Integration } from '@bugtrack/core';
+import type { HttpIncomingMessage } from '@bugtrack/core/server';
+import { recordRequestSession } from '@bugtrack/core/server';
+export { recordRequestSession };
+interface WeakRefImpl<T> {
+    deref(): T | undefined;
+}
+type StartSpanCallback = (next: () => boolean) => boolean;
+type RequestWithOptionalStartSpanCallback = HttpIncomingMessage & {
+    _startSpanCallback?: WeakRefImpl<StartSpanCallback>;
+};
+export interface HttpServerIntegrationOptions {
+    /**
+     * Whether the integration should create [Sessions](https://docs.bugtrack.io/product/releases/health/#sessions) for incoming requests to track the health and crash-free rate of your releases in BugTrack.
+     * Read more about Release Health: https://docs.bugtrack.io/product/releases/health/
+     *
+     * Defaults to `true`.
+     */
+    sessions?: boolean;
+    /**
+     * Number of milliseconds until sessions tracked with `sessions` will be flushed as a session aggregate.
+     *
+     * Defaults to `60000` (60s).
+     */
+    sessionFlushingDelayMS?: number;
+    /**
+     * Do not capture the request body for incoming HTTP requests to URLs where the given callback returns `true`.
+     * This can be useful for long running requests where the body is not needed and we want to avoid capturing it.
+     *
+     * @param url Contains the entire URL, including query string (if any), protocol, host, etc. of the incoming request.
+     * @param request The incoming request, a `node:http` `IncomingMessage`. Use `request.url`, `request.method`,
+     * `request.headers`, etc. The `RequestOptions` part of the type is deprecated and will be removed in v12. Its
+     * fields that `IncomingMessage` does not have (such as `path` or `hostname`) are always `undefined`.
+     */
+    ignoreRequestBody?: (url: string, request: RequestOptions & HttpIncomingMessage) => boolean;
+    /**
+     * Controls the maximum size of incoming HTTP request bodies attached to events.
+     *
+     * Available options:
+     * - 'none': No request bodies will be attached
+     * - 'small': Request bodies up to 1,000 bytes will be attached
+     * - 'medium': Request bodies up to 10,000 bytes will be attached (default)
+     * - 'always': Request bodies will always be attached
+     *
+     * Note that even with 'always' setting, bodies exceeding 1MB will never be attached
+     * for performance and security reasons.
+     *
+     * @default 'medium'
+     */
+    maxRequestBodySize?: 'none' | 'small' | 'medium' | 'always';
+}
+/**
+ * Add a callback to the request object that will be called when the request is started.
+ * The callback will receive the next function to continue processing the request.
+ */
+export declare function addStartSpanCallback(request: RequestWithOptionalStartSpanCallback, callback: StartSpanCallback): void;
+/**
+ * Keeps each incoming request to a `node:http` server (or the compat API of `node:http2`) in its own scope, and
+ * continues traces from incoming headers. `httpServerSpansIntegration` adds the spans.
+ */
+export declare const httpServerIntegration: (options?: HttpServerIntegrationOptions) => Integration & {
+    name: 'Http.Server';
+    setupOnce: () => void;
+};
+//# sourceMappingURL=httpServerIntegration.d.ts.map

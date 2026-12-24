@@ -1,0 +1,2 @@
+const u=/\{\{([A-Za-z0-9._]+)\}\}/g;function c(r,n,t){const o=r.find(i=>i.ops.includes(n));if(o)for(const i of o.templates){const e=p(i,t);if(e!==void 0)return e}}function p(r,n){let t=!0;const o=r.replace(u,(i,e)=>{const f=n[e];return s(f)?a(f):(t=!1,"")});return t?o:void 0}function s(r){return typeof r=="string"||typeof r=="boolean"||typeof r=="number"||typeof r=="bigint"||Array.isArray(r)}function a(r){return Array.isArray(r)?r.filter(n=>n!=null).map(a).join(", "):s(r)?String(r):""}export{c as r};
+//# sourceMappingURL=conventions.CGPLUjdD.mjs.map

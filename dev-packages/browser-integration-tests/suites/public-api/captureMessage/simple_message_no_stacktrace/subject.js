@@ -1,0 +1,1 @@
+BugTrack.captureMessage('foo');

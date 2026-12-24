@@ -1,0 +1,24 @@
+[
+  {
+    "id": "123456",
+    "email": "test.user@bugtrack.io",
+    "name": "test.user@bugtrack.io",
+    "user": {
+      "id": "123456",
+      "name": "test.user@bugtrack.io",
+      "username": "ABCDEF",
+      "email": "test.user@bugtrack.io",
+      "isActive": true
+    },
+    "role": "member",
+    "roleName": "Member",
+    "orgRole": "member",
+    "pending": false,
+    "expired": false,
+    "dateCreated": "2021-09-24T13:30:02.620935Z",
+    "inviteStatus": "approved",
+    "inviterName": null,
+    "orgRolesFromTeams": [],
+    "projects": ["feedback", "javascript", "bugtrack", "bugtrack-tests-acceptance~~"]
+  }
+]

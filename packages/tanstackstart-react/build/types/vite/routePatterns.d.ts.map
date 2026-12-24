@@ -1,0 +1,1 @@
+{"version":3,"file":"routePatterns.d.ts","sources":["../../../src/vite/routePatterns.ts"],"names":[],"mappings":"AAGA,OAAO,KAAK,EAAE,MAAM,EAAE,MAAM,MAAM,CAAC;AAInC;;;;;;GAMG;AACH,wBAAgB,sBAAsB,IAAI,MAAM,CA4C/C;AAED;;;;GAIG;AACH,wBAAgB,iBAAiB,CAAC,IAAI,EAAE,MAAM,GAAG,MAAM,GAAG,SAAS,CAkBlE;AAED;;;;;;GAMG;AACH,wBAAgB,oBAAoB,CAAC,OAAO,EAAE,MAAM,GAAG,MAAM,EAAE,CAgB9D"}

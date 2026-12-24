@@ -1,0 +1,1 @@
+{"version":3,"file":"serverRoute.d.ts","sources":["../../../src/server-common/serverRoute.ts"],"names":[],"mappings":"AAiBA,OAAO,KAAK,EAAE,YAAY,EAAE,MAAM,eAAe,CAAC;AAKlD;;;;;;;;;;;;;;;;;;;;;GAqBG;AACH,wBAAgB,2BAA2B,CAAC,CAAC,SAAS,YAAY,EAChE,oBAAoB,EAAE,CAAC,OAAO,EAAE,CAAC,KAAK,OAAO,CAAC,QAAQ,CAAC,GACtD,CAAC,YAAY,EAAE,CAAC,KAAK,OAAO,CAAC,QAAQ,CAAC,CA6CxC"}

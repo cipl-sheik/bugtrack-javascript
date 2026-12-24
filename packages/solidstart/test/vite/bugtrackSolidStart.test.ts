@@ -1,0 +1,246 @@
+// @vitest-environment node
+// Build-time plugin code, no DOM. `vite`'s runtime exports pull in esbuild, which cannot run under
+// jsdom's `TextEncoder`.
+import type { EnvironmentOptions, Plugin, UserConfig } from 'vite';
+import { mergeConfig } from 'vite';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { bugtrackSolidStart } from '../../src/vite/bugtrackSolidStart';
+
+// Without a configured name, the real function falls back to the git SHA of this repository.
+vi.mock('@bugtrack/bundler-plugins/core', async importOriginal => ({
+  ...(await importOriginal<Record<string, unknown>>()),
+  resolveReleaseName: (name?: string) => name,
+}));
+
+vi.spyOn(console, 'log').mockImplementation(() => {
+  /* noop */
+});
+vi.spyOn(console, 'warn').mockImplementation(() => {
+  /* noop */
+});
+
+type ViteConfigWithNitro = UserConfig & { nitro?: Record<string, unknown> };
+
+/** Invokes a plugin's `config` hook the way Vite does, returning the partial config it contributes. */
+function callConfigHook(plugin: Plugin, config: ViteConfigWithNitro = {}): ViteConfigWithNitro | undefined {
+  const hook = plugin.config;
+  const handler = typeof hook === 'function' ? hook : hook?.handler;
+  return handler?.call({} as never, config as UserConfig, {
+    command: 'build',
+    mode: 'production',
+  }) as ViteConfigWithNitro | undefined;
+}
+
+function getNitroPlugin(plugins: Plugin[]): Plugin {
+  const plugin = plugins.find(p => p.name === 'bugtrack-solidstart-nitro');
+  if (!plugin) {
+    throw new Error('Expected a `bugtrack-solidstart-nitro` plugin');
+  }
+  return plugin;
+}
+
+const originalNodeEnv = process.env.NODE_ENV;
+
+beforeEach(() => {
+  process.env.NODE_ENV = 'production';
+});
+
+afterEach(() => {
+  process.env.NODE_ENV = originalNodeEnv;
+  vi.clearAllMocks();
+});
+
+describe('bugtrackSolidStart()', () => {
+  it('returns the nitro, orchestrion and source maps plugins', () => {
+    const names = bugtrackSolidStart({ org: 'org', project: 'project', authToken: 'token' }).map(plugin => plugin.name);
+
+    expect(names).toEqual([
+      'bugtrack-solidstart-nitro',
+      'bugtrack-nitro',
+      'bugtrack-nitro-skip-environments',
+      'bugtrack-solidstart-server-entry',
+      // `bugtrackOrchestrionPlugin` spreads the upstream code-transformer plugin, which brings its name.
+      'code-transformer',
+      'bugtrack-solidstart-update-source-map-setting',
+      'bugtrack-vite-plugin',
+      'bugtrack-vite-module-versions',
+      'bugtrack-vite-upload-staging',
+    ]);
+  });
+
+  it('returns an inert orchestrion plugin when build-time instrumentation is disabled', () => {
+    const names = bugtrackSolidStart({ buildTimeInstrumentation: false }).map(plugin => plugin.name);
+
+    expect(names).toContain('bugtrack-orchestrion-disabled');
+    expect(names).not.toContain('code-transformer');
+  });
+
+  it.each([{ upload: false }, { injectDebugIds: false }])('keeps the source maps plugins with %j', sourcemaps => {
+    const names = bugtrackSolidStart({ sourcemaps }).map(plugin => plugin.name);
+
+    expect(names).toContain('bugtrack-solidstart-update-source-map-setting');
+  });
+
+  it("leaves Nitro's source maps alone and only adds the bundler plugin for module versions when source maps are disabled", () => {
+    const names = bugtrackSolidStart({ sourcemaps: { disable: true } }).map(plugin => plugin.name);
+
+    expect(names).toEqual([
+      'bugtrack-solidstart-nitro',
+      'bugtrack-nitro',
+      'bugtrack-solidstart-server-entry',
+      'code-transformer',
+      'bugtrack-vite-plugin',
+      'bugtrack-vite-module-versions',
+      'bugtrack-vite-upload-staging',
+    ]);
+  });
+
+  // `'disable-upload'` still injects debug IDs, so the plugins have to run; the bundler plugin
+  // suppresses just the upload.
+  it('keeps the source maps plugins when only the upload is disabled', () => {
+    const names = bugtrackSolidStart({ sourcemaps: { disable: 'disable-upload' } }).map(plugin => plugin.name);
+
+    expect(names).toContain('bugtrack-vite-plugin');
+    expect(names).toContain('bugtrack-solidstart-update-source-map-setting');
+  });
+
+  it('only returns the nitro and server entry plugins in development', () => {
+    process.env.NODE_ENV = 'development';
+
+    const names = bugtrackSolidStart({ org: 'org', project: 'project' }).map(plugin => plugin.name);
+
+    expect(names).toEqual([
+      'bugtrack-solidstart-nitro',
+      'bugtrack-nitro',
+      'bugtrack-nitro-skip-environments',
+      'bugtrack-solidstart-server-entry',
+    ]);
+  });
+
+  describe('the release', () => {
+    function callReleaseDefineHook(name: string, consumer: 'client' | 'server'): EnvironmentOptions | undefined {
+      const plugin = bugtrackSolidStart({ release: { name: 'my-release' } }).find(
+        p => p.name === 'bugtrack-solidstart-release',
+      );
+      const hook = plugin?.configEnvironment;
+      const handler = typeof hook === 'function' ? hook : hook?.handler;
+      return handler?.call({} as never, name, { consumer }, { command: 'build', mode: 'production' } as never) as
+        | EnvironmentOptions
+        | undefined;
+    }
+
+    it('registers the Nitro middleware that adds the release to the pages', () => {
+      const nitro = callConfigHook(getNitroPlugin(bugtrackSolidStart({ release: { name: 'my-release' } })))?.nitro;
+
+      expect(nitro?.handlers).toEqual([
+        { route: '/**', middleware: true, handler: expect.stringMatching(/\/nitro\/releaseMiddleware\.[jt]s$/) },
+      ]);
+    });
+
+    it('defines the release for the server environments, but not the client', () => {
+      expect(callReleaseDefineHook('nitro', 'server')).toEqual({
+        define: { __BUGTRACK_SOLIDSTART_RELEASE__: '"my-release"' },
+      });
+      expect(callReleaseDefineHook('client', 'client')).toBeUndefined();
+    });
+
+    it('does not add the release to the pages when `release.inject` is false', () => {
+      const plugins = bugtrackSolidStart({ release: { name: 'my-release', inject: false } });
+
+      expect(plugins.map(plugin => plugin.name)).not.toContain('bugtrack-solidstart-release');
+      expect(callConfigHook(getNitroPlugin(plugins))?.nitro?.handlers).toBeUndefined();
+    });
+  });
+
+  describe('the server entry plugin', () => {
+    function callConfigEnvironmentHook(name: string, config: EnvironmentOptions): EnvironmentOptions | undefined {
+      const plugin = bugtrackSolidStart().find(p => p.name === 'bugtrack-solidstart-server-entry');
+      const hook = plugin?.configEnvironment;
+      const handler = typeof hook === 'function' ? hook : hook?.handler;
+      return handler?.call({} as never, name, config, { command: 'build', mode: 'production' } as never) as
+        | EnvironmentOptions
+        | undefined;
+    }
+
+    // `@bugtrack/solidstart`'s root server entry re-exports the deprecated `withBugTrack`, which would pull
+    // the build-time bundler plugins into the server bundle.
+    it('adds the runtime export condition to server environments', () => {
+      const config: EnvironmentOptions = { resolve: { conditions: ['solid', 'node'] } };
+
+      const merged = mergeConfig(config, callConfigEnvironmentHook('nitro', config) ?? {});
+
+      expect(merged.resolve?.conditions).toEqual(['solid', 'node', 'bugtrack-solidstart-runtime']);
+    });
+
+    it('leaves the client environment alone', () => {
+      expect(callConfigEnvironmentHook('client', { resolve: { conditions: ['browser'] } })).toBeUndefined();
+      expect(
+        callConfigEnvironmentHook('custom', { consumer: 'client', resolve: { conditions: ['browser'] } }),
+      ).toBeUndefined();
+    });
+
+    // Contributing conditions when none are set would replace Vite's defaults instead of extending them.
+    it('leaves environments without explicit conditions alone', () => {
+      expect(callConfigEnvironmentHook('ssr', {})).toBeUndefined();
+    });
+  });
+
+  describe('the nitro plugin', () => {
+    // Without this, placing `bugtrackSolidStart()` after `nitro()` would contribute the config too
+    // late and it would be silently ignored.
+    it("is enforced as 'pre' so it runs before nitro's own config hook", () => {
+      const plugin = getNitroPlugin(bugtrackSolidStart());
+
+      expect(plugin.enforce).toBe('pre');
+    });
+
+    it('leaves setting up BugTrack on Nitro to the shared Nitro module', () => {
+      const plugins = bugtrackSolidStart();
+
+      expect(plugins.find(p => p.name === 'bugtrack-nitro')).toMatchObject({ nitro: { name: 'bugtrack' } });
+      expect(callConfigHook(getNitroPlugin(plugins))?.nitro).toEqual({});
+    });
+
+    it("serves the managed tunnel under Vite's `base` in the browser and on the server", () => {
+      const contributed = callConfigHook(getNitroPlugin(bugtrackSolidStart()), { base: '/app/' });
+
+      expect(contributed?.define).toEqual({ __BUGTRACK_SOLIDSTART_TUNNEL_BASE_PATH__: '"/app"' });
+      expect(contributed?.nitro?.runtimeConfig).toEqual({ app: { baseURL: '/app/' } });
+    });
+
+    it.each([
+      ['Nitro `baseURL`', { baseURL: '/nitro/' }],
+      ['runtime config `app.baseURL`', { runtimeConfig: { app: { baseURL: '/nitro/' } } }],
+    ])("keeps the user's %s and gives it to the browser SDK", (_name, nitro) => {
+      const contributed = callConfigHook(getNitroPlugin(bugtrackSolidStart()), { base: '/app/', nitro });
+
+      expect(contributed?.nitro?.runtimeConfig).toBeUndefined();
+      expect(contributed?.define).toEqual({ __BUGTRACK_SOLIDSTART_TUNNEL_BASE_PATH__: '"/nitro"' });
+    });
+
+    it("leaves the server on Nitro's `baseURL` when the app has no base path", () => {
+      const contributed = callConfigHook(getNitroPlugin(bugtrackSolidStart()), { base: '/' });
+
+      expect(contributed?.define).toEqual({ __BUGTRACK_SOLIDSTART_TUNNEL_BASE_PATH__: '""' });
+      expect(contributed?.nitro?.runtimeConfig).toBeUndefined();
+    });
+
+    // Vite concatenates arrays when merging a `config` return value, so echoing the user's own
+    // entries back duplicates every one of them.
+    it("does not duplicate the user's nitro arrays once Vite merges the result", () => {
+      const userConfig: ViteConfigWithNitro = {
+        nitro: { handlers: [{ route: '/user', handler: './server/user.ts' }] },
+      };
+
+      const merged = mergeConfig(
+        userConfig,
+        callConfigHook(getNitroPlugin(bugtrackSolidStart({ release: { name: 'my-release' } })), userConfig) ?? {},
+      );
+
+      expect((merged as ViteConfigWithNitro).nitro?.handlers).toEqual([
+        { route: '/user', handler: './server/user.ts' },
+        expect.objectContaining({ route: '/**', middleware: true }),
+      ]);
+    });
+  });
+});

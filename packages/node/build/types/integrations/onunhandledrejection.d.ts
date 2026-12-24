@@ -1,0 +1,28 @@
+import type { Client } from '@bugtrack/core';
+type UnhandledRejectionMode = 'none' | 'warn' | 'strict';
+type IgnoreMatcher = {
+    name?: string | RegExp;
+    message?: string | RegExp;
+};
+interface OnUnhandledRejectionOptions {
+    /**
+     * Option deciding what to do after capturing unhandledRejection,
+     * that mimicks behavior of node's --unhandled-rejection flag.
+     */
+    mode: UnhandledRejectionMode;
+    /** Rejection Errors to ignore (don't capture or warn). */
+    ignore?: IgnoreMatcher[];
+}
+/**
+ * Captures unhandled promise rejections. Use `mode` to choose between only reporting them (`'warn'`, the default),
+ * also exiting the process (`'strict'`), or neither (`'none'`).
+ *
+ * Without this integration, unhandled promise rejections are not captured, so only remove it if you really need to.
+ */
+export declare const onUnhandledRejectionIntegration: (options?: Partial<OnUnhandledRejectionOptions> | undefined) => import("@bugtrack/core").Integration & {
+    name: string;
+};
+/** Core handler */
+export declare function makeUnhandledPromiseHandler(client: Client, options: OnUnhandledRejectionOptions): (reason: unknown, promise: unknown) => void;
+export {};
+//# sourceMappingURL=onunhandledrejection.d.ts.map

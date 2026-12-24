@@ -1,0 +1,10 @@
+// src/debug_build.ts
+/**
+* This serves as a build time flag that will be true by default, but false in non-debug builds or if users replace `__BUGTRACK_DEBUG__` in their generated code.
+*
+* ATTENTION: This constant must never cross package boundaries (i.e. be exported) to guarantee that it can be used for tree shaking.
+*/
+const DEBUG_BUILD = typeof __BUGTRACK_DEBUG__ === "undefined" || __BUGTRACK_DEBUG__;
+exports.DEBUG_BUILD = DEBUG_BUILD;
+
+//# sourceMappingURL=debug_build.js.map

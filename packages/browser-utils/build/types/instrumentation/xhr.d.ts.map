@@ -1,0 +1,1 @@
+{"version":3,"file":"xhr.d.ts","sources":["../../../src/instrumentation/xhr.ts"],"names":[],"mappings":"AACA,OAAO,KAAK,EAAE,cAAc,EAAiC,MAAM,UAAU,CAAC;AAG9E,eAAO,MAAM,qBAAqB,wBAAwB,CAAC;AAI3D;;;;;;;GAOG;AACH,wBAAgB,4BAA4B,CAAC,OAAO,EAAE,CAAC,IAAI,EAAE,cAAc,KAAK,IAAI,GAAG,IAAI,CAI1F;AAED,+BAA+B;AAC/B,wBAAgB,aAAa,IAAI,IAAI,CA2IpC"}

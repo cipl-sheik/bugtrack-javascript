@@ -1,0 +1,43 @@
+{
+  "name": "@bugtrack/node-native-stacktrace",
+  "version": "0.5.1",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "repository": "git://github.com/bugtrack/bugtrack-javascript.git",
+  "homepage": "https://github.com/bugtrack/bugtrack-javascript",
+  "author": "BugTrack",
+  "license": "MIT",
+  "description": "A native Node.js module that can capture JavaScript stack traces from main and worker threads, even with blocked event loops.",
+  "keywords": [
+    "stacktrace",
+    "native",
+    "nodejs",
+    "worker",
+    "bugtrack"
+  ],
+  "scripts": {
+    "install": "node scripts/check-build.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "detect-libc": "^2.0.4",
+    "node-abi": "^3.89.0"
+  },
+  "files": [
+    "lib/",
+    "/module.cc",
+    "/binding.gyp",
+    "package.json",
+    "/scripts/binaries.mjs",
+    "/scripts/check-build.mjs",
+    "/scripts/copy-target.mjs"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "volta": {
+    "node": "24.9.0"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "name": "@bugtrack/conventions",
+  "license": "MIT",
+  "version": "0.39.0",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./attributes": {
+      "import": "./dist/attributes.mjs",
+      "require": "./dist/attributes.cjs"
+    },
+    "./attributes/search": {
+      "import": "./dist/search.mjs",
+      "require": "./dist/search.cjs"
+    },
+    "./metrics": {
+      "import": "./dist/metrics.mjs",
+      "require": "./dist/metrics.cjs"
+    },
+    "./op": {
+      "import": "./dist/op.mjs",
+      "require": "./dist/op.cjs"
+    },
+    "./name": {
+      "import": "./dist/name.mjs",
+      "require": "./dist/name.cjs"
+    },
+    "./description": {
+      "import": "./dist/description.mjs",
+      "require": "./dist/description.cjs"
+    }
+  },
+  "main": "./dist/index.cjs",
+  "types": "./dist/index.d.ts",
+  "devDependencies": {
+    "typescript": "^6.0.3",
+    "unbuild": "^3.6.1"
+  },
+  "sideEffects": false,
+  "engines": {
+    "node": ">=14"
+  },
+  "files": [
+    "dist",
+    "attributes",
+    "attributes.js",
+    "attributes.d.ts",
+    "metrics.js",
+    "metrics.d.ts",
+    "op.js",
+    "op.d.ts",
+    "name.js",
+    "name.d.ts",
+    "description.js",
+    "description.d.ts"
+  ],
+  "private": false
+}

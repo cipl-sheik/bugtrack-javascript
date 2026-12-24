@@ -1,0 +1,23 @@
+import { GLOBAL_OBJ, defineIntegration } from "@bugtrack/core";
+import { isBotUserAgent } from "../isBotUserAgent.js";
+import { startTrackingLongAnimationFrames, startTrackingLongTasks } from "./entries.js";
+// src/performance/longTasks.ts
+const INTEGRATION_NAME = "LongTasks";
+const _longTasksIntegration = ((options = {}) => {
+	const { enableLongTask = true, enableLongAnimationFrame = true } = options;
+	return {
+		name: INTEGRATION_NAME,
+		setup() {
+			if (isBotUserAgent()) return;
+			if (enableLongAnimationFrame && GLOBAL_OBJ.PerformanceObserver && PerformanceObserver.supportedEntryTypes?.includes("long-animation-frame")) startTrackingLongAnimationFrames();
+			else if (enableLongTask) startTrackingLongTasks();
+		}
+	};
+});
+/**
+* Captures long animation frames, or long tasks where those are not supported, as spans on the active span.
+*/
+const longTasksIntegration = defineIntegration(_longTasksIntegration);
+export { longTasksIntegration };
+
+//# sourceMappingURL=longTasks.js.map

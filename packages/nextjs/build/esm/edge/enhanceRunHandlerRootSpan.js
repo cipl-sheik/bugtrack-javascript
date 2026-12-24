@@ -1,0 +1,29 @@
+import { BUGTRACK_SEGMENT_NAME_SOURCE, HTTP_METHOD, HTTP_REQUEST_METHOD } from "@bugtrack/conventions/attributes";
+import { HTTP_SERVER } from "@bugtrack/conventions/op";
+import { ATTR_NEXT_SPAN_NAME } from "../common/nextSpanAttributes.js";
+import { ATTR_NEXT_PAGES_API_ROUTE_TYPE } from "../common/span-attributes-with-logic-attached.js";
+// src/edge/enhanceRunHandlerRootSpan.ts
+/**
+* Normalizes name, op and source for the root span of a pages-router API route on the Edge runtime.
+*
+* We no longer create this transaction ourselves in `wrapApiHandlerWithBugTrack`, so the root span is the
+* Next.js `Node.runHandler` span. Next.js names it `executing api route (pages) /some/route`, which we
+* turn into a proper `${METHOD} ${route}` transaction with the `http.server` op and `route` source.
+*
+* Applied from both `preprocessEvent` (legacy transaction events) and `processSegmentSpan` (streamed spans),
+* mirroring how `enhanceMiddlewareRootSpan` is wired.
+*/
+function enhanceRunHandlerRootSpan(span) {
+	const { attributes } = span;
+	if (attributes["next.span_type"] !== "Node.runHandler") return;
+	const spanName = attributes[ATTR_NEXT_SPAN_NAME];
+	if (typeof spanName !== "string" || !spanName.startsWith("executing api route (pages)")) return;
+	span.setOp(HTTP_SERVER);
+	attributes[BUGTRACK_SEGMENT_NAME_SOURCE] = "route";
+	const path = spanName.replace(ATTR_NEXT_PAGES_API_ROUTE_TYPE, "").trim();
+	const method = attributes[HTTP_REQUEST_METHOD] ?? attributes[HTTP_METHOD];
+	span.setName(`${typeof method === "string" ? method : "GET"} ${path}`);
+}
+export { enhanceRunHandlerRootSpan };
+
+//# sourceMappingURL=enhanceRunHandlerRootSpan.js.map

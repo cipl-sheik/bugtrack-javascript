@@ -1,0 +1,64 @@
+{
+  "name": "@ciplnew/bugtracking",
+  "version": "1.1.0",
+  "description": "BugTrack Node.js SDK",
+  "keywords": [
+    "bug",
+    "bugtrack",
+    "bugtracking",
+    "node",
+    "express",
+    "error-tracking"
+  ],
+  "license": "MIT",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "require": "./index.js",
+      "import": "./index.js"
+    }
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.19.0 <22.0.0 || >=22.12.0 <23.0.0 || >=23.2.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@bugtrack/bundler-plugins": "file:../bundler-plugins",
+    "@bugtrack/conventions": "file:../conventions",
+    "@bugtrack/core": "file:../core",
+    "@bugtrack/node": "file:../node",
+    "@bugtrack/opentelemetry": "file:../opentelemetry",
+    "@bugtrack/server-runtime-injection": "file:../server-runtime-injection",
+    "@bugtrack/server-utils": "file:../server-utils",
+    "@opentelemetry/api": "^1.9.1",
+    "bugtrack": "file:../cli"
+  },
+  "bundleDependencies": [
+    "@bugtrack/bundler-plugins",
+    "@bugtrack/conventions",
+    "@bugtrack/core",
+    "@bugtrack/node",
+    "@bugtrack/opentelemetry",
+    "@bugtrack/server-runtime-injection",
+    "@bugtrack/server-utils",
+    "bugtrack"
+  ],
+  "peerDependencies": {
+    "express": ">=4"
+  },
+  "peerDependenciesMeta": {
+    "express": {
+      "optional": true
+    }
+  }
+}

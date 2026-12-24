@@ -1,0 +1,1 @@
+{"version":3,"file":"vercel-crons.d.ts","sources":["../../../src/integrations/vercel-crons.ts"],"names":[],"mappings":"AACA,OAAO,KAAK,EAAyD,IAAI,EAAE,MAAM,gBAAgB,CAAC;AAkBlG,eAAO,MAAM,mBAAmB,QAAU,CAAC;AAsB3C,KAAK,kBAAkB,GAAG;IACxB;;;;;OAKG;IACH,aAAa,CAAC,EAAE,CAAC,IAAI,EAAE,IAAI,KAAK,OAAO,CAAC;CACzC,CAAC;AAmDF;;;;;;;GAOG;AACH,eAAO,MAAM,sBAAsB;;CAA6D,CAAC"}

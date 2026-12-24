@@ -1,0 +1,21 @@
+import { bugtrackVitePlugin } from "@bugtrack/bundler-plugins/vite";
+import { defineConfig } from "vite";
+import { bugtrackConfig } from "../configs/component-annotation.config.js";
+import react from "@vitejs/plugin-react";
+
+export default defineConfig({
+  build: {
+    minify: false,
+    rollupOptions: {
+      input: "src/app.jsx",
+      // We exclude these to keep the snapshot small
+      external: [/node_modules/],
+      makeAbsoluteExternalsRelative: true,
+      output: {
+        dir: "out/component-annotation",
+        entryFileNames: "[name].js",
+      },
+    },
+  },
+  plugins: [react(), bugtrackVitePlugin(bugtrackConfig)],
+});

@@ -1,0 +1,160 @@
+import { getActiveSpan, getRootSpan, isBrowser } from "@bugtrack/core";
+import { BROWSER_WEB_VITAL_INP_INPUT_DELAY, BROWSER_WEB_VITAL_INP_PRESENTATION_DELAY, BROWSER_WEB_VITAL_INP_PROCESSING_DURATION } from "@bugtrack/conventions/attributes";
+import { getComponentName } from "../component-name.js";
+import { htmlTreeAsString } from "../htmlTreeAsString.js";
+import { WINDOW } from "../types.js";
+import { addPerformanceInstrumentationHandler, isPerformanceEventTiming } from "../instrumentation/performanceObserver.js";
+import { createInteractionCache } from "./interactionCache.js";
+// src/web-vitals/inp.ts
+const INTERACTIONS = createInteractionCache({
+	match: (context, entry) => context.interactionId === entry.interactionId,
+	merge: (context, entry) => {
+		context.latency = Math.max(context.latency, entry.duration);
+	},
+	latency: (context) => context.latency
+});
+const FRAMES = createInteractionCache({
+	match: (frame, entry) => Math.abs(entry.startTime + entry.duration - frame.renderTime) <= 8,
+	merge: (frame, entry) => {
+		frame.startTime = Math.min(frame.startTime, entry.startTime);
+		frame.processingStart = Math.min(frame.processingStart, entry.processingStart);
+		frame.processingEnd = Math.max(frame.processingEnd, entry.processingEnd);
+	},
+	latency: (frame) => frame.renderTime - frame.startTime
+});
+/**
+* web-vitals observes INP with this `durationThreshold`, so its attribution only ever sees these.
+*/
+const INP_DURATION_THRESHOLD = 40;
+/** What `htmlTreeAsString` returns when it cannot describe the target. */
+const UNKNOWN_ELEMENT_NAME = "<unknown>";
+const ELEMENT_NAME_TIMESTAMP_MAP = /* @__PURE__ */ new Map();
+const INP_ENTRY_MAP = {
+	click: "click",
+	pointerdown: "click",
+	pointerup: "click",
+	mousedown: "click",
+	mouseup: "click",
+	touchstart: "click",
+	touchend: "click",
+	mouseover: "hover",
+	mouseout: "hover",
+	mouseenter: "hover",
+	mouseleave: "hover",
+	pointerover: "hover",
+	pointerout: "hover",
+	pointerenter: "hover",
+	pointerleave: "hover",
+	dragstart: "drag",
+	dragend: "drag",
+	drag: "drag",
+	dragenter: "drag",
+	dragleave: "drag",
+	dragover: "drag",
+	drop: "drag",
+	keydown: "press",
+	keyup: "press",
+	keypress: "press",
+	input: "press"
+};
+/**
+* Look up the cached interaction context (element name + root span) of the interaction an entry
+* belongs to. Returns undefined if no context was cached for this interaction.
+*/
+function getCachedInteractionContext(entry) {
+	return entry?.interactionId ? INTERACTIONS.get(entry) : void 0;
+}
+/**
+* Register a listener to cache route information for INP interactions.
+*/
+function registerInpInteractionListener() {
+	const interactionEvents = Object.keys(INP_ENTRY_MAP);
+	if (isBrowser()) interactionEvents.forEach((eventType) => {
+		WINDOW.addEventListener(eventType, captureElementFromEvent, {
+			capture: true,
+			passive: true
+		});
+	});
+	/**
+	* Captures the element name from a DOM event and stores it in the ELEMENT_NAME_TIMESTAMP_MAP.
+	*/
+	function captureElementFromEvent(event) {
+		const target = event.target;
+		if (!target) return;
+		const elementName = htmlTreeAsString(target);
+		const timestamp = Math.round(event.timeStamp);
+		if (!elementName || elementName === "<unknown>") return;
+		if (ELEMENT_NAME_TIMESTAMP_MAP.has(timestamp)) return;
+		ELEMENT_NAME_TIMESTAMP_MAP.set(timestamp, {
+			elementName,
+			componentName: getComponentName(target)
+		});
+		if (ELEMENT_NAME_TIMESTAMP_MAP.size > 50) {
+			const firstKey = ELEMENT_NAME_TIMESTAMP_MAP.keys().next().value;
+			if (firstKey !== void 0) ELEMENT_NAME_TIMESTAMP_MAP.delete(firstKey);
+		}
+	}
+	/**
+	* Tries to get the element name from the timestamp map.
+	*/
+	function resolveElementFromEntry(entry) {
+		const timestamp = Math.round(entry.startTime);
+		let element = ELEMENT_NAME_TIMESTAMP_MAP.get(timestamp);
+		if (!element) for (let offset = -5; offset <= 5; offset++) {
+			const nearby = ELEMENT_NAME_TIMESTAMP_MAP.get(timestamp + offset);
+			if (nearby) {
+				element = nearby;
+				break;
+			}
+		}
+		return element || {
+			elementName: "<unknown>",
+			componentName: null
+		};
+	}
+	const handleEntries = ({ entries }) => {
+		const activeSpan = getActiveSpan();
+		const activeRootSpan = activeSpan && getRootSpan(activeSpan);
+		entries.forEach((entry) => {
+			if (!isPerformanceEventTiming(entry)) return;
+			if (entry.duration >= INP_DURATION_THRESHOLD) FRAMES.add(entry, () => ({
+				startTime: entry.startTime,
+				processingStart: entry.processingStart,
+				processingEnd: entry.processingEnd,
+				renderTime: entry.startTime + entry.duration
+			}));
+			const interactionId = entry.interactionId;
+			if (!interactionId) return;
+			INTERACTIONS.add(entry, () => ({
+				span: activeRootSpan,
+				...entry.target ? {
+					elementName: htmlTreeAsString(entry.target),
+					componentName: getComponentName(entry.target)
+				} : resolveElementFromEntry(entry),
+				interactionId,
+				latency: entry.duration
+			}));
+		});
+	};
+	addPerformanceInstrumentationHandler("event", handleEntries);
+	addPerformanceInstrumentationHandler("first-input", handleEntries);
+}
+/**
+* The INP subparts of the interaction an INP entry belongs to, computed like web-vitals' attribution
+* build does: from all events presented in the same frame, so a slow handler on any of them counts.
+*/
+function getInpSubpartAttributes(entry) {
+	const frame = entry && FRAMES.get(entry);
+	if (!frame) return;
+	const processingStart = Math.max(frame.processingStart, entry.startTime);
+	const nextPaintTime = Math.max(entry.startTime + entry.duration, processingStart);
+	const processingEnd = Math.min(Math.max(frame.processingEnd, processingStart), nextPaintTime);
+	return {
+		[BROWSER_WEB_VITAL_INP_INPUT_DELAY]: processingStart - entry.startTime,
+		[BROWSER_WEB_VITAL_INP_PROCESSING_DURATION]: processingEnd - processingStart,
+		[BROWSER_WEB_VITAL_INP_PRESENTATION_DELAY]: nextPaintTime - processingEnd
+	};
+}
+export { INP_ENTRY_MAP, UNKNOWN_ELEMENT_NAME, getCachedInteractionContext, getInpSubpartAttributes, registerInpInteractionListener };
+
+//# sourceMappingURL=inp.js.map

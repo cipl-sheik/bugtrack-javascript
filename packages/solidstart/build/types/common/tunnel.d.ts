@@ -1,0 +1,14 @@
+import type { Options } from '@bugtrack/core';
+/** Holds the app's `server.baseURL` on SolidStart 1 servers. Set by the server bundle and the `instrument.server` file. */
+export declare const TUNNEL_BASE_PATH_GLOBAL = "__bugtrack_solidstart_base_path";
+/**
+ * Returns the app's base path without a trailing slash. The build defines it where it bundles the SDK: in the browser
+ * and in the SolidStart 2 server. The SolidStart 1 server loads the SDK as an external module and reads the global.
+ */
+export declare function getBasePath(): string;
+/**
+ * Serves the browser's managed tunnel under the app's base path, which `withBugTrack` (SolidStart 1) or
+ * `bugtrackSolidStart` (SolidStart 2) defines at build time. A `basePath` the user set wins.
+ */
+export declare function applyTunnelBasePath(options: Pick<Options, 'tunnel'>): void;
+//# sourceMappingURL=tunnel.d.ts.map

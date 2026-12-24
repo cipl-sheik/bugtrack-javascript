@@ -1,0 +1,622 @@
+import type { AutoInstrumentOption } from '@bugtrack/bundler-plugins/core';
+import type { BuildTimeOptionsBase, GLOBAL_OBJ, ModuleMetadata, ModuleMetadataCallback, ReactComponentAnnotationOptions } from '@bugtrack/core';
+export type ExportedNextConfig = NextConfigObject | NextConfigFunction;
+type NextRewrite = {
+    source: string;
+    destination: string;
+};
+type NextHeader = {
+    source: string;
+    headers: {
+        key: string;
+        value: string;
+    }[];
+    locale?: false;
+};
+export interface WebpackPluginInstance {
+    [index: string]: unknown;
+    apply: (compiler: unknown) => void;
+}
+export type NextConfigObject = {
+    webpack?: WebpackConfigFunction | null;
+    target?: 'server' | 'experimental-serverless-trace';
+    distDir?: string;
+    assetPrefix?: string;
+    basePath?: string;
+    trailingSlash?: boolean;
+    publicRuntimeConfig?: {
+        [key: string]: unknown;
+    };
+    pageExtensions?: string[];
+    output?: string;
+    rewrites?: () => Promise<NextRewrite[] | {
+        beforeFiles?: NextRewrite[];
+        afterFiles?: NextRewrite[];
+        fallback?: NextRewrite[];
+    }>;
+    headers?: () => Promise<NextHeader[]>;
+    cacheComponents?: boolean;
+    transpilePackages?: string[];
+    experimental?: {
+        instrumentationHook?: boolean;
+        clientTraceMetadata?: string[];
+        serverComponentsExternalPackages?: string[];
+        sri?: {
+            algorithm?: string;
+        };
+        turbopackPluginRuntimeStrategy?: 'workerThreads' | 'childProcesses';
+    };
+    productionBrowserSourceMaps?: boolean;
+    env?: Record<string, string>;
+    serverExternalPackages?: string[];
+    turbopack?: TurbopackOptions;
+    compiler?: {
+        define?: Record<string, string | boolean>;
+        defineServer?: Record<string, string | boolean>;
+        runAfterProductionCompile?: (context: {
+            distDir: string;
+            projectDir: string;
+        }) => Promise<void> | void;
+    };
+};
+export type BugTrackBuildWebpackOptions = {
+    /**
+     * Automatically instrument Next.js data fetching methods and Next.js API routes with error and performance monitoring.
+     * Defaults to `true`.
+     *
+     * @deprecated Use `autoInstrument` instead, e.g. `autoInstrument: { serverFunctions: false }`.
+     */
+    autoInstrumentServerFunctions?: boolean;
+    /**
+     * Automatically instrument Next.js middleware with error and performance monitoring. Defaults to `true`.
+     *
+     * @deprecated Use `autoInstrument` instead, e.g. `autoInstrument: { middleware: false }`.
+     */
+    autoInstrumentMiddleware?: boolean;
+    /**
+     * Automatically instrument components in the `app` directory with error monitoring. Defaults to `true`.
+     *
+     * @deprecated Use `autoInstrument` instead, e.g. `autoInstrument: { appDirectory: false }`.
+     */
+    autoInstrumentAppDirectory?: boolean;
+    /**
+     * Automatically create cron monitors in BugTrack for your Vercel Cron Jobs if configured via `vercel.json`.
+     *
+     * Defaults to `false`.
+     */
+    automaticVercelMonitors?: boolean;
+    /**
+     * Exclude certain serverside API routes or pages from being instrumented with BugTrack during build-time. This option
+     * takes an array of strings or regular expressions. This options also affects pages in the `app` directory.
+     *
+     * NOTE: Pages should be specified as routes (`/animals` or `/api/animals/[animalType]/habitat`), not filepaths
+     * (`pages/animals/index.js` or `.\src\pages\api\animals\[animalType]\habitat.tsx`), and strings must be be a full,
+     * exact match.
+     *
+     * Notice: If you build Next.js with turbopack, the BugTrack SDK will no longer apply build-time instrumentation and
+     * purely rely on Next.js telemetry features, meaning that this option will effectively no-op.
+     */
+    excludeServerRoutes?: Array<RegExp | string>;
+    /**
+     * Disables automatic injection of BugTrack's Webpack configuration.
+     *
+     * By default, the BugTrack Next.js SDK injects its own Webpack configuration to enable features such as
+     * source map upload and automatic instrumentation. Set this option to `true` if you want to prevent
+     * the SDK from modifying your Webpack config (for example, if you want to handle BugTrack integration manually
+     * or if you are on an older version of Next.js while using Turbopack).
+     */
+    disableBugTrackConfig?: boolean;
+    /**
+     * Tree-shaking options to help reduce the size of the BugTrack SDK bundle.
+     *
+     * Prefer the top-level `bundleSizeOptimizations` option, which works for both webpack and Turbopack builds.
+     * If both are set, `bundleSizeOptimizations` takes precedence.
+     */
+    treeshake?: {
+        /**
+         * Removes BugTrack SDK logger statements from the bundle. Note that this doesn't affect BugTrack Logs.
+         */
+        removeDebugLogging?: boolean;
+        /**
+         * Setting this to true will treeshake any SDK code that is related to tracing and performance monitoring.
+         */
+        removeTracing?: boolean;
+        /**
+         * Setting this flag to `true` will tree shake any SDK code related to capturing iframe content with Session Replay.
+         * It's only relevant when using Session Replay. Enable this flag if you don't want to record any iframes.
+         * This has no effect if you did not add `replayIntegration`.
+         */
+        excludeReplayIframe?: boolean;
+        /**
+         * Setting this flag to `true` will tree shake any SDK code related to capturing shadow dom elements with Session Replay.
+         * It's only relevant when using Session Replay.
+         * Enable this flag if you don't want to record any shadow DOM elements.
+         * This has no effect if you did not add `replayIntegration`.
+         */
+        excludeReplayShadowDOM?: boolean;
+        /**
+         * Setting this flag to `true` will tree shake any SDK code that is related to the included compression web worker for Session Replay.
+         * It's only relevant when using Session Replay.
+         * Enable this flag if you want to host a compression worker yourself.
+         * See Using a Custom Compression Worker for details.
+         * We don't recommend enabling this flag unless you provide a custom worker URL.
+         * This has no effect if you did not add `replayIntegration`.
+         */
+        excludeReplayCompressionWorker?: boolean;
+    };
+    /**
+     * Options related to react component name annotations.
+     * Disabled by default, unless a value is set for this option.
+     * When enabled, your app's DOM will automatically be annotated during build-time with their respective component names.
+     * This will unlock the capability to search for Replays in BugTrack by component name, as well as see component names in breadcrumbs and performance monitoring.
+     * Please note that this feature is not currently supported by the esbuild bundler plugins, and will only annotate React components
+     *
+     * @deprecated Use the top-level `reactComponentAnnotation` option instead, which works for both webpack and Turbopack builds.
+     */
+    reactComponentAnnotation?: ReactComponentAnnotationOptions;
+};
+/**
+ * Build-time options for the BugTrack Next.js SDK, passed as the second argument to `withBugTrackConfig`.
+ *
+ * This builds on {@link BuildTimeOptionsBase}, the option set shared across BugTrack's meta-framework
+ * SDKs. Options are only overridden below where Next.js genuinely deviates — either in shape
+ * (`project`, `sourcemaps`, `release`) or in behavior that differs between webpack and Turbopack.
+ */
+export type BugTrackBuildOptions = Omit<BuildTimeOptionsBase, 'project' | 'sourcemaps' | 'release' | 'buildTimeInstrumentation' | 'applicationKey' | 'moduleMetadata'> & {
+    /**
+     * The slug of the BugTrack project associated with the app.
+     *
+     * Multiple projects can be passed to upload the build's source maps to each of them.
+     *
+     * This value can also be specified via the `BUGTRACK_PROJECT` environment variable.
+     */
+    project?: string | string[];
+    /**
+     * Options for source maps uploading.
+     */
+    sourcemaps?: BugTrackBuildSourceMapsOptions;
+    /**
+     * Options related to managing the BugTrack releases for a build.
+     *
+     * More info: https://docs.bugtrack.io/product/releases/
+     */
+    release?: Omit<NonNullable<BuildTimeOptionsBase['release']>, 'inject'> & {
+        /**
+         * Whether to inject the release into the client bundles.
+         *
+         * The release name usually changes on every commit, so the chunks that contain it get new content hashes, and
+         * new file names, on every release, and returning visitors download them again.
+         *
+         * Set this to `false` to keep the release out of the client bundles. The SDK then adds a `Server-Timing` header
+         * with the release to every page response, and the browser SDK reads it from there. This needs a page served
+         * over HTTPS (or from `localhost`) to a browser that exposes `Server-Timing` to scripts (Safari 16.4 or later),
+         * and a host that applies the `headers` of `next.config.js`. Events from other browsers have no release, unless
+         * you pass `release` to `BugTrack.init`. With `output: 'export'` there is no server to send the header, so the SDK
+         * injects the release anyway.
+         *
+         * The server and edge SDKs get the release either way.
+         *
+         * @default true
+         */
+        inject?: boolean;
+    };
+    /**
+     * Automatic instrumentation of server-side dependencies at build time.
+     *
+     * Set to `false` to turn it off.
+     *
+     * Turbopack support requires Next.js 16+; the webpack path works on earlier versions.
+     *
+     * @default true
+     */
+    buildTimeInstrumentation?: boolean;
+    /**
+     * Automatic instrumentation of your app code at build time, by target.
+     *
+     * Turbopack builds do not use these targets yet.
+     *
+     * - `serverFunctions`: pages, data fetching methods and API routes in the `pages` directory
+     * - `middleware`: the middleware
+     * - `appDirectory`: server components and route handlers in the `app` directory
+     *
+     * Set to `false` to turn off all targets, or pass an object to turn single targets on or off.
+     * The targets that the object does not name stay on.
+     *
+     * @default true
+     */
+    autoInstrument?: AutoInstrumentOption<{
+        serverFunctions: boolean;
+        middleware: boolean;
+        appDirectory: boolean;
+    }>;
+    /**
+     * A key that is used to identify the application in the BugTrack bundler plugins.
+     * This key is used by the `thirdPartyErrorFilterIntegration` to filter out errors
+     * originating from third-party scripts.
+     *
+     * For webpack builds, this is forwarded to the `@bugtrack/bundler-plugins/webpack`.
+     * For Turbopack builds, this injects module metadata via a custom loader.
+     *
+     * @see https://docs.bugtrack.io/platforms/javascript/configuration/filtering/#using-thirdpartyerrorfilterintegration
+     */
+    applicationKey?: string;
+    /**
+     * Skip application key metadata injection for dependencies in Turbopack builds with Next.js 16+.
+     * Uses Turbopack's `foreign` condition, which includes `node_modules` and some Next.js internals.
+     * Requires `applicationKey`. Has no effect on webpack builds.
+     *
+     * This reduces per-module injection overhead, but chunks containing only dependencies may no
+     * longer be tagged as first-party. Only use with `*-exclusively-contains-third-party-frames`
+     * behaviours of `thirdPartyErrorFilterIntegration`, and accept that errors whose stacks are
+     * entirely in untagged chunks can be dropped or tagged as third-party. With `*-contains-*`
+     * behaviours, even one frame from an untagged chunk can cause this misclassification.
+     *
+     * @default false
+     */
+    applicationKeyExcludeDependencies?: boolean;
+    /**
+     * Metadata that should be associated with the built application.
+     *
+     * The metadata is serialized and can be looked up at runtime from within the SDK (for example in
+     * `beforeSend`, event processors, or the transport), allowing for custom event filtering logic or
+     * routing of events. Read it at runtime via `moduleMetadataIntegration`.
+     *
+     * Note: This currently only applies to webpack builds. On Turbopack builds it has no effect and
+     * the SDK warns at build time. For `thirdPartyErrorFilterIntegration` support use
+     * `applicationKey`, which works on both bundlers.
+     */
+    moduleMetadata?: ModuleMetadata | ModuleMetadataCallback;
+    /**
+     * Options related to react component name annotations.
+     * Disabled by default, unless a value is set for this option.
+     * When enabled, your app's DOM will automatically be annotated during build-time with their respective component names.
+     * This will unlock the capability to search for Replays in BugTrack by component name, as well as see component names in
+     * breadcrumbs and performance monitoring.
+     *
+     * For webpack builds, this is forwarded to `@bugtrack/bundler-plugins/webpack`.
+     * For Turbopack builds, this applies the annotations via a custom loader and requires Next.js 16+.
+     */
+    reactComponentAnnotation?: ReactComponentAnnotationOptions;
+    /**
+     * Include Next.js-internal code and code from dependencies when uploading source maps.
+     *
+     * Note: Enabling this option can lead to longer build times.
+     * Disabling this option will leave you without readable stacktraces for dependencies and Next.js-internal code.
+     *
+     * Defaults to `false`.
+     *
+     * This option applies to both webpack and turbopack builds.
+     */
+    widenClientFileUpload?: boolean;
+    /**
+     * Tunnel BugTrack requests through this route on the Next.js server, to circumvent ad-blockers blocking BugTrack events
+     * from being sent. It turns on the managed tunnel, like `tunnel: true` in the browser `BugTrack.init` together with
+     * `serveTunnelIntegration()` in the server `BugTrack.init`.
+     *
+     * - Pass `true` to use the path derived from the DSN
+     * - Pass a string path (e.g., '/monitoring') to use a custom route
+     *
+     * The server forwards only the event payload, for the DSN of the server SDK. A `tunnel` or `serveTunnelIntegration`
+     * you set in `BugTrack.init` wins over this option.
+     *
+     * @deprecated Set `tunnel: true` in the browser `BugTrack.init` and add `serveTunnelIntegration()` to the server
+     * `BugTrack.init` instead. The server answers the tunnel requests, also on Vercel.
+     */
+    tunnelRoute?: string | boolean;
+    /**
+     * Suppress the warning about the `onRouterTransitionStart` hook.
+     */
+    suppressOnRouterTransitionStartWarning?: boolean;
+    /**
+     * Options for the route manifest injection feature.
+     *
+     * The route manifest is a build-time generated mapping of your Next.js App Router and Pages Router
+     * routes that enables BugTrack to group transactions by parameterized route names
+     * (e.g., `/users/:id` instead of `/users/123`, `/users/456`, etc.).
+     *
+     * The server also names proxy runs after the route of the request with it. Only the server gets route handlers
+     * (`route.ts`); the client bundle holds pages only.
+     *
+     * Set to `false` to disable route manifest injection entirely.
+     *
+     * @example
+     * ```js
+     * // Disable route manifest injection
+     * routeManifestInjection: false
+     *
+     * // Exclude specific routes
+     * routeManifestInjection: {
+     *   exclude: [
+     *     '/admin',           // Exact match
+     *     /^\/internal\//,    // Regex: all routes starting with /internal/
+     *     /\/secret-/,        // Regex: any route containing /secret-
+     *   ]
+     * }
+     *
+     * // Exclude using a function
+     * routeManifestInjection: {
+     *   exclude: (route) => route.includes('hidden')
+     * }
+     *
+     * // Treat a custom param name as an optional i18n prefix
+     * routeManifestInjection: {
+     *   localeParamNames: ['lng']
+     * }
+     * ```
+     */
+    routeManifestInjection?: false | {
+        /**
+         * Exclude specific routes from the route manifest.
+         *
+         * Use this option to prevent certain routes from being included in the client bundle's
+         * route manifest. This is useful for:
+         * - Hiding confidential or unreleased feature routes
+         * - Excluding internal/admin routes you don't want exposed
+         * - Reducing bundle size by omitting rarely-used routes
+         *
+         * Can be specified as:
+         * - An array of strings (exact match) or RegExp patterns
+         * - A function that receives a route path and returns `true` to exclude it
+         */
+        exclude?: Array<string | RegExp> | ((route: string) => boolean);
+        /**
+         * Route param names that represent an i18n locale prefix, e.g. the `lng` in `app/[lng]/page.tsx`.
+         *
+         * Routes whose first param matches one of these names are also matched against paths that omit
+         * the prefix, so that unprefixed default-locale URLs (e.g. next-intl's `localePrefix: 'as-needed'`)
+         * are parameterized as the localized route instead of falling through to a catch-all.
+         *
+         * This replaces the built-in list rather than extending it. Pass an empty array to disable
+         * optional prefix matching entirely.
+         *
+         * @default ['locale', 'lang', 'language', 'lng']
+         */
+        localeParamNames?: string[];
+    };
+    /**
+     * When true (and Next.js >= 15), use the runAfterProductionCompile hook to consolidate sourcemap uploads
+     * into a single operation after builds complete, reducing build time.
+     *
+     * When false, use the traditional approach of uploading sourcemaps during each webpack build. For Turbopack no sourcemaps will be uploaded.
+     *
+     * @default true for Turbopack, false for Webpack
+     */
+    useRunAfterProductionCompileHook?: boolean;
+    /**
+     * Keeps everything BugTrack writes into a prerendered page identical between regenerations. Use this if your
+     * platform only bills an ISR write when the output changed, such as Vercel. Without it, BugTrack makes every
+     * regeneration of a sampled prerender differ, even if your content did not change.
+     *
+     * With this option, the pageload of a prerendered page no longer links to the trace of the prerender, so you
+     * cannot open that trace from the pageload in BugTrack. The pageload also does not report
+     * `page.server_rendering.age`. It is still marked with `page.server_rendering.type`.
+     *
+     * This only covers what BugTrack adds. The page still changes when your own content does.
+     *
+     * @default false
+     */
+    deterministicPrerenders?: boolean;
+    /**
+     * Contains a set of experimental flags that might change in future releases. These flags enable
+     * features that are still in development and may be modified, renamed, or removed without notice.
+     * Use with caution in production environments.
+     */
+    _experimental?: Partial<{
+        thirdPartyOriginStackFrames?: boolean;
+        /**
+         * Automatically instrument Vercel Cron Jobs in the App Router with BugTrack Cron Monitors.
+         * When enabled, the SDK will detect Vercel cron requests and create check-ins in BugTrack.
+         * Requires cron jobs to be configured in `vercel.json`.
+         */
+        vercelCronsMonitoring?: boolean;
+        /**
+         * Options for React component name annotation in Turbopack builds.
+         * When enabled, JSX elements are annotated with `data-bugtrack-component`,
+         * `data-bugtrack-element`, and `data-bugtrack-source-file` attributes.
+         * Requires Next.js 16+.
+         *
+         * @deprecated Use the top-level `reactComponentAnnotation` option instead, which works for both webpack and Turbopack builds.
+         */
+        turbopackReactComponentAnnotation?: {
+            /**
+             * Whether the component name annotate plugin should be enabled or not.
+             *
+             * @deprecated Use the top-level `reactComponentAnnotation` option instead, which works for both webpack and Turbopack builds.
+             */
+            enabled?: boolean;
+            /**
+             * A list of strings representing the names of components to ignore. The plugin will not apply `data-bugtrack` annotations on the DOM element for these components.
+             *
+             * @deprecated Use the top-level `reactComponentAnnotation` option instead, which works for both webpack and Turbopack builds.
+             */
+            ignoredComponents?: string[];
+        };
+    }>;
+    /**
+     * Options related to webpack builds, has no effect if you are using Turbopack.
+     */
+    webpack?: BugTrackBuildWebpackOptions;
+};
+type BugTrackBuildSourceMapsOptions = Omit<NonNullable<BuildTimeOptionsBase['sourcemaps']>, 'ignore' | 'filesToDeleteAfterUpload' | 'delete'> & {
+    /**
+     * A glob or an array of globs that specifies which build artifacts should not be uploaded to BugTrack.
+     *
+     * The SDK automatically ignores Next.js internal files that don't have source maps (such as manifest files)
+     * to prevent "Could not determine source map" warnings. Your custom patterns are merged with these defaults.
+     *
+     * The globbing patterns follow the implementation of the `glob` package. (https://www.npmjs.com/package/glob)
+     *
+     * Use the `debug` option to print information about which files end up being uploaded.
+     */
+    ignore?: string | string[];
+    /**
+     * @deprecated Use `sourcemaps.delete` instead. `delete: true` removes all client source maps. To delete other
+     * files, run a script after the build.
+     *
+     * A glob or an array of globs that specifies the files to delete after the upload to BugTrack. When set, it replaces
+     * the files that BugTrack deletes by default.
+     */
+    filesToDeleteAfterUpload?: string | string[];
+    /**
+     * @deprecated Use `sourcemaps.delete` instead.
+     *
+     * Whether the client source maps within your Next.js build folder are deleted after the upload to BugTrack. Server
+     * source maps are kept. `true` deletes all client source maps.
+     */
+    deleteSourcemapsAfterUpload?: boolean;
+    /**
+     * Whether the client source maps are removed from your Next.js build folder. Server source maps are kept.
+     *
+     * - `true`: BugTrack removes every client source map, also the ones you turned on yourself (for example with
+     *   `productionBrowserSourceMaps`) and the ones that were not uploaded.
+     * - `false`: BugTrack removes no source map. When the source map setting is not set, BugTrack turns source maps on
+     *   and they stay in the build output.
+     *
+     * Defaults to `true` for webpack builds and for Turbopack builds in which the SDK turns on the client source maps.
+     * Without an upload (`upload: false` or `injectDebugIds: false`), nothing is removed unless you set this option
+     * to `true`.
+     */
+    delete?: boolean;
+};
+export type NextConfigFunction = (phase: string, defaults: {
+    defaultConfig: NextConfigObject;
+}) => NextConfigObject | PromiseLike<NextConfigObject>;
+/**
+ * Webpack config
+ */
+export type IgnoreWarningsOption = ({
+    module?: RegExp;
+    message?: RegExp;
+} | ((webpackError: {
+    module?: {
+        readableIdentifier: (requestShortener: unknown) => string;
+    };
+    message: string;
+}, compilation: {
+    requestShortener: unknown;
+}) => boolean))[];
+export type WebpackConfigFunction = (config: WebpackConfigObject, options: BuildContext) => WebpackConfigObject;
+export type WebpackConfigObject = {
+    devtool?: string | boolean;
+    plugins?: Array<WebpackPluginInstance>;
+    entry: WebpackEntryProperty;
+    output: {
+        filename: string;
+        path: string;
+    };
+    target: string;
+    context: string;
+    ignoreWarnings?: IgnoreWarningsOption;
+    resolve?: {
+        modules?: string[];
+        alias?: {
+            [key: string]: string | boolean;
+        };
+    };
+    module?: {
+        rules: Array<WebpackModuleRule>;
+    };
+} & {
+    [key: string]: unknown;
+};
+export type WebpackConfigObjectWithModuleRules = WebpackConfigObject & Required<Pick<WebpackConfigObject, 'module'>>;
+export type BuildContext = {
+    dev: boolean;
+    isServer: boolean;
+    buildId: string;
+    dir: string;
+    config: any;
+    webpack: {
+        version: string;
+        DefinePlugin: new (values: Record<string, string | boolean>) => WebpackPluginInstance;
+        ProvidePlugin: new (values: Record<string, string | string[]>) => WebpackPluginInstance;
+    };
+    defaultLoaders: any;
+    totalPages: number;
+    nextRuntime?: 'nodejs' | 'edge';
+};
+/**
+ * Webpack `entry` config
+ */
+export type WebpackEntryProperty = EntryPropertyObject | EntryPropertyFunction;
+export type EntryPropertyObject = {
+    [key: string]: EntryPointValue;
+};
+export type EntryPropertyFunction = () => Promise<EntryPropertyObject>;
+export type EntryPointValue = string | Array<string> | EntryPointObject;
+export type EntryPointObject = {
+    import: string | Array<string>;
+};
+/**
+ * Webpack `module.rules` entry
+ */
+export type WebpackModuleRule = {
+    test?: string | RegExp | ((resourcePath: string) => boolean);
+    include?: Array<string | RegExp> | RegExp;
+    exclude?: (filepath: string) => boolean;
+    use?: ModuleRuleUseProperty | Array<ModuleRuleUseProperty>;
+    oneOf?: Array<WebpackModuleRule>;
+};
+export type ModuleRuleUseProperty = {
+    loader?: string;
+    options?: Record<string, unknown>;
+};
+/**
+ * Global with values we add when we inject code into people's pages, for use at runtime.
+ */
+export type EnhancedGlobal = typeof GLOBAL_OBJ & {
+    _bugtrackRewriteFramesDistDir?: string;
+    BUGTRACK_RELEASE?: {
+        id: string;
+    };
+    BUGTRACK_RELEASES?: {
+        [key: string]: {
+            id: string;
+        };
+    };
+};
+export type JSONValue = string | number | boolean | JSONValue[] | {
+    [k: string]: JSONValue;
+};
+type TurbopackLoaderItem = string | {
+    loader: string;
+    options: Record<string, JSONValue>;
+};
+type TurbopackRuleCondition = {
+    path: string | RegExp;
+};
+type TurbopackRuleConditionFilter = string | {
+    not: TurbopackRuleConditionFilter;
+} | {
+    all: TurbopackRuleConditionFilter[];
+} | {
+    any: TurbopackRuleConditionFilter[];
+} | {
+    path: string | RegExp;
+} | {
+    content: RegExp;
+};
+export type TurbopackRuleConfigItemOrShortcut = TurbopackLoaderItem[] | TurbopackRuleConfigItem;
+export type TurbopackMatcherWithRule = {
+    matcher: string;
+    rule: TurbopackRuleConfigItemOrShortcut;
+};
+type TurbopackRuleConfigItemOptions = {
+    loaders: TurbopackLoaderItem[];
+    as?: string;
+    condition?: TurbopackRuleConditionFilter;
+};
+type TurbopackRuleConfigItem = TurbopackRuleConfigItemOptions | {
+    [condition: string]: TurbopackRuleConfigItem;
+} | false;
+export interface TurbopackOptions {
+    resolveAlias?: Record<string, string | string[] | Record<string, string | string[]>>;
+    resolveExtensions?: string[];
+    rules?: Record<string, TurbopackRuleConfigItemOrShortcut>;
+    conditions?: Record<string, TurbopackRuleCondition>;
+    moduleIds?: 'named' | 'deterministic';
+    root?: string;
+    debugIds?: boolean;
+}
+export {};
+//# sourceMappingURL=types.d.ts.map

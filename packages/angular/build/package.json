@@ -1,0 +1,61 @@
+{
+  "name": "@bugtrack/angular",
+  "version": "11.29.0",
+  "description": "Official BugTrack SDK for Angular",
+  "repository": "git://github.com/bugtrack/bugtrack-javascript.git",
+  "homepage": "https://github.com/bugtrack/bugtrack-javascript/tree/master/packages/angular",
+  "author": "BugTrack",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.19.0 <22.0.0 || >=22.12.0 <23.0.0 || >=23.2.0"
+  },
+  "type": "module",
+  "module": "fesm2015/bugtrack-angular.mjs",
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependencies": {
+    "@angular/common": ">= 14.x <= 22.x",
+    "@angular/core": ">= 14.x <= 22.x",
+    "@angular/router": ">= 14.x <= 22.x",
+    "rxjs": "^6.5.5 || ^7.x"
+  },
+  "dependencies": {
+    "@bugtrack/browser": "11.29.0",
+    "@bugtrack/core": "11.29.0",
+    "@bugtrack/conventions": "^0.39.0",
+    "tslib": "^2.4.1"
+  },
+  "sideEffects": false,
+  "nx": {
+    "targets": {
+      "build:transpile": {
+        "dependsOn": [
+          "^build:transpile",
+          "^build:types"
+        ],
+        "outputs": [
+          "{projectRoot}/build"
+        ]
+      }
+    }
+  },
+  "es2020": "fesm2020/bugtrack-angular.mjs",
+  "esm2020": "esm2020/bugtrack-angular.mjs",
+  "fesm2020": "fesm2020/bugtrack-angular.mjs",
+  "fesm2015": "fesm2015/bugtrack-angular.mjs",
+  "typings": "index.d.ts",
+  "exports": {
+    "./package.json": {
+      "default": "./package.json"
+    },
+    ".": {
+      "types": "./index.d.ts",
+      "esm2020": "./esm2020/bugtrack-angular.mjs",
+      "es2020": "./fesm2020/bugtrack-angular.mjs",
+      "es2015": "./fesm2015/bugtrack-angular.mjs",
+      "node": "./fesm2015/bugtrack-angular.mjs",
+      "default": "./fesm2020/bugtrack-angular.mjs"
+    }
+  }
+}

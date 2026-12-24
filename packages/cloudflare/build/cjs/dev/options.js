@@ -1,0 +1,69 @@
+let _bugtrack_core = require("@bugtrack/core");
+// src/options.ts
+/**
+* Checks if the value is a valid CF_VERSION_METADATA binding.
+*/
+function isVersionMetadata(value) {
+	return (0, _bugtrack_core.isObjectLike)(value) && "id" in value && typeof value.id === "string";
+}
+function getEnvVar(env, varName) {
+	return (0, _bugtrack_core.isObjectLike)(env) && varName in env && typeof env[varName] === "string" ? env[varName] : void 0;
+}
+/**
+* Merges the options passed in from the user with the options we read from
+* the Cloudflare `env` environment variable object.
+*
+* Release is determined with the following priority (highest to lowest):
+* 1. User-provided release option
+* 2. BUGTRACK_RELEASE environment variable
+* 3. The release that a BugTrack bundler plugin injected into the build (`globalThis.BUGTRACK_RELEASE.id`)
+* 4. CF_VERSION_METADATA.id binding (if configured in the wrangler config)
+*
+* @param options - The options passed in from the user.
+* @param env - The environment variables.
+*
+* @returns The final options.
+*/
+function getFinalOptions(options = {}, env) {
+	const userOptions = (0, _bugtrack_core._INTERNAL_captureOptionsSetByUser)(options);
+	if (!(0, _bugtrack_core.isObjectLike)(env)) return userOptions;
+	const release = "BUGTRACK_RELEASE" in env && typeof env.BUGTRACK_RELEASE === "string" ? env.BUGTRACK_RELEASE : _bugtrack_core.GLOBAL_OBJ.BUGTRACK_RELEASE?.id || ("CF_VERSION_METADATA" in env && isVersionMetadata(env.CF_VERSION_METADATA) ? env.CF_VERSION_METADATA.id : void 0);
+	const tracesSampleRate = userOptions.tracesSampleRate ?? parseFloat(getEnvVar(env, "BUGTRACK_TRACES_SAMPLE_RATE") ?? "");
+	/*! rollup-include-development-only */
+	const spotlight = getSpotlightFromEnv(userOptions.spotlight, getEnvVar(env, "BUGTRACK_SPOTLIGHT"));
+	/*! rollup-include-development-only-end */
+	return {
+		release,
+		...userOptions,
+		dsn: userOptions.dsn ?? getEnvVar(env, "BUGTRACK_DSN"),
+		environment: userOptions.environment ?? getEnvVar(env, "BUGTRACK_ENVIRONMENT"),
+		serverName: userOptions.serverName ?? getEnvVar(env, "BUGTRACK_NAME"),
+		tracesSampleRate: isFinite(tracesSampleRate) ? tracesSampleRate : void 0,
+		debug: userOptions.debug ?? (0, _bugtrack_core.envToBool)(getEnvVar(env, "BUGTRACK_DEBUG")),
+		tunnel: userOptions.tunnel ?? getEnvVar(env, "BUGTRACK_TUNNEL"),
+		traceLifecycle: userOptions.traceLifecycle ?? getTraceLifecycleFromEnv(getEnvVar(env, "BUGTRACK_TRACE_LIFECYCLE")),
+		/*! rollup-include-development-only */
+		spotlight
+	};
+	/*! rollup-include-development-only-end */
+}
+/**
+* Resolve the spotlight option from a user-supplied value and an env binding string.
+* Mirrors node-core's `getSpotlightConfig` precedence:
+*   - `false` or explicit string from options → use as-is
+*   - `true` → enable, but prefer a custom URL from the env var if set
+*   - `undefined` → defer entirely to the env var (bool or URL)
+*/
+function getSpotlightFromEnv(optionsSpotlight, envVar) {
+	if (optionsSpotlight === false) return false;
+	if (typeof optionsSpotlight === "string") return optionsSpotlight;
+	const envBool = (0, _bugtrack_core.envToBool)(envVar, { strict: true });
+	const envUrl = envBool === null && envVar ? envVar : void 0;
+	return optionsSpotlight === true ? envUrl ?? true : envBool ?? envUrl;
+}
+function getTraceLifecycleFromEnv(envVar) {
+	return envVar === "stream" || envVar === "static" ? envVar : void 0;
+}
+exports.getFinalOptions = getFinalOptions;
+
+//# sourceMappingURL=options.js.map

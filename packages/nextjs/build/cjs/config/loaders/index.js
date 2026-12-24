@@ -1,0 +1,13 @@
+Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
+const require_valueInjectionLoader = require("./valueInjectionLoader.js");
+const require_prefixLoader = require("./prefixLoader.js");
+const require_wrappingLoader = require("./wrappingLoader.js");
+const require_moduleMetadataInjectionLoader = require("./moduleMetadataInjectionLoader.js");
+const require_componentAnnotationLoader = require("./componentAnnotationLoader.js");
+const require_defineIntegrationLoader = require("./defineIntegrationLoader.js");
+exports.componentAnnotationLoader = require_componentAnnotationLoader.default;
+exports.defineIntegrationLoader = require_defineIntegrationLoader.default;
+exports.moduleMetadataInjectionLoader = require_moduleMetadataInjectionLoader.default;
+exports.prefixLoader = require_prefixLoader.default;
+exports.valueInjectionLoader = require_valueInjectionLoader.default;
+exports.wrappingLoader = require_wrappingLoader.default;

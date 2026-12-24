@@ -1,0 +1,8 @@
+{
+  "name": "@bugtrack/nuxt/module",
+  "configKey": "bugtrack",
+  "compatibility": {
+    "nuxt": ">=3.7.0"
+  },
+  "version": "11.29.0"
+}

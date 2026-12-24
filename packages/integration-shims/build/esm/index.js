@@ -1,0 +1,11 @@
+import { feedbackIntegrationShim } from "./Feedback.js";
+import { replayIntegrationShim } from "./Replay.js";
+import { browserTracingIntegrationShim } from "./BrowserTracing.js";
+import { buildLaunchDarklyFlagUsedHandlerShim, launchDarklyIntegrationShim } from "./launchDarkly.js";
+import { elementTimingIntegrationShim } from "./ElementTiming.js";
+import { consoleLoggingIntegrationShim, loggerShim } from "./logs.js";
+import { metricsShim } from "./metrics.js";
+import { spanStreamingIntegrationShim } from "./SpanStreaming.js";
+import { fetchStreamPerformanceIntegrationShim } from "./FetchStreamPerformance.js";
+import { browserTracingCoreIntegrationShim, fetchTracingIntegrationShim, linkedTracesIntegrationShim, longTasksIntegrationShim, resourcesIntegrationShim, xhrTracingIntegrationShim } from "./TracingIntegrations.js";
+export { browserTracingCoreIntegrationShim, browserTracingIntegrationShim, buildLaunchDarklyFlagUsedHandlerShim, consoleLoggingIntegrationShim, elementTimingIntegrationShim, feedbackIntegrationShim, fetchStreamPerformanceIntegrationShim, fetchTracingIntegrationShim, launchDarklyIntegrationShim, linkedTracesIntegrationShim, loggerShim, longTasksIntegrationShim, metricsShim, replayIntegrationShim, resourcesIntegrationShim, spanStreamingIntegrationShim, xhrTracingIntegrationShim };

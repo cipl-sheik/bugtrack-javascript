@@ -1,0 +1,19 @@
+interface BugTrackTrpcMiddlewareOptions {
+    /** Whether to include procedure inputs in reported events. Defaults to `false`. */
+    attachRpcInput?: boolean;
+    forceTransaction?: boolean;
+}
+export interface BugTrackTrpcMiddlewareArguments<T> {
+    path?: unknown;
+    type?: unknown;
+    next: () => T;
+    rawInput?: unknown;
+    getRawInput?: () => Promise<unknown>;
+}
+type BugTrackTrpcMiddleware<T> = T extends Promise<unknown> ? T : Promise<T>;
+/**
+ * BugTrack tRPC middleware that captures errors and creates spans for tRPC procedures.
+ */
+export declare function trpcMiddleware(options?: BugTrackTrpcMiddlewareOptions): <T>(opts: BugTrackTrpcMiddlewareArguments<T>) => BugTrackTrpcMiddleware<T>;
+export {};
+//# sourceMappingURL=trpc.d.ts.map

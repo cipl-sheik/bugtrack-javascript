@@ -1,0 +1,12275 @@
+import { A as openTelemetryIntegration, C as getSqlQueryAttributes, D as sanitizeSqlQuery, E as isIdentifierChar, M as setHttpServerSpanRouteAttribute, O as toSqlDialect, S as getLowCardinalitySqlSpanName, T as getSqlSpanName, _ as _reconstructQuery, a as applyPatches, b as setMysqlReturnedRows, c as wrapMiddlewareWithSpan, d as BUGTRACK_MIDDLEWARE_SPAN, f as INTERNAL_REQUEST_ORIGIN, g as _isPostgresJsWrapperSpan, h as _getConnectionAttributes, i as applyHonoPatches, j as setAsyncLocalStorageAsyncContextStrategy, k as getOtlpTracesEndpoint, l as extractPathname, m as _buildConnectionContext, n as isMatchedHandlerList, o as earlyPatchHono, p as vercelCronsIntegration, r as wrapRouteHandlers, s as getMiddlewareFlags, t as createHonoRequestMiddleware, u as isInternalRequestSpanActive, v as _wrapQuerySettlement, w as getSqlQuerySummary, x as setReturnedRows, y as instrumentPostgresJsSql } from "./chunks/exports.js";
+import { a as isDeno, i as isCloudflareWorkers, r as isBun, t as detectOrchestrionSetup } from "./chunks/runtime-detection.js";
+import { CACHE_OPERATION_NAMES, GLOBAL_OBJ, HTTP_SPAN_NAME_FALLBACK, INTERNAL_setSegmentNameSourceIfSegment, LRUMap, REQUEST_HANDLER_SPAN_NAME_FALLBACK, ROUTER_SPAN_NAME_FALLBACK, SERVERLESS_FUNCTION_SPAN_NAME_FALLBACK, SPAN_STATUS_ERROR, SPAN_STATUS_UNSET, _INTERNAL_safeDateNow, _INTERNAL_shouldSkipAiProviderWrapping, _INTERNAL_skipAiProviderWrapping, addExceptionMechanism, addNonEnumerableProperty, bindScopeToEmitter, captureException, captureLogEvent, checkOrSetAlreadyCaught, consoleSandbox, continueTrace, debug, defineIntegration, derefWeakRef, dirname, extractTraceparentData, flush, getActiveSpan, getClient, getCurrentScope, getDefaultIsolationScope, getHttpSpanDetailsFromUrlObject, getIsolationScope, getRootSpan, getSpanStatusFromHttpCode, getTraceData, handleCallbackErrors, hasSpanStreamingEnabled, httpHeadersToSpanAttributes, httpRequestToRequestData, isError, isObjectLike, isPlainObject, isThenable as isThenable$1, isURLObjectRelative, makeWeakRef, metrics, normalize, parseStringToURLObject, propagationContextFromHeaders, setConversationId, setHttpStatus, setNormalizationDepthOverrideHint, severityLevelFromString, spanIsSampled, spanToBaggageHeader, spanToJSON, spanToTraceContext, spanToTraceHeader, startInactiveSpan, startNewTrace, startSpan as startSpan$1, startSpanManual, stringMatchesSomePattern, stringify, timestampInSeconds, truncate, uniq, updateSpanName, uuid4, withActiveSpan, withIsolationScope, withMonitor, withScope } from "@bugtrack/core";
+import { t as DEBUG_BUILD } from "./chunks/shared-ai~index~index.no-diagnostic-channels~index.request-handler~integrations/nitro/runtimePlugin.js";
+import { AWS_DYNAMODB_ATTRIBUTE_DEFINITIONS, AWS_DYNAMODB_CONSISTENT_READ, AWS_DYNAMODB_CONSUMED_CAPACITY, AWS_DYNAMODB_COUNT, AWS_DYNAMODB_EXCLUSIVE_START_TABLE, AWS_DYNAMODB_GLOBAL_SECONDARY_INDEXES, AWS_DYNAMODB_GLOBAL_SECONDARY_INDEX_UPDATES, AWS_DYNAMODB_INDEX_NAME, AWS_DYNAMODB_ITEM_COLLECTION_METRICS, AWS_DYNAMODB_LIMIT, AWS_DYNAMODB_LOCAL_SECONDARY_INDEXES, AWS_DYNAMODB_PROJECTION, AWS_DYNAMODB_PROVISIONED_READ_CAPACITY, AWS_DYNAMODB_PROVISIONED_WRITE_CAPACITY, AWS_DYNAMODB_SCANNED_COUNT, AWS_DYNAMODB_SCAN_FORWARD, AWS_DYNAMODB_SEGMENT, AWS_DYNAMODB_SELECT, AWS_DYNAMODB_TABLE_COUNT, AWS_DYNAMODB_TABLE_NAMES, AWS_DYNAMODB_TOTAL_SEGMENTS, AWS_REQUEST_EXTENDED_ID, AWS_S3_BUCKET, AWS_SECRETSMANAGER_SECRET_ARN, AWS_SNS_TOPIC_ARN, AWS_STEP_FUNCTIONS_ACTIVITY_ARN, AWS_STEP_FUNCTIONS_STATE_MACHINE_ARN, BUGTRACK_GRAPHQL_OPERATION, BUGTRACK_KIND, BUGTRACK_LINK_TYPE, BUGTRACK_OP, BUGTRACK_ORIGIN, BUGTRACK_SEGMENT_NAME_SOURCE, CACHE_HIT, CACHE_ITEM_SIZE, CACHE_KEY, CACHE_OPERATION, CLOUD_REGION, CODE_FUNCTION_NAME, DB_COLLECTION_NAME, DB_CONNECTION_STRING, DB_NAMESPACE, DB_OPERATION_BATCH_SIZE, DB_OPERATION_NAME, DB_QUERY_SUMMARY, DB_QUERY_TEXT, DB_RESPONSE_RETURNED_ROWS, DB_RESPONSE_STATUS_CODE, DB_STATEMENT, DB_STORED_PROCEDURE_NAME, DB_SYSTEM, DB_SYSTEM_NAME, DB_USER, ERROR_TYPE, FAAS_INVOCATION_ID, FAAS_INVOKED_NAME, FAAS_INVOKED_PROVIDER, FAAS_INVOKED_REGION, FAAS_NAME, FAAS_TRIGGER, GCP_FUNCTION_CONTEXT_TYPE, GEN_AI_AGENT_NAME, GEN_AI_CONVERSATION_ID, GEN_AI_COST_CACHE_CREATION_INPUT_TOKENS, GEN_AI_COST_CACHE_READ_INPUT_TOKENS, GEN_AI_COST_INPUT_TOKENS, GEN_AI_COST_OUTPUT_TOKENS, GEN_AI_COST_TOTAL_TOKENS, GEN_AI_EMBEDDINGS_INPUT, GEN_AI_FUNCTION_ID, GEN_AI_INPUT_MESSAGES, GEN_AI_OPERATION_NAME, GEN_AI_OUTPUT_MESSAGES, GEN_AI_PROVIDER_NAME, GEN_AI_REQUEST_FREQUENCY_PENALTY, GEN_AI_REQUEST_MAX_TOKENS, GEN_AI_REQUEST_MODEL, GEN_AI_REQUEST_PRESENCE_PENALTY, GEN_AI_REQUEST_REASONING_LEVEL, GEN_AI_REQUEST_SEED, GEN_AI_REQUEST_STOP_SEQUENCES, GEN_AI_REQUEST_TEMPERATURE, GEN_AI_REQUEST_TOP_K, GEN_AI_REQUEST_TOP_P, GEN_AI_RESPONSE_FINISH_REASONS, GEN_AI_RESPONSE_ID, GEN_AI_RESPONSE_MODEL, GEN_AI_RESPONSE_STREAMING, GEN_AI_SYSTEM_INSTRUCTIONS, GEN_AI_TOOL_CALL_ARGUMENTS, GEN_AI_TOOL_CALL_RESULT, GEN_AI_TOOL_DEFINITIONS, GEN_AI_TOOL_DESCRIPTION, GEN_AI_TOOL_NAME, GEN_AI_USAGE_CACHE_CREATION_INPUT_TOKENS, GEN_AI_USAGE_CACHE_READ_INPUT_TOKENS, GEN_AI_USAGE_INPUT_TOKENS, GEN_AI_USAGE_OUTPUT_TOKENS, GEN_AI_USAGE_REASONING_OUTPUT_TOKENS, GEN_AI_USAGE_TOTAL_TOKENS, GRAPHQL_DOCUMENT, GRAPHQL_OPERATION_NAME, GRAPHQL_OPERATION_TYPE, GRAPHQL_PROCESSING_TYPE, HAPI_EXT_TYPE, HAPI_PLUGIN_NAME, HAPI_TYPE, HTTP_REQUEST_METHOD, HTTP_RESPONSE_STATUS_CODE, HTTP_ROUTE, KOA_TYPE, MESSAGING_BATCH_MESSAGE_COUNT, MESSAGING_BULLMQ_FLOW_NAME, MESSAGING_BULLMQ_JOB_ATTEMPT_FINISHED_TIMESTAMP, MESSAGING_BULLMQ_JOB_BULK_NAMES, MESSAGING_BULLMQ_JOB_DEDUPLICATION_KEY, MESSAGING_BULLMQ_JOB_IDS, MESSAGING_BULLMQ_JOB_KEY, MESSAGING_BULLMQ_JOB_NAME, MESSAGING_BULLMQ_JOB_PROCESSED_TIMESTAMP, MESSAGING_BULLMQ_JOB_SCHEDULER_ID, MESSAGING_BULLMQ_JOB_STATE, MESSAGING_BULLMQ_JOB_TYPE, MESSAGING_BULLMQ_QUEUE_CLEAN_COUNT, MESSAGING_BULLMQ_QUEUE_CLEAN_LIMIT, MESSAGING_BULLMQ_QUEUE_DRAIN_DELAY, MESSAGING_BULLMQ_QUEUE_EVENT_MAX_LENGTH, MESSAGING_BULLMQ_QUEUE_GRACE, MESSAGING_BULLMQ_QUEUE_JOBS_STATE, MESSAGING_BULLMQ_QUEUE_RATE_LIMIT, MESSAGING_BULLMQ_WORKER_DO_NOT_WAIT_ACTIVE, MESSAGING_BULLMQ_WORKER_FORCE_CLOSE, MESSAGING_BULLMQ_WORKER_JOBS_TO_EXTEND_LOCKS, MESSAGING_BULLMQ_WORKER_NAME, MESSAGING_BULLMQ_WORKER_RATE_LIMIT, MESSAGING_BULLMQ_WORKER_STALLED_JOBS, MESSAGING_CLIENT_ID, MESSAGING_DESTINATION, MESSAGING_DESTINATION_KIND, MESSAGING_DESTINATION_NAME, MESSAGING_DESTINATION_PARTITION_ID as ATTR_MESSAGING_DESTINATION_PARTITION_ID, MESSAGING_KAFKA_MESSAGE_KEY as ATTR_MESSAGING_KAFKA_MESSAGE_KEY, MESSAGING_KAFKA_MESSAGE_TOMBSTONE as ATTR_MESSAGING_KAFKA_MESSAGE_TOMBSTONE, MESSAGING_KAFKA_OFFSET as ATTR_MESSAGING_KAFKA_OFFSET, MESSAGING_MESSAGE_CONVERSATION_ID, MESSAGING_MESSAGE_ID, MESSAGING_MESSAGE_RETRY_COUNT, MESSAGING_OPERATION_NAME, MESSAGING_OPERATION_TYPE, MESSAGING_RABBITMQ_DESTINATION_ROUTING_KEY, MESSAGING_SYSTEM, NETWORK_PEER_ADDRESS, NETWORK_PEER_PORT, NETWORK_PROTOCOL_NAME, NETWORK_PROTOCOL_VERSION, NETWORK_TRANSPORT, RPC_METHOD, RPC_SERVICE, RPC_SYSTEM, RPC_SYSTEM_NAME, SERVER_ADDRESS, SERVER_EXT_TYPE, SERVER_PORT, URL_FULL, URL_PATH, VERCEL_AI_SETTINGS_CONTEXT_KEY_BASE, VERCEL_AI_TOOL_CALL_CONTEXT_KEY_BASE, _AWS_KINESIS_STREAM_NAME, _AWS_REQUEST_ID } from "@bugtrack/conventions/attributes";
+import { CACHE_GET, CACHE_PUT, CACHE_REMOVE, DB, DB_QUERY, FUNCTION_GCP, GEN_AI_CHAT, GEN_AI_DECIDE, GEN_AI_EMBEDDINGS, GEN_AI_EXECUTE_TOOL, GEN_AI_EXTRACT, GEN_AI_GENERATE_CONTENT, GEN_AI_INVOKE_AGENT, GEN_AI_RERANK, GRAPHQL, HANDLER, HTTP_SERVER, MIDDLEWARE, QUEUE, QUEUE_PROCESS, QUEUE_PUBLISH, QUEUE_RECEIVE, ROUTER, RPC } from "@bugtrack/conventions/op";
+import { $ as firebaseModuleNames, A as mysql2ModuleNames, B as langgraphModuleNames, C as orpcModuleNames, E as nodeCronModuleNames, F as mistralModuleNames, G as ioredisModuleNames, H as langchainModuleNames, I as mcpServerModuleNames, J as hapiModuleNames, L as piDurableModuleNames, M as mongooseModuleNames, N as mongodbModuleNames, O as neonModuleNames, P as openRouterModuleNames, Q as genericPoolModuleNames, S as pgModuleNames, T as nodeScheduleModuleNames, U as koaModuleNames, V as langchainEmbeddingsChannels, W as kafkajsModuleNames, X as graphqlModuleNames, Y as groqModuleNames, Z as googleGenAiModuleNames, _ as redisModuleNames, at as awsSdkModuleNames, b as prismaModuleNames, d as togetherAiModuleNames, et as expressModuleNames, f as tediousModuleNames, it as amqplibModuleNames, j as MONGOOSE_CONTEXT_CAPTURE_CHANNELS, k as mysqlModuleNames, l as vercelAiModuleNames, lt as bindTracingChannelToSpan, n as invokeOrchestrionInstrumentation, nt as clickhouseModuleNames, o as getInstrumentedModuleNames, ot as subscribe, p as tanstackAiModuleNames, q as honoModuleNames, rt as anthropicAiModuleNames, st as tracingChannel, t as CHANNELS, tt as cronModuleNames, u as typesafeModuleNames, ut as safeChannelCallback, v as PRISMA_LAZY_TERMINALS, w as openaiModuleNames, x as postgresJsModuleNames, y as prismaChannels, z as lruMemoizerModuleNames } from "./chunks/channels.js";
+import { $ as addRequestAttributes$1, $t as getGenAiSpanOp, A as createLangChainCallbackHandler, At as getProviderName$1, B as isInsidePiAiSpan, Bt as getEvaluationOutputMessages, C as instrumentStateGraphCompile, Ct as instrumentSessionToolRunner, D as getBooleanRecordingOptions, Dt as instrumentMessageStream, E as extractLLMFromParams, Et as instrumentAsyncIterableStream, F as getConversationIdMetadataFromConfig, Ft as extractRequestAttributes$3, G as TANSTACK_AI_INTEGRATION_NAME, Gt as getToolCallKey, H as PI_AI_INTEGRATION_NAME, Ht as GEN_AI_TOOL_CALL_ID_ATTRIBUTE, I as getInheritedLangChainCallbacks, It as instrumentOpenAiClient, J as addResponseAttributes$5, Jt as runGenAiSpanStart, K as TANSTACK_AI_MIDDLEWARE_BRAND, Kt as OPENAI_INTEGRATION_NAME, L as LANGCHAIN_INTEGRATION_NAME, Lt as instrumentStream$2, M as instrumentLangChainEmbeddings, Mt as ANTHROPIC_AI_INTEGRATION_NAME, N as recordTypeSafeClassifierState, Nt as ANTHROPIC_AI_ORIGIN, O as wrapToolsWithSpans, Ot as addResponseAttributes$1, P as _INTERNAL_mergeLangChainCallbackHandler, Pt as addRequestAttributes, Q as TYPESAFE_INTEGRATION_NAME, Qt as getErrorStatus, R as instrumentWorkersAiClient, Rt as addResponseAttributes$3, S as instrumentStateGraph, St as instrumentAnthropicAiClient, T as extractAgentNameFromParams, Tt as withCleanScopes, U as PI_AI_ORIGIN, Ut as traceStream, V as shouldSkipAiProviderSpan, Vt as GEN_AI_REQUEST_STREAM_ATTRIBUTE, W as OUTPUT_CHUNK_TYPES, Wt as recordTimeToFirstChunk, X as onSystemOneResponse, Xt as endStreamSpan, Y as instrumentTypeSafeClient, Yt as BLOB_SUBSTITUTE, Z as startDecideSpan, Zt as extractSystemInstructions, _t as getInteractionOperation, a as piAiMessagesToGenAiMessages, an as markCancelledIfAborted, at as instrumentEventStream, b as instrumentCompiledGraph, bt as addPrivateRequestAttributes, c as FLUE_INTEGRATION_NAME, cn as setOutputMessagesAttribute, ct as MISTRAL_INTEGRATION_NAME, d as resolvePiAiRecordingOptions, dt as addResponseAttributes$2, en as getRequestSignal, et as extractRequestAttributes$4, f as setPiAiDriverOptions, ft as extractRequestAttributes$2, gt as instrumentStream$1, ht as resolveChatParams, i as piAiFinishReason, in as mapObjectValues, it as getSpanName$2, j as _INTERNAL_getLangChainEmbeddingsSpanOptions, jt as messagesFromParams, k as LANGGRAPH_INTEGRATION_NAME, kt as getMessagesAttributes, l as FLUE_MODULE_NAME, lt as MISTRAL_ORIGIN, mt as instrumentGoogleGenAIClient, n as piAiAssistantMessageToGenAiMessage, nn as isCallerAbort, nt as addResponseAttributes$4, o as piAiSystemInstructions, on as resolveGenAiCallRecording, ot as traceEventStream, p as BugTrackMastraExporter, pt as getCallAbortSignal, q as TANSTACK_AI_ORIGIN, qt as runGenAiSpanEnd, r as piAiContentToString, rn as isReadableStream, rt as getMistralRequestSignal, s as piAiToolDefinitions, sn as resolveRecordingOption, st as contentToString, t as createFlueInstrumentation, tn as getTokenUsageAttributes, tt as instrumentMistralAiClient, u as getPiAiDriver, ut as addPrivateRequestAttributes$1, vt as instrumentInteractionStream, w as isInsideManualLangGraphInstrumentation, wt as instrumentToolRunner, x as instrumentCreateReactAgent, xt as extractRequestAttributes$1, yt as GOOGLE_GENAI_INTEGRATION_NAME, z as WORKERS_AI_INTEGRATION_NAME, zt as getEvaluationInputMessages } from "./chunks/shared-ai~index~index.no-diagnostic-channels.js";
+import { MESSAGING_PROCESS_DURATION } from "@bugtrack/conventions/metrics";
+import { r as piAiModuleNames } from "./chunks/shared-ai~index~index.no-diagnostic-channels~orchestrion/config/index~orchestrion/bundler/v~lgc3eia0.js";
+import { t as mastraIntegration } from "./integrations/mastra.js";
+import { HTTP_ON_SERVER_REQUEST, flushIfServerless, handleServedNodeTunnelRequest, httpServerHandlesTunnel, serveTunnelIntegration, setNodeTunnelHandler, wrapMcpServerWithBugTrack } from "@bugtrack/core/server";
+import { posix, sep } from "node:path";
+import { EventEmitter } from "node:events";
+import * as net from "node:net";
+import { i as getParameterizedRoute, n as captureNitroRequestError, r as INTEGRATION_NAME$37, t as instrumentNitroTasks } from "./chunks/instrumentTasks.js";
+// src/integrations/koa/koa-error-handler.ts
+const ERROR_HANDLER_ATTACHED = "__BUGTRACK_KOA_ERROR_HANDLER_ATTACHED__";
+/**
+* Key under which the koa instrumentation stashes the request's active span on
+* the koa `ctx`. Koa emits its `error` event from `handleRequest`'s `.catch()`,
+* *after* the middleware chain has unwound and no span is active — so we capture
+* within this stashed span to keep the error linked to the request's trace.
+*/
+const KOA_CONTEXT_SPAN = "__BUGTRACK_KOA_SPAN__";
+/**
+* Attach a BugTrack error listener to a koa app's `error` event.
+*
+* Koa emits `'error'` for every request error that bubbles up unhandled, so a
+* single `app.on('error')` listener captures the same errors a top-level
+* try/catch middleware would — without depending on middleware order. The error
+* is captured within the request's koa span (stashed on the koa `ctx` under
+* {@link KOA_CONTEXT_SPAN}) so it keeps its trace linkage, since koa emits the
+* event after the middleware spans have already ended.
+*
+* Idempotent — the app is marked so auto-registration (via the `callback`
+* channel) and any explicit `setupKoaErrorHandler` call never stack up multiple
+* listeners.
+*
+* @deprecated Internal. The error handler is registered automatically by the koa
+* instrumentation; there is no need to call this directly. It is exported only
+* so the deprecated `setupKoaErrorHandler` can delegate to it, and will be
+* removed in a future major version.
+*/
+function attachKoaErrorHandler(app) {
+	const markedApp = app;
+	if (!markedApp || typeof markedApp.on !== "function" || markedApp[ERROR_HANDLER_ATTACHED]) return;
+	addNonEnumerableProperty(markedApp, ERROR_HANDLER_ATTACHED, true);
+	markedApp.on("error", (error, context) => {
+		const span = context?.[KOA_CONTEXT_SPAN];
+		const capture = () => {
+			captureException(error, { mechanism: {
+				type: "auto.middleware.koa",
+				handled: false
+			} });
+		};
+		if (span) withActiveSpan(span, capture);
+		else capture();
+	});
+}
+// src/integrations/hapi/hapi-types.ts
+const LIFECYCLE_EXT_POINTS = [
+	"onPreAuth",
+	"onCredentials",
+	"onPostAuth",
+	"onPreHandler",
+	"onPostHandler",
+	"onPreResponse",
+	"onRequest"
+];
+/**
+* This symbol is used to mark a Hapi route handler or server extension handler as
+* already patched, since it's possible to use these handlers multiple times
+* i.e. when allowing multiple versions of one plugin, or when registering a plugin
+* multiple times on different servers.
+*/
+const handlerPatched = Symbol("hapi-handler-patched");
+const HapiLayerType = {
+	ROUTER: "router",
+	PLUGIN: "plugin",
+	EXT: "server.ext"
+};
+const HapiLifecycleMethodNames = /* @__PURE__ */ new Set(LIFECYCLE_EXT_POINTS);
+// src/integrations/hapi/hapi-utils.ts
+/**
+* Default function deciding whether an error should be sent to BugTrack.
+*
+* Captures 5xx errors and any error whose status can't be resolved; skips 3xx
+* and 4xx (client errors / redirects) and 2xx-and-below outliers are captured
+* as they usually signal an unmapped thrown error. Mirrors the defaults used by
+* the other server framework integrations.
+*/
+function defaultShouldHandleError$3(error, request) {
+	const statusCode = getResponseStatusCode$1(request, error);
+	if (typeof statusCode !== "number") return true;
+	return statusCode >= 500 || statusCode <= 299;
+}
+/**
+* Resolve the HTTP status for an errored hapi request: prefer the resolved
+* response (Boom `output.statusCode`, else `statusCode`), falling back to a Boom
+* error passed directly.
+*/
+function getResponseStatusCode$1(request, error) {
+	const response = request.response;
+	if (isObjectLike(response)) {
+		if (response.isBoom && isObjectLike(response.output) && typeof response.output.statusCode === "number") return response.output.statusCode;
+		if (typeof response.statusCode === "number") return response.statusCode;
+	}
+	if (isObjectLike(error) && isObjectLike(error.output) && typeof error.output.statusCode === "number") return error.output.statusCode;
+}
+const isLifecycleExtType = (variableToCheck) => {
+	return typeof variableToCheck === "string" && HapiLifecycleMethodNames.has(variableToCheck);
+};
+const isLifecycleExtEventObj = (variableToCheck) => {
+	const event = variableToCheck?.type;
+	return event !== void 0 && isLifecycleExtType(event);
+};
+const isDirectExtInput = (variableToCheck) => {
+	return Array.isArray(variableToCheck) && variableToCheck.length <= 3 && isLifecycleExtType(variableToCheck[0]) && typeof variableToCheck[1] === "function";
+};
+const isPatchableExtMethod = (variableToCheck) => {
+	return !Array.isArray(variableToCheck);
+};
+/** Build the span name and attributes for a Hapi route. */
+const getRouteMetadata = ({ path, method, pluginName }) => {
+	const attributes = {
+		[HTTP_ROUTE]: path,
+		[HTTP_REQUEST_METHOD]: method
+	};
+	if (pluginName) {
+		attributes[HAPI_TYPE] = HapiLayerType.PLUGIN;
+		attributes[HAPI_PLUGIN_NAME] = pluginName;
+	} else attributes[HAPI_TYPE] = HapiLayerType.ROUTER;
+	const client = getClient();
+	const isStreamedSpan = !!client && hasSpanStreamingEnabled(client);
+	const fallbackName = pluginName ? REQUEST_HANDLER_SPAN_NAME_FALLBACK : ROUTER_SPAN_NAME_FALLBACK;
+	const staticName = method ? `${method} ${path}` : path;
+	return {
+		attributes,
+		name: isStreamedSpan ? path || fallbackName : staticName
+	};
+};
+/** Build the span name and attributes for a Hapi server extension. */
+const getExtMetadata = (extPoint, pluginName, methodName) => {
+	let baseName = `ext - ${extPoint}`;
+	if (methodName && methodName !== "method") baseName = `ext - ${extPoint} - ${methodName}`;
+	const attributes = {
+		[HAPI_EXT_TYPE]: extPoint,
+		[SERVER_EXT_TYPE]: extPoint,
+		[HAPI_TYPE]: HapiLayerType.EXT
+	};
+	if (pluginName) return {
+		attributes: {
+			...attributes,
+			[HAPI_PLUGIN_NAME]: pluginName
+		},
+		name: `${pluginName}: ${baseName}`
+	};
+	return {
+		attributes,
+		name: baseName
+	};
+};
+const HAPI_TYPE_TO_SPAN_OP = /* @__PURE__ */ (() => ({
+	[HapiLayerType.PLUGIN]: HANDLER,
+	[HapiLayerType.ROUTER]: ROUTER,
+	[HapiLayerType.EXT]: MIDDLEWARE
+}))();
+function startMetadataSpan(metadata, original) {
+	const hapiType = metadata.attributes[HAPI_TYPE];
+	const op = hapiType ? HAPI_TYPE_TO_SPAN_OP[hapiType] : void 0;
+	return startSpan$1({
+		name: metadata.name,
+		attributes: {
+			...metadata.attributes,
+			[BUGTRACK_OP]: op,
+			[BUGTRACK_ORIGIN]: "auto.http.hapi"
+		}
+	}, original);
+}
+function getRequestMethod(request) {
+	return isObjectLike(request) && typeof request.method === "string" ? request.method.toUpperCase() : void 0;
+}
+/**
+* Patches each individual route handler method in order to create the span. It
+* does not create spans when there is no parent span.
+*/
+function wrapRouteHandler(route, pluginName) {
+	if (route[handlerPatched] === true) return route;
+	route[handlerPatched] = true;
+	const wrapHandler = (oldHandler) => {
+		return function(...params) {
+			if (!getActiveSpan()) return oldHandler.call(this, ...params);
+			setHttpServerSpanRouteAttribute(route.path);
+			return startMetadataSpan(getRouteMetadata({
+				path: route.path,
+				method: getRequestMethod(params[0]),
+				pluginName
+			}), () => oldHandler.call(this, ...params));
+		};
+	};
+	if (typeof route.handler === "function") route.handler = wrapHandler(route.handler);
+	else if (typeof route.options === "function") {
+		const oldOptions = route.options;
+		route.options = function(server) {
+			const options = oldOptions(server);
+			if (typeof options.handler === "function") options.handler = wrapHandler(options.handler);
+			return options;
+		};
+	} else if (typeof route.options?.handler === "function") route.options.handler = wrapHandler(route.options.handler);
+	return route;
+}
+/**
+* Wraps request extension methods to add instrumentation to each new extension
+* handler. It does not create spans when there is no parent span.
+*/
+function wrapExtMethods(method, extPoint, pluginName) {
+	if (Array.isArray(method)) {
+		for (const [i, m] of method.entries()) method[i] = wrapExtMethods(m, extPoint);
+		return method;
+	} else if (isPatchableExtMethod(method)) {
+		if (method[handlerPatched] === true) return method;
+		method[handlerPatched] = true;
+		const newHandler = function(...params) {
+			if (!getActiveSpan()) return method.apply(this, params);
+			return startMetadataSpan(getExtMetadata(extPoint, pluginName, method.name), () => method.apply(void 0, params));
+		};
+		newHandler[handlerPatched] = true;
+		return newHandler;
+	}
+	return method;
+}
+/**
+* Wrap the route handler(s) in the live `server.route` arguments array, mutating
+* `args[0]` in place. `args[0]` is either a single route options object or an
+* array of them. Idempotent via the `handlerPatched` marker.
+*/
+function wrapRouteArguments(args, pluginName) {
+	const route = args[0];
+	if (Array.isArray(route)) for (const [i, r] of route.entries()) route[i] = wrapRouteHandler(r, pluginName);
+	else args[0] = wrapRouteHandler(route, pluginName);
+}
+/**
+* Wrap the extension method(s) in the live `server.ext` arguments array,
+* mutating `args` in place. Handles the three accepted input shapes:
+* `(eventsArray)`, `(lifecycleEventObject)`, and `(extTypeString, method, options)`.
+* Idempotent via the `handlerPatched` marker.
+*/
+function wrapExtArguments(args, pluginName) {
+	if (Array.isArray(args[0])) {
+		const eventsList = args[0];
+		for (const [i, eventObj] of eventsList.entries()) if (isLifecycleExtType(eventObj.type)) {
+			const lifecycleEventObj = eventObj;
+			lifecycleEventObj.method = wrapExtMethods(lifecycleEventObj.method, eventObj.type, pluginName);
+			eventsList[i] = lifecycleEventObj;
+		}
+		return;
+	} else if (isDirectExtInput(args)) {
+		const extInput = args;
+		args[1] = wrapExtMethods(extInput[1], extInput[0], pluginName);
+		return;
+	} else if (isLifecycleExtEventObj(args[0])) {
+		const lifecycleEventObj = args[0];
+		lifecycleEventObj.method = wrapExtMethods(lifecycleEventObj.method, lifecycleEventObj.type, pluginName);
+	}
+}
+// src/integrations/hapi/hapi-error-handler.ts
+const ERROR_HANDLER_STATE = "__BUGTRACK_HAPI_ERROR_HANDLER_STATE__";
+function isErrorEvent(event) {
+	return !!(event && typeof event === "object" && "error" in event && event.error);
+}
+/**
+* Attach a BugTrack error listener to a Hapi server's shared event emitter.
+*
+* The listener sets the isolation scope's transaction name from the errored
+* route and captures the error. It is attached once per server: hapi shares one
+* event emitter (`core.events`) across the root server and every plugin clone,
+* so a single listener covers all requests.
+*
+* Idempotent — the emitter carries the handler state, so auto-registration (via
+* the `start` / `initialize` channels) and any explicit `setupHapiErrorHandler`
+* call never stack up multiple listeners.
+*
+* `shouldHandleError` gates which errors are captured (defaults to
+* {@link defaultShouldHandleError}). When omitted, a previously installed
+* predicate is left untouched; when provided, it overrides whatever was set
+* before — so the integration's configured predicate wins over a prior
+* default-valued attach, regardless of ordering.
+*/
+function attachHapiErrorHandler$1(server, shouldHandleError) {
+	const events = server?.events;
+	if (!events) return;
+	const existingState = events[ERROR_HANDLER_STATE];
+	if (existingState) {
+		if (shouldHandleError) existingState.shouldHandleError = shouldHandleError;
+		return;
+	}
+	const state = { shouldHandleError: shouldHandleError ?? defaultShouldHandleError$3 };
+	addNonEnumerableProperty(events, ERROR_HANDLER_STATE, state);
+	events.on({
+		name: "request",
+		channels: ["error"]
+	}, (request, event) => {
+		if (getIsolationScope() !== getDefaultIsolationScope()) {
+			const route = request.route;
+			if (route?.path) getIsolationScope().setTransactionName(`${request.method.toUpperCase()} ${route.path}`);
+		} else DEBUG_BUILD && debug.warn("Isolation scope is still the default isolation scope - skipping setting transactionName");
+		if (isErrorEvent(event) && state.shouldHandleError(event.error, request)) captureException(event.error, { mechanism: {
+			type: "auto.function.hapi",
+			handled: false
+		} });
+	});
+}
+// src/utils/moduleInjected.ts
+/**
+* Record a bundler-injected module and notify channel integrations. This is the
+* runtime target of the snippet the `tracingChannelImport` override splices
+* into every instrumented module (see
+* `orchestrion/bundler/moduleInjectedTransform.ts`), so it runs when that module
+* is first evaluated — the moment its diagnostics channels can start publishing.
+*
+* Lives on the main `@bugtrack/server-utils` entry, not the orchestrion one: it is
+* a plain runtime helper (reads the global marker, emits a client event) with no
+* dependency on the orchestrion bundler/config code, and the injected snippet
+* imports it from the same entry as the subscriber factories.
+*
+* It records the module name on the global orchestrion marker, stores the
+* module's channel-subscriber integration factory (when the module has one)
+* keyed by module name, and emits the `orchestrion.module-injected` client
+* event. Recording happens BEFORE the emit so listeners triggered by the event
+* can read the marker.
+*
+* Deliberately record-and-emit only — no `addIntegration` here. Whether an
+* integration is *installed* is each SDK's policy: `@bugtrack/node` registers its
+* channel integrations statically and only needs the event to trigger their
+* lazy subscription (so a user who removed one from `integrations` stays opted
+* out), while a bundler-only SDK like `@bugtrack/cloudflare` instantiates the
+* stored factories at `init()` and listens for this event to pick up modules
+* that evaluate later (e.g. a lazily-required driver after a per-request
+* `init()` already snapshotted the marker).
+*/
+function orchestrionModuleInjected(moduleName, integrationFn) {
+	const marker = GLOBAL_OBJ.__BUGTRACK_ORCHESTRION__ ?? (GLOBAL_OBJ.__BUGTRACK_ORCHESTRION__ = {});
+	if (marker.bundler === void 0 || marker.bundler instanceof Set) (marker.bundler ?? (marker.bundler = /* @__PURE__ */ new Set())).add(moduleName);
+	if (integrationFn) (marker.integrations ?? (marker.integrations = /* @__PURE__ */ new Map())).set(moduleName, integrationFn);
+	getClient()?.emit("orchestrion.module-injected", moduleName);
+}
+// src/integrations/vercel-ai/gen-ai-recording-mode.ts
+const eveRecordingClients = /* @__PURE__ */ new WeakSet();
+/**
+* Mark this client as running under eve, so the Vercel AI channel subscriber records gen_ai
+* inputs/outputs by default, as far as `ai` still provides them.
+*
+* eve stamps every AI SDK call with `recordInputs`/`recordOutputs: false` as its framework default
+* (its content-capture default is "public conversations only"). That per-call flag on the
+* `ai:telemetry` channel event otherwise outranks the global `dataCollection.genAI` setting, so
+* message content would be dropped even when the user wants it. In this mode the per-call flag is
+* treated as eve's default rather than an end-user decision: an explicit `recordInputs`/`recordOutputs`
+* on the integration or a `dataCollection.genAI` setting still takes precedence.
+*
+* `ai` >= 7.0.163 strips content from calls with these flags set to false and publishes no channel result. The
+* subscriber then reads the result itself and honors the per-call flags, so this mode only applies to results
+* `ai` publishes. eve 1.0.0-rc.10 to 1.13 sets the flags from `BugTrack.eveInstrumentation()`'s `tracePolicy`, and
+* eve >= 1.14 from the app's `otel({ tracePolicy })`.
+*/
+function markEveGenAiRecordingDefault(client) {
+	eveRecordingClients.add(client);
+}
+function isEveGenAiRecordingDefault(client) {
+	return eveRecordingClients.has(client);
+}
+// src/eve.ts
+/**
+* Builds the hook definition for an eve `agent/hooks/*.ts` file that tags a session's AI spans with
+* a BugTrack conversation id, linking every turn of the session in the Agents "Conversations" view.
+*
+* ```ts
+* // agent/hooks/bugtrack.ts
+* import * as BugTrack from '@bugtrack/node';
+* import { defineHook } from 'eve/hooks';
+*
+* export default defineHook(BugTrack.eveConversationHook());
+* ```
+*
+* The id is set on the isolation scope; the default (always-on) `conversationIdIntegration` then
+* stamps `gen_ai.conversation.id` onto the gen_ai spans the Vercel AI instrumentation records for
+* that turn. That indirection is why the id has to be set here and not on the AI call: eve's session
+* id never reaches the AI SDK's telemetry channel, so it can only be attached via the scope.
+*
+* Subscribes to both `turn.started` and `step.started`. Each eve turn is a fresh durable-workflow
+* request with its own isolation scope, and a turn that parks and resumes (approvals, compaction)
+* resumes in yet another request; `turn.started` alone would miss the model calls after a resume.
+* `step.started` fires before every model call, so together they cover each request that produces
+* spans. Re-setting the same id is idempotent, so the overlap is harmless.
+*/
+function eveConversationHook(options = {}) {
+	const { getConversationId } = options;
+	const setConversationIdFromContext = (_event, context) => {
+		const conversationId = getConversationId ? getConversationId(context) : context.session.id;
+		setConversationId(conversationId);
+	};
+	return { events: {
+		"turn.started": setConversationIdFromContext,
+		"step.started": setConversationIdFromContext
+	} };
+}
+/**
+* Integration that handles tracing instrumentation of [eve](https://eve.dev) apps.
+*/
+const eveIntegration = /* @__PURE__ */ defineIntegration(() => {
+	return {
+		name: "Eve",
+		setup(client) {
+			markEveGenAiRecordingDefault(client);
+		}
+	};
+});
+/**
+* The eve `tracePolicy` for BugTrack's instrumentation file. It always asks for full results, and BugTrack filters content
+* when it builds spans, like the other AI integrations do.
+*
+* On eve 1.0.0-rc.10 to 1.13 this also sets the AI SDK's `recordInputs`/`recordOutputs` flags, which `ai` >= 7.0.163
+* enforces. They apply to every AI SDK telemetry integration in the app, so those filter content with their own
+* settings, as eve documents. On eve >= 1.14 only the app's `otel({ tracePolicy })` sets these flags.
+*/
+function eveTracePolicy() {
+	return {
+		emit: true,
+		recordInputs: true,
+		recordOutputs: true
+	};
+}
+// src/integrations/fastify/utils.ts
+const INTEGRATION_NAME$36 = "Fastify";
+/**
+* Default function to determine if an error should be sent to BugTrack
+*
+* 3xx and 4xx errors are not sent by default.
+*/
+function defaultShouldHandleError$2(error, _request, reply) {
+	const statusCode = getReplyStatusCode(error, reply);
+	return statusCode >= 500 || statusCode <= 299;
+}
+/**
+* Fastify runs `onError` hooks before it applies the error's status to the reply
+* (e.g. for a request body that fails to parse), so `reply.statusCode` can still be
+* the default 200. In that case, resolve the status the same way Fastify will.
+*/
+function getReplyStatusCode(error, reply) {
+	if (reply.statusCode !== 200) return reply.statusCode;
+	const errorStatusCode = Number(getErrorStatusCode(error));
+	return errorStatusCode >= 400 ? errorStatusCode : 500;
+}
+function getErrorStatusCode(error) {
+	if (!isObjectLike(error)) return;
+	return "statusCode" in error && error.statusCode || "status" in error && error.status;
+}
+// src/integrations/fastify/errors.ts
+const kErrorCaptured = Symbol("bugtrack.fastifyErrorCaptured");
+function getFastifyIntegration() {
+	return getClient()?.getIntegrationByName(INTEGRATION_NAME$36);
+}
+/**
+* Subscribe to the Fastify v5 error diagnostics channel.
+*/
+function subscribeToFastifyErrorChannel() {
+	subscribe("tracing:fastify.request.handler:error", (message) => {
+		const { error, request, reply } = message;
+		handleFastifyError(request, reply, error);
+	});
+}
+/**
+* Handle a Fastify error, and possibly send it to BugTrack.
+*
+* On Fastify v5 a route handler error surfaces on both the diagnostics channel
+* and the `onError` hook, so this runs twice for the same request. We mark the
+* request with a non-enumerable symbol once it has been captured, and bail out
+* on subsequent calls, so the same error is only sent once. Errors that reach
+* only one path (e.g. thrown in an `onRequest` hook, or on Fastify v3/v4 which
+* has no channel) are captured once.
+*/
+function handleFastifyError(request, reply, error) {
+	if (request[kErrorCaptured]) return;
+	if ((getFastifyIntegration()?.getShouldHandleError() || defaultShouldHandleError$2)(error, request, reply)) {
+		addNonEnumerableProperty(request, kErrorCaptured, true);
+		captureException(error, { mechanism: {
+			handled: false,
+			type: "auto.function.fastify"
+		} });
+	}
+}
+// src/integrations/fastify/instrumentation.ts
+const ORIGIN$23 = "auto.http.fastify";
+const FASTIFY_HOOKS = [
+	"onRequest",
+	"preParsing",
+	"preValidation",
+	"preHandler",
+	"preSerialization",
+	"onSend",
+	"onResponse",
+	"onError"
+];
+const ATTRIBUTE_HOOK_NAME = "hook.name";
+const ATTRIBUTE_FASTIFY_TYPE = "fastify.type";
+const ATTRIBUTE_HOOK_CALLBACK_NAME = "hook.callback.name";
+const HOOK_TYPE_ROUTE = "route-hook";
+const HOOK_TYPE_INSTANCE = "hook";
+const HOOK_TYPE_HANDLER = "request-handler";
+const ANONYMOUS_FUNCTION_NAME = "anonymous";
+const kRequestSpan = Symbol("bugtrack fastify request span");
+const kAddHookOriginal = Symbol("bugtrack fastify addHook original");
+const kSetNotFoundOriginal = Symbol("bugtrack fastify setNotFoundHandler original");
+const kInstrumentHooks = Symbol("bugtrack fastify instrumentHooks");
+/**
+* Read the matched route URL off a request. Fastify >=4 exposes it on `request.routeOptions.url`,
+* while v3 only has the (since-removed-in-v5) `request.routerPath`.
+*/
+function getRequestRouteUrl(request) {
+	return request.routeOptions?.url ?? request.routerPath;
+}
+/**
+* Detect whether one of a wrapped handler's arguments is the Fastify request. We can't rely on a
+* single property since the route metadata moved from `routerPath` (v3) to `routeOptions` (>=4),
+* so we accept either shape.
+*/
+function isFastifyRequest(arg) {
+	return isObjectLike(arg) && !!arg.method && !!arg.url && (!!arg.routeOptions || "routerPath" in arg);
+}
+/**
+* Wire up the request/hook/handler spans and error handling on a Fastify instance.
+*
+* This runs synchronously from the `fastify.initialization` diagnostics channel, which fires while
+* `Fastify()` is still constructing the instance, before any user code runs. Doing it synchronously
+* (rather than via `instance.register()`, which defers the work until the boot phase) is what lets us
+* patch `addHook`/`setNotFoundHandler` in time: `addHook` runs immediately, so hooks a user adds
+* synchronously before `listen()`/`ready()` would otherwise slip through un-instrumented.
+*/
+function instrumentFastifyInstance(instance, options = {}) {
+	instance.decorate(kInstrumentHooks, options.instrumentHooks ?? true);
+	instance.decorate(kAddHookOriginal, instance.addHook);
+	instance.decorate(kSetNotFoundOriginal, instance.setNotFoundHandler);
+	instance.decorateRequest("opentelemetry", function opentelemetry() {
+		return { span: this[kRequestSpan] };
+	});
+	instance.decorateRequest(kRequestSpan, null);
+	instance.addHook("onRoute", onRoute);
+	instance.addHook("onRequest", onRequest);
+	instance.addHook("onResponse", onResponse);
+	instance.addHook("onError", async (request, reply, error) => {
+		handleFastifyError(request, reply, error);
+	});
+	instance.addHook = addHookPatched;
+	instance.setNotFoundHandler = setNotFoundHandlerPatched;
+}
+function onRoute(routeOptions) {
+	for (const hook of FASTIFY_HOOKS) {
+		if (!shouldInstrumentHook(this, hook)) continue;
+		const handlerLike = routeOptions[hook];
+		if (typeof handlerLike === "function") routeOptions[hook] = handlerWrapper(handlerLike, hook, routeHookAttributes(this.pluginName, hook, handlerLike, routeOptions.url));
+		else if (Array.isArray(handlerLike)) routeOptions[hook] = handlerLike.map((handler) => handlerWrapper(handler, hook, routeHookAttributes(this.pluginName, hook, handler, routeOptions.url)));
+	}
+	routeOptions.onSend = appendRouteHook(routeOptions.onSend, finalizeResponseSpanHook);
+	routeOptions.onError = appendRouteHook(routeOptions.onError, recordErrorInSpanHook);
+	routeOptions.handler = handlerWrapper(routeOptions.handler, "handler", {
+		[ATTRIBUTE_HOOK_NAME]: `${this.pluginName} - route-handler`,
+		[ATTRIBUTE_FASTIFY_TYPE]: HOOK_TYPE_HANDLER,
+		[HTTP_ROUTE]: routeOptions.url,
+		[ATTRIBUTE_HOOK_CALLBACK_NAME]: routeOptions.handler.name.length > 0 ? routeOptions.handler.name : ANONYMOUS_FUNCTION_NAME
+	});
+}
+function routeHookAttributes(pluginName, hook, handler, url) {
+	return {
+		[ATTRIBUTE_HOOK_NAME]: `${pluginName} - route -> ${hook}`,
+		[ATTRIBUTE_FASTIFY_TYPE]: HOOK_TYPE_ROUTE,
+		[HTTP_ROUTE]: url,
+		[ATTRIBUTE_HOOK_CALLBACK_NAME]: handler.name?.length > 0 ? handler.name : ANONYMOUS_FUNCTION_NAME
+	};
+}
+function appendRouteHook(existing, hook) {
+	if (existing == null) return hook;
+	return Array.isArray(existing) ? [...existing, hook] : [existing, hook];
+}
+function onRequest(request, _reply, hookDone) {
+	const routeName = getRequestRouteUrl(request);
+	const method = request.method || "GET";
+	getIsolationScope().setTransactionName(`${method} ${routeName}`);
+	if (!getActiveSpan()) {
+		hookDone();
+		return;
+	}
+	const attributes = {
+		[BUGTRACK_ORIGIN]: ORIGIN$23,
+		[BUGTRACK_OP]: HANDLER,
+		[HTTP_REQUEST_METHOD]: request.method,
+		[URL_PATH]: request.url
+	};
+	const route = getRequestRouteUrl(request);
+	if (route != null) {
+		attributes[HTTP_ROUTE] = route;
+		setHttpServerSpanRouteAttribute(route);
+	}
+	const client = getClient();
+	const isStreamedSpan = !!client && hasSpanStreamingEnabled(client);
+	startSpanManual({
+		name: isStreamedSpan ? route || REQUEST_HANDLER_SPAN_NAME_FALLBACK : route != null ? `${request.method} ${route}` : "request",
+		attributes
+	}, (requestSpan) => {
+		request[kRequestSpan] = requestSpan;
+		hookDone();
+	});
+}
+function onResponse(request, reply, hookDone) {
+	const span = request[kRequestSpan];
+	if (span != null) {
+		span.setAttributes({ [HTTP_RESPONSE_STATUS_CODE]: reply.statusCode });
+		span.end();
+	}
+	request[kRequestSpan] = null;
+	hookDone();
+}
+function finalizeResponseSpanHook(request, reply, payload, hookDone) {
+	const span = request[kRequestSpan];
+	if (span != null) {
+		if (reply.statusCode >= 500) span.setStatus({ code: SPAN_STATUS_ERROR });
+		span.setAttributes({ [HTTP_RESPONSE_STATUS_CODE]: reply.statusCode });
+		span.end();
+	}
+	request[kRequestSpan] = null;
+	hookDone(null, payload);
+}
+function recordErrorInSpanHook(request, _reply, error, hookDone) {
+	const span = request[kRequestSpan];
+	if (span != null) span.setStatus({
+		code: SPAN_STATUS_ERROR,
+		message: error.message
+	});
+	hookDone();
+}
+function addHookPatched(name, hook) {
+	const addHookOriginal = this[kAddHookOriginal];
+	if (FASTIFY_HOOKS.includes(name) && shouldInstrumentHook(this, name)) return addHookOriginal.call(this, name, handlerWrapper(hook, name, {
+		[ATTRIBUTE_HOOK_NAME]: `${this.pluginName} - ${name}`,
+		[ATTRIBUTE_FASTIFY_TYPE]: HOOK_TYPE_INSTANCE,
+		[ATTRIBUTE_HOOK_CALLBACK_NAME]: hook.name?.length > 0 ? hook.name : ANONYMOUS_FUNCTION_NAME
+	}));
+	return addHookOriginal.call(this, name, hook);
+}
+function setNotFoundHandlerPatched(hooks, handler) {
+	const setNotFoundHandlerOriginal = this[kSetNotFoundOriginal];
+	if (typeof hooks === "function") {
+		setNotFoundHandlerOriginal.call(this, handlerWrapper(hooks, "notFoundHandler", {
+			[ATTRIBUTE_HOOK_NAME]: `${this.pluginName} - not-found-handler`,
+			[ATTRIBUTE_FASTIFY_TYPE]: HOOK_TYPE_INSTANCE,
+			[ATTRIBUTE_HOOK_CALLBACK_NAME]: hooks.name?.length > 0 ? hooks.name : ANONYMOUS_FUNCTION_NAME
+		}));
+		return;
+	}
+	if (hooks.preValidation != null && shouldInstrumentHook(this, "preValidation")) hooks.preValidation = handlerWrapper(hooks.preValidation, "notFoundHandler - preValidation", {
+		[ATTRIBUTE_HOOK_NAME]: `${this.pluginName} - not-found-handler - preValidation`,
+		[ATTRIBUTE_FASTIFY_TYPE]: HOOK_TYPE_INSTANCE,
+		[ATTRIBUTE_HOOK_CALLBACK_NAME]: hooks.preValidation.name?.length > 0 ? hooks.preValidation.name : ANONYMOUS_FUNCTION_NAME
+	});
+	if (hooks.preHandler != null && shouldInstrumentHook(this, "preHandler")) hooks.preHandler = handlerWrapper(hooks.preHandler, "notFoundHandler - preHandler", {
+		[ATTRIBUTE_HOOK_NAME]: `${this.pluginName} - not-found-handler - preHandler`,
+		[ATTRIBUTE_FASTIFY_TYPE]: HOOK_TYPE_INSTANCE,
+		[ATTRIBUTE_HOOK_CALLBACK_NAME]: hooks.preHandler.name?.length > 0 ? hooks.preHandler.name : ANONYMOUS_FUNCTION_NAME
+	});
+	if (handler == null) {
+		setNotFoundHandlerOriginal.call(this, hooks);
+		return;
+	}
+	setNotFoundHandlerOriginal.call(this, hooks, handlerWrapper(handler, "notFoundHandler", {
+		[ATTRIBUTE_HOOK_NAME]: `${this.pluginName} - not-found-handler`,
+		[ATTRIBUTE_FASTIFY_TYPE]: HOOK_TYPE_INSTANCE,
+		[ATTRIBUTE_HOOK_CALLBACK_NAME]: handler.name?.length > 0 ? handler.name : ANONYMOUS_FUNCTION_NAME
+	}));
+}
+function getRequestFromArgs(args) {
+	for (const arg of args) if (isFastifyRequest(arg)) return arg;
+	return null;
+}
+function shouldInstrumentHook(instance, hookName) {
+	const instrumentHooks = instance[kInstrumentHooks];
+	return typeof instrumentHooks === "boolean" ? instrumentHooks : instrumentHooks.includes(hookName);
+}
+function handlerWrapper(handler, hookName, spanAttributes = {}) {
+	return function handlerWrapped(...args) {
+		const request = getRequestFromArgs(args);
+		if (!request) return handler.call(this, ...args);
+		const parentSpan = request[kRequestSpan] ?? void 0;
+		const effectiveParentSpan = parentSpan ?? getActiveSpan();
+		if (!effectiveParentSpan || !spanIsSampled(effectiveParentSpan)) return handler.call(this, ...args);
+		const handlerName = handler.name?.length > 0 ? handler.name : this.pluginName ?? ANONYMOUS_FUNCTION_NAME;
+		const hookType = spanAttributes[ATTRIBUTE_FASTIFY_TYPE];
+		const op = hookType === HOOK_TYPE_INSTANCE ? MIDDLEWARE : hookType === HOOK_TYPE_HANDLER ? HANDLER : void 0;
+		const client = getClient();
+		const isStreamedRequestHandlerSpan = hookType === HOOK_TYPE_HANDLER && !!client && hasSpanStreamingEnabled(client);
+		const attributeHookName = spanAttributes[ATTRIBUTE_HOOK_NAME];
+		const name = isStreamedRequestHandlerSpan ? spanAttributes[HTTP_ROUTE] || REQUEST_HANDLER_SPAN_NAME_FALLBACK : op && typeof attributeHookName === "string" ? attributeHookName : `${hookName} - ${handlerName}`;
+		return startSpan$1({
+			name,
+			attributes: {
+				...spanAttributes,
+				[BUGTRACK_OP]: op,
+				[BUGTRACK_ORIGIN]: ORIGIN$23
+			},
+			parentSpan
+		}, () => handler.call(this, ...args));
+	};
+}
+let _isInstrumented$1 = false;
+/**
+* Set up the Fastify (>= 3.21.0 < 7) instrumentation by subscribing to the `fastify.initialization`
+* diagnostics channel and synchronously instrumenting every Fastify instance as it is created.
+* Only the options of the first call apply.
+*/
+function instrumentFastify(options = {}) {
+	if (_isInstrumented$1) return;
+	_isInstrumented$1 = true;
+	subscribe("fastify.initialization", (message) => {
+		const fastifyInstance = message.fastify;
+		if (fastifyInstance) instrumentFastifyInstance(fastifyInstance, options);
+	});
+}
+// src/integrations/fastify/index.ts
+const _fastifyIntegration = (({ shouldHandleError, instrumentHooks = true } = {}) => {
+	let _shouldHandleError;
+	return {
+		name: INTEGRATION_NAME$36,
+		setupOnce() {
+			_shouldHandleError = shouldHandleError || defaultShouldHandleError$2;
+			subscribeToFastifyErrorChannel();
+			instrumentFastify({ instrumentHooks });
+		},
+		getShouldHandleError() {
+			return _shouldHandleError;
+		}
+	};
+});
+/**
+* Adds BugTrack tracing instrumentation for [Fastify](https://fastify.dev/).
+* This integration supports Fastify v3.21.0-v6.
+*
+* For more information, see the [fastify documentation](https://docs.bugtrack.io/platforms/javascript/guides/fastify/).
+*
+* @example
+* ```javascript
+* const BugTrack = require('@bugtrack/node');
+*
+* BugTrack.init({
+*   integrations: [BugTrack.fastifyIntegration()],
+* })
+* ```
+*/
+const fastifyIntegration = /* @__PURE__ */ defineIntegration(_fastifyIntegration);
+/**
+* No-op kept so existing `setupFastifyErrorHandler(app)` calls keep working.
+* `fastifyIntegration` captures errors on its own.
+*
+* @deprecated Remove this call. To filter errors, set `shouldHandleError` on `fastifyIntegration` instead.
+*/
+function setupFastifyErrorHandler(_fastify) {}
+// src/integrations/prisma/global.ts
+const majorVersion = "7";
+const GLOBAL_INSTRUMENTATION_KEY = "PRISMA_INSTRUMENTATION";
+const GLOBAL_VERSIONED_INSTRUMENTATION_KEY = /* @__PURE__ */ (() => `V${majorVersion}_PRISMA_INSTRUMENTATION`)();
+const globalThisWithPrismaInstrumentation = globalThis;
+function setGlobalTracingHelper(helper) {
+	const globalValue = { helper };
+	globalThisWithPrismaInstrumentation[GLOBAL_VERSIONED_INSTRUMENTATION_KEY] = globalValue;
+	globalThisWithPrismaInstrumentation[GLOBAL_INSTRUMENTATION_KEY] = globalValue;
+}
+// src/integrations/prisma/tracing-helper.ts
+const showAllTraces = /* @__PURE__ */ (() => {
+	try {
+		return process.env.PRISMA_SHOW_ALL_TRACES === "true";
+	} catch {
+		return false;
+	}
+})();
+const nonSampledTraceParent = `00-10-10-00`;
+const PRISMA_ORIGIN$1 = "auto.db.prisma";
+const MAX_TRACKED_PRISMA_SPANS = 1e3;
+const prismaSpanRegistry = /* @__PURE__ */ new LRUMap(MAX_TRACKED_PRISMA_SPANS);
+const pendingEngineSpans = [];
+/** Register a span so v5 engine spans can later resolve it as a parent by the id Prisma reports it under. */
+function registerPrismaSpan(id, span) {
+	prismaSpanRegistry.set(id, span);
+}
+/**
+* Older Prisma versions emit `prisma:engine:db_query` spans without a db system, so it's backfilled here.
+*/
+function buildSpanAttributes(name, attributes) {
+	const spanAttributes = attributes || {};
+	const statement = getSqlStatement(name, spanAttributes);
+	const queryAttributes = getSqlQueryAttributes(statement, getSqlDialect(spanAttributes));
+	const merged = {
+		...queryAttributes,
+		...spanAttributes,
+		[BUGTRACK_ORIGIN]: PRISMA_ORIGIN$1,
+		[DB_QUERY_SUMMARY]: queryAttributes[DB_QUERY_SUMMARY]
+	};
+	if (name === "prisma:engine:db_query" && merged[DB_SYSTEM] == null && merged[DB_SYSTEM_NAME] == null) merged[DB_SYSTEM_NAME] = "prisma";
+	if (merged[DB_SYSTEM] || merged[DB_SYSTEM_NAME]) merged[BUGTRACK_OP] = "db";
+	return merged;
+}
+/**
+* The dialect the reported SQL is written in. Prisma is multi-connector, and on MySQL a `"..."` run is
+* a string literal rather than a quoted identifier, so sanitizing it as standard SQL leaves the value
+* in place — and a literal containing `FROM`/`JOIN` then reads as a table name in the summary.
+*/
+function getSqlDialect(attributes) {
+	const system = attributes[DB_SYSTEM_NAME] ?? attributes[DB_SYSTEM];
+	return toSqlDialect(system);
+}
+/**
+* The SQL a span reports, if any. Prisma emits it as the deprecated `db.statement` on older versions
+* and as `db.query.text` on the `db_query` spans of newer ones.
+*/
+function getSqlStatement(name, attributes) {
+	const dbStatement = attributes[DB_STATEMENT];
+	if (typeof dbStatement === "string" && dbStatement) return dbStatement;
+	const queryText = attributes[DB_QUERY_TEXT];
+	if (isDbQuerySpan(name) && typeof queryText === "string") return queryText;
+}
+/**
+* Db query spans are named like every other SQL span (see `getSqlSpanName`), falling back to the
+* Prisma span name. v5/v6 emit `prisma:engine:db_query`; v7 inlined the engine and emits
+* `prisma:client:db_query`. Other Prisma spans keep their own name, even when they carry db attributes.
+*/
+function buildSpanName$2(name, attributes) {
+	return isDbQuerySpan(name) ? getSqlSpanName(attributes, name) : name;
+}
+function isDbQuerySpan(name) {
+	return name === "prisma:engine:db_query" || name === "prisma:client:db_query";
+}
+/**
+* Create every pending v5 engine span whose parent is now registered, repeating until no further span
+* resolves (so a child queued before its parent is created once the parent arrives in a later batch).
+* Each span is created under its resolved parent and registered by its engine id so its own children
+* can find it; origin, the `prisma:engine:db_query` to SQL rename, and the db system backfill are
+* applied here, exactly as for v6/v7 engine spans.
+*/
+function createResolvedEngineSpans() {
+	let createdSpan = true;
+	while (createdSpan) {
+		createdSpan = false;
+		for (let i = pendingEngineSpans.length - 1; i >= 0; i--) {
+			const engineSpan = pendingEngineSpans[i];
+			const parentSpan = prismaSpanRegistry.get(engineSpan.parent_span_id);
+			if (!parentSpan) continue;
+			const attributes = buildSpanAttributes(engineSpan.name, engineSpan.attributes);
+			const span = startInactiveSpan({
+				name: buildSpanName$2(engineSpan.name, attributes),
+				attributes: {
+					...attributes,
+					[BUGTRACK_KIND]: engineSpan.kind === "client" ? "client" : void 0
+				},
+				startTime: engineSpan.start_time,
+				parentSpan
+			});
+			registerPrismaSpan(engineSpan.span_id, span);
+			if (engineSpan.links) span.addLinks(engineSpan.links.flatMap((link) => {
+				const linkedSpan = prismaSpanRegistry.get(link.span_id);
+				return linkedSpan ? [{ context: linkedSpan.spanContext() }] : [];
+			}));
+			span.end(engineSpan.end_time);
+			pendingEngineSpans.splice(i, 1);
+			createdSpan = true;
+		}
+	}
+}
+/**
+* This satisifes the TracingHelper interface for Prisma v5 and v6/v7.
+*/
+var ActiveTracingHelper = class {
+	constructor({ ignoreSpanTypes }) {
+		this.ignoreSpanTypes = ignoreSpanTypes;
+	}
+	isEnabled() {
+		return true;
+	}
+	getTraceParent(span) {
+		const spanContext = (span ?? getActiveSpan())?.spanContext();
+		if (spanContext) return `00-${spanContext.traceId}-${spanContext.spanId}-0${spanContext.traceFlags}`;
+		return nonSampledTraceParent;
+	}
+	dispatchEngineSpans(spans) {
+		const linkIds = /* @__PURE__ */ new Map();
+		const roots = spans.filter((span) => span.parentId === null);
+		for (const root of roots) dispatchEngineSpan(root, spans, linkIds, this.ignoreSpanTypes);
+	}
+	/**
+	* Prisma v5 broke the tracing helper interface with the v6 major, replacing `createEngineSpan` with
+	* `dispatchEngineSpans`. We implement the v6/v7 interface (`dispatchEngineSpans`) but also keep this
+	* v5-only method so the same helper doesn't blow up in Prisma 5 users' faces, minting v5 engine spans
+	* through BugTrack's span APIs instead of crashing.
+	*/
+	createEngineSpan(engineSpanEvent) {
+		pendingEngineSpans.push(...engineSpanEvent.spans);
+		createResolvedEngineSpans();
+		const overflow = pendingEngineSpans.length - MAX_TRACKED_PRISMA_SPANS;
+		if (overflow > 0) {
+			DEBUG_BUILD && debug.log(`[Prisma] Dropping ${overflow} unresolved v5 engine span(s) whose parent was never registered.`);
+			pendingEngineSpans.splice(0, overflow);
+		}
+	}
+	getActiveContext() {
+		return getActiveSpan();
+	}
+	runInChildSpan(nameOrOptions, callback) {
+		const options = typeof nameOrOptions === "string" ? { name: nameOrOptions } : nameOrOptions;
+		if (options.internal && !showAllTraces) return callback();
+		const name = `prisma:client:${options.name}`;
+		if (shouldIgnoreSpan(name, this.ignoreSpanTypes)) return callback();
+		const parentSpan = getActiveSpan();
+		const attributes = buildSpanAttributes(name, options.attributes);
+		const spanOptions = {
+			name: buildSpanName$2(name, attributes),
+			attributes,
+			kind: options.kind,
+			links: options.links,
+			startTime: options.startTime,
+			parentSpan
+		};
+		if (options.active === false) {
+			const span = startInactiveSpan(spanOptions);
+			registerPrismaSpan(span.spanContext().spanId, span);
+			return endSpan$2(span, () => callback(span, parentSpan));
+		}
+		return startSpanManual(spanOptions, (span) => {
+			registerPrismaSpan(span.spanContext().spanId, span);
+			return endSpan$2(span, () => callback(span, parentSpan));
+		});
+	}
+};
+function dispatchEngineSpan(engineSpan, allSpans, linkIds, ignoreSpanTypes) {
+	if (shouldIgnoreSpan(engineSpan.name, ignoreSpanTypes)) return;
+	const attributes = buildSpanAttributes(engineSpan.name, engineSpan.attributes);
+	startSpanManual({
+		name: buildSpanName$2(engineSpan.name, attributes),
+		attributes: {
+			...attributes,
+			[BUGTRACK_KIND]: engineSpan.kind === "client" ? "client" : void 0
+		},
+		startTime: engineSpan.startTime
+	}, (span) => {
+		linkIds.set(engineSpan.id, span.spanContext().spanId);
+		if (engineSpan.links) span.addLinks(engineSpan.links.flatMap((link) => {
+			const linkedId = linkIds.get(link);
+			if (!linkedId) return [];
+			return { context: {
+				spanId: linkedId,
+				traceId: span.spanContext().traceId,
+				traceFlags: span.spanContext().traceFlags
+			} };
+		}));
+		const children = allSpans.filter((s) => s.parentId === engineSpan.id);
+		for (const child of children) dispatchEngineSpan(child, allSpans, linkIds, ignoreSpanTypes);
+		span.end(engineSpan.endTime);
+	});
+}
+function endSpan$2(span, run) {
+	let result;
+	try {
+		result = run();
+	} catch (reason) {
+		span.end();
+		throw reason;
+	}
+	if (isPromiseLike(result)) return result.then((value) => {
+		span.end();
+		return value;
+	}, (reason) => {
+		span.end();
+		throw reason;
+	});
+	span.end();
+	return result;
+}
+function isPromiseLike(value) {
+	return value != null && typeof value["then"] === "function";
+}
+/** Whether `spanName` matches one of the configured `ignoreSpanTypes` patterns. */
+function shouldIgnoreSpan(spanName, ignoreSpanTypes) {
+	return ignoreSpanTypes.some((pattern) => typeof pattern === "string" ? pattern === spanName : pattern.test(spanName));
+}
+// src/integrations/prisma/orchestrion.ts
+const OPERATION_SPAN_NAME = "prisma:client:operation";
+const PRISMA_ORIGIN = "auto.db.prisma";
+const operationSpans$1 = /* @__PURE__ */ new WeakSet();
+/**
+* Opens a `prisma:client:operation` span per ORM call, kept active while the terminal runs so the `pg`
+* query spans nest under it like the `db_query` spans did on v5–v7.
+*/
+function instrumentPrismaV8(options) {
+	if (shouldIgnoreSpan(OPERATION_SPAN_NAME, options.ignoreSpanTypes)) return;
+	for (const channelName of Object.values(prismaChannels)) {
+		const method = channelName.slice(channelName.lastIndexOf(":") + 1);
+		const isLazy = PRISMA_LAZY_TERMINALS.includes(method);
+		bindTracingChannelToSpan(tracingChannel(channelName), (data) => startOperationSpan(method, data), isLazy ? { deferSpanEnd: deferSpanEndUntilConsumed } : void 0);
+	}
+}
+function startOperationSpan(method, data) {
+	const parentSpan = getActiveSpan();
+	if (parentSpan && operationSpans$1.has(parentSpan)) return;
+	const model = stringOrUndefined(data.self?.modelName);
+	const table = stringOrUndefined(data.self?.tableName);
+	const span = startInactiveSpan({
+		name: OPERATION_SPAN_NAME,
+		onlyIfParent: true,
+		parentSpan,
+		attributes: {
+			[BUGTRACK_ORIGIN]: PRISMA_ORIGIN,
+			[BUGTRACK_OP]: DB,
+			[DB_OPERATION_NAME]: method,
+			[DB_COLLECTION_NAME]: table ?? model,
+			method,
+			model,
+			name: model ? `${model}.${method}` : method
+		}
+	});
+	operationSpans$1.add(span);
+	return span;
+}
+const deferSpanEndUntilConsumed = ({ span, data, end }) => {
+	const result = data.result;
+	if (!isLazyResult(result)) return false;
+	return safeChannelCallback(() => patchConsumption(result, span, end)) ?? false;
+};
+function patchConsumption(result, span, end) {
+	const toArray = result.toArray;
+	const asyncIterator = result[Symbol.asyncIterator];
+	const patchedToArray = function() {
+		return withActiveSpan(span, () => toArray.call(this)).then((value) => {
+			end();
+			return value;
+		}, (error) => {
+			end(error);
+			throw error;
+		});
+	};
+	const patchedAsyncIterator = function() {
+		return wrapIterator(withActiveSpan(span, () => asyncIterator.call(this)), span, end);
+	};
+	result.toArray = patchedToArray;
+	result[Symbol.asyncIterator] = patchedAsyncIterator;
+	return true;
+}
+function wrapIterator(iterator, span, end) {
+	const settle = (step) => step.then((result) => {
+		if (result.done) end();
+		return result;
+	}, (error) => {
+		end(error);
+		throw error;
+	});
+	return {
+		next: (...args) => settle(withActiveSpan(span, () => iterator.next(...args))),
+		return: (value) => {
+			const iteratorReturn = iterator.return?.bind(iterator);
+			if (!iteratorReturn) {
+				end();
+				return Promise.resolve({
+					done: true,
+					value
+				});
+			}
+			return settle(withActiveSpan(span, () => iteratorReturn(value)));
+		},
+		throw: (error) => {
+			const iteratorThrow = iterator.throw?.bind(iterator);
+			if (!iteratorThrow) {
+				end(error);
+				return Promise.reject(error);
+			}
+			return settle(withActiveSpan(span, () => iteratorThrow(error)));
+		},
+		[Symbol.asyncIterator]() {
+			return this;
+		}
+	};
+}
+function stringOrUndefined(value) {
+	return typeof value === "string" ? value : void 0;
+}
+function isLazyResult(value) {
+	return typeof value === "object" && value !== null && typeof value.toArray === "function" && typeof value[Symbol.asyncIterator] === "function";
+}
+// src/integrations/prisma/index.ts
+const INTEGRATION_NAME$35 = "Prisma";
+/**
+* Sets up the global Prisma tracing helper that Prisma looks up on `globalThis` to emit tracing data.
+*
+* Prisma reads `globalThis.PRISMA_INSTRUMENTATION` (and its versioned variant) to find a "TracingHelper"
+* which it uses internally to create spans, so it can produce tracing data without depending on
+* OpenTelemetry. The helper we install here mints spans through BugTrack's span APIs. A single helper
+* serves both Prisma v5 (which calls `createEngineSpan`) and v6/v7 (which call `dispatchEngineSpans`),
+* so it doesn't blow up on version mismatches.
+*/
+function instrumentPrisma(options) {
+	setGlobalTracingHelper(new ActiveTracingHelper({ ignoreSpanTypes: options?.instrumentationConfig?.ignoreSpanTypes ?? [] }));
+}
+const _prismaIntegration = ((options) => {
+	return {
+		name: INTEGRATION_NAME$35,
+		setupOnce() {
+			instrumentPrisma(options);
+		},
+		setup(client) {
+			invokeOrchestrionInstrumentation(client, prismaModuleNames, instrumentPrismaV8, [{ ignoreSpanTypes: options?.instrumentationConfig?.ignoreSpanTypes ?? [] }]);
+		}
+	};
+});
+/**
+* Adds BugTrack tracing instrumentation for the [prisma](https://www.npmjs.com/package/prisma) library.
+* For more information, see the [`prismaIntegration` documentation](https://docs.bugtrack.io/platforms/javascript/guides/node/configuration/integrations/prisma/).
+*
+* NOTE: This integration works out of the box with Prisma v6, v7 and v8. Prisma v8 ("Prisma Next")
+* has no tracing surface of its own, so its ORM calls are instrumented through BugTrack's runtime hook
+* or bundler plugin, like the other channel-based integrations.
+* On Prisma versions prior to v6, add `previewFeatures = ["tracing"]` to the client generator block of your Prisma schema:
+*
+*    ```
+*    generator client {
+*      provider = "prisma-client-js"
+*      previewFeatures = ["tracing"]
+*    }
+*    ```
+*/
+const prismaIntegration = /* @__PURE__ */ defineIntegration(_prismaIntegration);
+// src/integrations/amqplib.ts
+const INTEGRATION_NAME$34 = "Amqplib";
+const PUBLISHER_ORIGIN = "auto.queue.amqplib.publisher";
+const CONSUMER_ORIGIN$1 = "auto.queue.amqplib.consumer";
+const MESSAGING_OPERATION_VALUE_PROCESS = "process";
+const MESSAGING_OPERATION_VALUE_SEND = "send";
+const CONSUME_TIMEOUT_MS = 6e4;
+const END_OP = {
+	Ack: "ack",
+	AckAll: "ackAll",
+	Reject: "reject",
+	Nack: "nack",
+	NackAll: "nackAll",
+	ChannelClosed: "channel closed",
+	ChannelError: "channel error",
+	InstrumentationTimeout: "instrumentation timeout"
+};
+const MESSAGE_STORED_SPAN = Symbol("bugtrack.amqplib.message.stored-span");
+const CHANNEL_SPANS_NOT_ENDED = Symbol("bugtrack.amqplib.channel.spans-not-ended");
+const CHANNEL_CONSUME_TIMEOUT_TIMER = Symbol("bugtrack.amqplib.channel.consume-timeout-timer");
+const CHANNEL_CONSUMER_INFO = Symbol("bugtrack.amqplib.channel.consumer-info");
+const CHANNEL_PENDING_CONSUMERS = Symbol("bugtrack.amqplib.channel.pending-consumers");
+const CHANNEL_IS_CONFIRM_PUBLISHING = Symbol("bugtrack.amqplib.channel.is-confirm-publishing");
+const CONNECTION_ATTRIBUTES = Symbol("bugtrack.amqplib.connection.attributes");
+const NOOP$4 = () => {};
+const _amqplibIntegration = (() => {
+	return {
+		name: INTEGRATION_NAME$34,
+		setup(client) {
+			invokeOrchestrionInstrumentation(client, amqplibModuleNames, instrumentAmqplib, []);
+		}
+	};
+});
+function instrumentAmqplib() {
+	subscribeConnect$1();
+	subscribePublish();
+	subscribeConfirmPublish();
+	subscribeConsume();
+	subscribeRegisterConsumer();
+	subscribeDispatch();
+	subscribeSettle();
+}
+/**
+* Producer span for `Channel.prototype.publish`. Creates a PRODUCER span, injects the trace headers
+* into the publish options, and ends when the (synchronous) publish call returns. Skips the confirm
+* channel's internal `super.publish` call, which is already handled by {@link subscribeConfirmPublish}.
+*/
+function subscribePublish() {
+	bindTracingChannelToSpan(tracingChannel(CHANNELS.AMQPLIB_PUBLISH), (data) => {
+		if (data.self?.[CHANNEL_IS_CONFIRM_PUBLISHING]) return;
+		return startPublishSpan(data);
+	});
+}
+/**
+* Producer span for `ConfirmChannel.prototype.publish`. The span ends on the broker-confirm callback
+* (the channel's trailing `cb` arg, wrapped by orchestrion) rather than synchronously. A synchronous
+* flag on the channel suppresses the base `publish` channel that `super.publish` triggers.
+*/
+function subscribeConfirmPublish() {
+	const channel = tracingChannel(CHANNELS.AMQPLIB_CONFIRM_PUBLISH);
+	bindTracingChannelToSpan(channel, (data) => {
+		if (data.self) data.self[CHANNEL_IS_CONFIRM_PUBLISHING] = true;
+		return startPublishSpan(data);
+	});
+	channel.end.subscribe((message) => {
+		const self = message.self;
+		if (self) self[CHANNEL_IS_CONFIRM_PUBLISHING] = false;
+	});
+}
+/** Stashes the `{ noAck, queue }` each `consume` asks for until the broker assigns it a tag. */
+function subscribeConsume() {
+	const channel = tracingChannel(CHANNELS.AMQPLIB_CONSUME);
+	channel.start.subscribe((message) => {
+		const data = message;
+		const consumerChannel = data.self;
+		if (!consumerChannel) return;
+		ensureChannelState(consumerChannel);
+		const queueArg = data.arguments[0];
+		const queue = typeof queueArg === "string" ? queueArg : "<unknown>";
+		const entry = {
+			callback: data.arguments[1],
+			info: {
+				noAck: !!data.arguments[2]?.noAck,
+				queue
+			}
+		};
+		consumerChannel[CHANNEL_PENDING_CONSUMERS]?.push(entry);
+		data._bugtrackPendingConsumer = entry;
+	});
+	channel.error.subscribe((message) => {
+		const data = message;
+		if (data.self && data._bugtrackPendingConsumer) removePendingConsumer(data.self, data._bugtrackPendingConsumer);
+	});
+}
+/**
+* Records `consumerTag -> { noAck, queue }` for the dispatch hook. `consume`'s promise resolves too late,
+* because amqplib can decode `BasicConsumeOk` and the first delivery in one socket read. amqplib always
+* registers a consumer before it dispatches to it.
+*/
+function subscribeRegisterConsumer() {
+	tracingChannel(CHANNELS.AMQPLIB_REGISTER_CONSUMER).start.subscribe((message) => {
+		const data = message;
+		const consumerChannel = data.self;
+		const consumerTag = data.arguments[0];
+		const callback = data.arguments[1];
+		if (!consumerChannel || typeof consumerTag !== "string") return;
+		const entry = consumerChannel[CHANNEL_PENDING_CONSUMERS]?.find((pending) => pending.callback === callback);
+		if (!entry) return;
+		removePendingConsumer(consumerChannel, entry);
+		consumerChannel[CHANNEL_CONSUMER_INFO]?.set(consumerTag, entry.info);
+	});
+}
+function removePendingConsumer(channel, entry) {
+	channel[CHANNEL_PENDING_CONSUMERS] = channel[CHANNEL_PENDING_CONSUMERS]?.filter((pending) => pending !== entry);
+}
+/**
+* Per delivered message (`BaseChannel.prototype.dispatchMessage`): continues the producer's trace,
+* opens a CONSUMER span, and runs the user callback under it. Manual-ack consumers keep the span open
+* until `ack`/`nack`/`reject`/timeout/close; `noAck` consumers end it when dispatch returns.
+*/
+function subscribeDispatch() {
+	bindTracingChannelToSpan(tracingChannel(CHANNELS.AMQPLIB_DISPATCH), (data) => {
+		const channel = data.self;
+		const fields = data.arguments[0];
+		const msg = data.arguments[1];
+		if (!channel || !msg) return;
+		ensureChannelState(channel);
+		const info = fields?.consumerTag ? channel[CHANNEL_CONSUMER_INFO]?.get(fields.consumerTag) : void 0;
+		const queue = info?.queue ?? msg.fields?.routingKey;
+		const noAck = info?.noAck ?? false;
+		const headers = msg.properties?.headers;
+		const bugtrackTrace = getHeaderAsString$1(headers, "bugtrack-trace");
+		const baggage = getHeaderAsString$1(headers, "baggage");
+		const span = continueTrace({
+			bugtrackTrace,
+			baggage
+		}, () => startConsumeSpan(queue, msg, channel));
+		if (!noAck) {
+			channel[CHANNEL_SPANS_NOT_ENDED]?.push({
+				msg,
+				timeOfConsume: timestampInSeconds()
+			});
+			msg[MESSAGE_STORED_SPAN] = span;
+		}
+		data._bugtrackNoAck = noAck;
+		return span;
+	}, { deferSpanEnd({ data }) {
+		return !data._bugtrackNoAck;
+	} });
+}
+/** Ends consumer spans when the user acks/nacks/rejects a message or the channel closes/errors. */
+function subscribeSettle() {
+	tracingChannel(CHANNELS.AMQPLIB_ACK).start.subscribe((message) => handleAck(message, false, END_OP.Ack));
+	tracingChannel(CHANNELS.AMQPLIB_NACK).start.subscribe((message) => handleAck(message, true, END_OP.Nack));
+	tracingChannel(CHANNELS.AMQPLIB_REJECT).start.subscribe((message) => handleAck(message, true, END_OP.Reject));
+	tracingChannel(CHANNELS.AMQPLIB_ACK_ALL).start.subscribe((message) => {
+		const data = message;
+		if (data.self) endAllSpansOnChannel(data.self, false, END_OP.AckAll, void 0);
+	});
+	tracingChannel(CHANNELS.AMQPLIB_NACK_ALL).start.subscribe((message) => {
+		const data = message;
+		if (data.self) endAllSpansOnChannel(data.self, true, END_OP.NackAll, data.arguments[0]);
+	});
+}
+/** Captures connection attributes on the connection object for span-time reads via `channel.connection`. */
+function subscribeConnect$1() {
+	const channel = tracingChannel(CHANNELS.AMQPLIB_CONNECT);
+	channel.start.subscribe(NOOP$4);
+	channel.asyncEnd.subscribe((message) => {
+		const data = message;
+		const conn = data.result;
+		if (!conn || typeof conn !== "object") return;
+		conn[CONNECTION_ATTRIBUTES] = {
+			...getConnectionAttributesFromUrl(data.arguments?.[0]),
+			...getConnectionAttributesFromServer(conn)
+		};
+	});
+}
+function handleAck(data, isRejected, endOperation) {
+	const channel = data.self;
+	if (!channel) return;
+	const message = data.arguments[0];
+	if (!message) return;
+	const allUpToOrRequeue = data.arguments[1];
+	const requeue = data.arguments[2];
+	const requeueResolved = endOperation === END_OP.Reject ? allUpToOrRequeue : requeue;
+	const spansNotEnded = channel[CHANNEL_SPANS_NOT_ENDED] ?? [];
+	const msgIndex = spansNotEnded.findIndex((msgDetails) => msgDetails.msg === message);
+	if (msgIndex < 0) endConsumerSpan(message, isRejected, endOperation, requeueResolved);
+	else if (endOperation !== END_OP.Reject && allUpToOrRequeue) {
+		for (let i = 0; i <= msgIndex; i++) endConsumerSpan(spansNotEnded[i].msg, isRejected, endOperation, requeueResolved);
+		spansNotEnded.splice(0, msgIndex + 1);
+	} else {
+		endConsumerSpan(message, isRejected, endOperation, requeueResolved);
+		spansNotEnded.splice(msgIndex, 1);
+	}
+}
+function ensureChannelState(channel) {
+	if (Object.prototype.hasOwnProperty.call(channel, CHANNEL_SPANS_NOT_ENDED)) return;
+	channel[CHANNEL_SPANS_NOT_ENDED] = [];
+	channel[CHANNEL_CONSUMER_INFO] = /* @__PURE__ */ new Map();
+	channel[CHANNEL_PENDING_CONSUMERS] = [];
+	const timer = setInterval(() => checkConsumeTimeoutOnChannel(channel), CONSUME_TIMEOUT_MS);
+	timer.unref?.();
+	channel[CHANNEL_CONSUME_TIMEOUT_TIMER] = timer;
+	if (typeof channel.on === "function") {
+		channel.on("close", () => {
+			endAllSpansOnChannel(channel, true, END_OP.ChannelClosed, void 0);
+			clearConsumeTimeoutTimer(channel);
+		});
+		channel.on("error", () => {
+			endAllSpansOnChannel(channel, true, END_OP.ChannelError, void 0);
+			clearConsumeTimeoutTimer(channel);
+		});
+	}
+}
+/** Stops and clears the per-channel consume-timeout interval. Idempotent. */
+function clearConsumeTimeoutTimer(channel) {
+	const activeTimer = channel[CHANNEL_CONSUME_TIMEOUT_TIMER];
+	if (activeTimer) {
+		clearInterval(activeTimer);
+		channel[CHANNEL_CONSUME_TIMEOUT_TIMER] = void 0;
+	}
+}
+function checkConsumeTimeoutOnChannel(channel) {
+	const currentTime = timestampInSeconds();
+	const spansNotEnded = channel[CHANNEL_SPANS_NOT_ENDED] ?? [];
+	let i = 0;
+	for (; i < spansNotEnded.length; i++) {
+		const currMessage = spansNotEnded[i];
+		if ((currentTime - currMessage.timeOfConsume) * 1e3 < CONSUME_TIMEOUT_MS) break;
+		endConsumerSpan(currMessage.msg, null, END_OP.InstrumentationTimeout, true);
+	}
+	spansNotEnded.splice(0, i);
+}
+function endAllSpansOnChannel(channel, isRejected, operation, requeue) {
+	(channel[CHANNEL_SPANS_NOT_ENDED] ?? []).forEach((msgDetails) => {
+		endConsumerSpan(msgDetails.msg, isRejected, operation, requeue);
+	});
+	channel[CHANNEL_SPANS_NOT_ENDED] = [];
+}
+function endConsumerSpan(message, isRejected, operation, requeue) {
+	const storedSpan = message[MESSAGE_STORED_SPAN];
+	if (!storedSpan) return;
+	if (isRejected !== false) storedSpan.setStatus({
+		code: SPAN_STATUS_ERROR,
+		message: operation !== END_OP.ChannelClosed && operation !== END_OP.ChannelError ? `${operation} called on message${requeue === true ? " with requeue" : requeue === false ? " without requeue" : ""}` : operation
+	});
+	storedSpan.end();
+	message[MESSAGE_STORED_SPAN] = void 0;
+}
+/** Starts an inactive PRODUCER span and propagates its trace into the publish `options.headers`. */
+function startPublishSpan(data) {
+	const exchangeArg = data.arguments[0];
+	const routingKeyArg = data.arguments[1];
+	const exchange = typeof exchangeArg === "string" ? exchangeArg : "";
+	const routingKey = typeof routingKeyArg === "string" ? routingKeyArg : "";
+	let options = data.arguments[3];
+	const client = getClient();
+	const destination = resolveDestination(exchange, routingKey);
+	const streamedName = destination ? `${MESSAGING_OPERATION_VALUE_SEND} ${destination}` : MESSAGING_OPERATION_VALUE_SEND;
+	const span = startInactiveSpan({
+		name: client && hasSpanStreamingEnabled(client) ? streamedName : `publish ${normalizeExchange(exchange)}`,
+		attributes: {
+			[BUGTRACK_OP]: QUEUE_PUBLISH,
+			[BUGTRACK_KIND]: "producer",
+			...getStoredConnectionAttributes(data.self),
+			[MESSAGING_DESTINATION_NAME]: destination,
+			[MESSAGING_RABBITMQ_DESTINATION_ROUTING_KEY]: routingKey,
+			[MESSAGING_OPERATION_NAME]: MESSAGING_OPERATION_VALUE_SEND,
+			[MESSAGING_OPERATION_TYPE]: MESSAGING_OPERATION_VALUE_SEND,
+			[MESSAGING_MESSAGE_ID]: options?.messageId,
+			[MESSAGING_MESSAGE_CONVERSATION_ID]: options?.correlationId,
+			[BUGTRACK_ORIGIN]: PUBLISHER_ORIGIN
+		}
+	});
+	if (!options || typeof options !== "object") {
+		options = {};
+		data.arguments[3] = options;
+	}
+	const headers = options.headers && typeof options.headers === "object" ? options.headers : options.headers = {};
+	const traceData = getTraceData({ span });
+	if (traceData["bugtrack-trace"]) headers["bugtrack-trace"] = traceData["bugtrack-trace"];
+	if (traceData.baggage) headers["baggage"] = traceData.baggage;
+	return span;
+}
+/** Starts an inactive CONSUMER (process) span carrying the amqplib messaging attributes. */
+function startConsumeSpan(queue, msg, channel) {
+	const client = getClient();
+	const destination = resolveDestination(msg.fields?.exchange, msg.fields?.routingKey);
+	const streamedName = destination ? `${MESSAGING_OPERATION_VALUE_PROCESS} ${destination}` : MESSAGING_OPERATION_VALUE_PROCESS;
+	return startInactiveSpan({
+		name: client && hasSpanStreamingEnabled(client) ? streamedName : queue ? `${queue} ${MESSAGING_OPERATION_VALUE_PROCESS}` : MESSAGING_OPERATION_VALUE_PROCESS,
+		attributes: {
+			[BUGTRACK_OP]: QUEUE_PROCESS,
+			[BUGTRACK_KIND]: "consumer",
+			[BUGTRACK_SEGMENT_NAME_SOURCE]: "component",
+			...getStoredConnectionAttributes(channel),
+			[MESSAGING_DESTINATION_NAME]: destination,
+			[MESSAGING_RABBITMQ_DESTINATION_ROUTING_KEY]: msg.fields?.routingKey,
+			[MESSAGING_OPERATION_NAME]: MESSAGING_OPERATION_VALUE_PROCESS,
+			[MESSAGING_OPERATION_TYPE]: MESSAGING_OPERATION_VALUE_PROCESS,
+			[MESSAGING_MESSAGE_ID]: msg.properties?.messageId,
+			[MESSAGING_MESSAGE_CONVERSATION_ID]: msg.properties?.correlationId,
+			[BUGTRACK_ORIGIN]: CONSUMER_ORIGIN$1
+		}
+	});
+}
+/**
+* Reads the connection attributes stashed by the `connect` channel, falling back to the live
+* connection's server product so `messaging.system` is populated even when the connection was
+* established before the integration ran.
+*/
+function getStoredConnectionAttributes(channel) {
+	const connection = channel?.connection;
+	const stored = connection?.[CONNECTION_ATTRIBUTES];
+	if (stored) return stored;
+	const product = connection?.serverProperties?.product ?? connection?.connection?.serverProperties?.product;
+	if (typeof product === "string" && product) return { [MESSAGING_SYSTEM]: product.toLowerCase() };
+	return {};
+}
+function getConnectionAttributesFromServer(conn) {
+	const product = conn.serverProperties?.product ?? conn.connection?.serverProperties?.product;
+	if (typeof product === "string" && product) return { [MESSAGING_SYSTEM]: product.toLowerCase() };
+	return {};
+}
+function getConnectionAttributesFromUrl(url) {
+	const attributes = { [NETWORK_PROTOCOL_VERSION]: "0.9.1" };
+	const resolvedUrl = url || "amqp://localhost";
+	if (typeof resolvedUrl === "object") {
+		const connectOptions = resolvedUrl;
+		const protocol = getProtocol(connectOptions.protocol);
+		const hostname = getHostname(connectOptions.hostname);
+		const port = getPort(connectOptions.port, protocol);
+		attributes[NETWORK_PROTOCOL_NAME] = protocol;
+		attributes[SERVER_ADDRESS] = hostname;
+		attributes[SERVER_PORT] = port;
+	} else if (typeof resolvedUrl === "string") {
+		const censoredUrl = censorPassword(resolvedUrl);
+		attributes[URL_FULL] = censoredUrl;
+		try {
+			const urlParts = new URL(censoredUrl);
+			const protocol = getProtocol(urlParts.protocol);
+			const hostname = getHostname(urlParts.hostname);
+			const port = getPort(urlParts.port ? parseInt(urlParts.port, 10) : void 0, protocol);
+			attributes[NETWORK_PROTOCOL_NAME] = protocol;
+			attributes[SERVER_ADDRESS] = hostname;
+			attributes[SERVER_PORT] = port;
+		} catch {}
+	}
+	return attributes;
+}
+/**
+* The default exchange has no name and binds every queue under a key equal to the queue's own name, so
+* a routing key used with it is the queue name. On a named exchange the routing key is per-message
+* (`order.created.12345`), so only the exchange is used.
+*
+* @see https://www.rabbitmq.com/docs/exchanges#default-exchange
+* @internal Exported for tests; every scenario publishes through `sendToQueue`.
+*/
+function resolveDestination(exchange, routingKey) {
+	return exchange || routingKey || void 0;
+}
+function normalizeExchange(exchangeName) {
+	return exchangeName !== "" ? exchangeName : "<default>";
+}
+function censorPassword(url) {
+	return url.replace(/:[^:@/]*@/, ":***@");
+}
+function getPort(portFromUrl, resolvedProtocol) {
+	return portFromUrl || (resolvedProtocol === "AMQP" ? 5672 : 5671);
+}
+function getProtocol(protocolFromUrl) {
+	const resolvedProtocol = protocolFromUrl || "amqp";
+	return (resolvedProtocol.endsWith(":") ? resolvedProtocol.substring(0, resolvedProtocol.length - 1) : resolvedProtocol).toUpperCase();
+}
+function getHostname(hostnameFromUrl) {
+	return hostnameFromUrl || "localhost";
+}
+function getHeaderAsString$1(headers, key) {
+	const value = headers?.[key];
+	if (value == null) return;
+	return Array.isArray(value) ? String(value[0]) : String(value);
+}
+/**
+* Adds tracing for messages published and consumed with RabbitMQ (`amqplib` >=0.5.5 <3). Requires the BugTrack runtime
+* hook (`--import`) or a BugTrack bundler plugin.
+*/
+const amqplibIntegration = /* @__PURE__ */ defineIntegration(_amqplibIntegration);
+// src/ai/core/apiPromise.ts
+function isApiPromise(value) {
+	return isObjectLike(value) && typeof value.parseResponse === "function" && typeof value.asResponse === "function";
+}
+function wrapApiPromiseResponse(result, onResponse, onError) {
+	if (!isApiPromise(result)) return false;
+	let parsing = false;
+	result.parseResponse = new Proxy(result.parseResponse, { async apply(original, thisArg, args) {
+		parsing = true;
+		try {
+			const response = await Reflect.apply(original, thisArg, args);
+			onResponse(response);
+			return response;
+		} catch (error) {
+			onError(error);
+			throw error;
+		}
+	} });
+	result.asResponse().then(void 0, onError);
+	function wrapRawResponse(apiPromise) {
+		apiPromise.asResponse = new Proxy(apiPromise.asResponse, { apply(original, thisArg, args) {
+			return Reflect.apply(original, thisArg, args).then((response) => {
+				if (!parsing) onResponse(void 0);
+				return response;
+			});
+		} });
+		const thenUnwrap = apiPromise._thenUnwrap;
+		if (thenUnwrap) apiPromise._thenUnwrap = new Proxy(thenUnwrap, { apply(original, thisArg, args) {
+			const derivedPromise = Reflect.apply(original, thisArg, args);
+			wrapRawResponse(derivedPromise);
+			return derivedPromise;
+		} });
+	}
+	wrapRawResponse(result);
+	return true;
+}
+// src/integrations/anthropic.ts
+const INTEGRATION_NAME$33 = "Anthropic_AI";
+const INSTRUMENTED_CHANNELS$3 = /* @__PURE__ */ (() => [{
+	channel: CHANNELS.ANTHROPIC_CHAT,
+	operation: "chat",
+	stream: "async-iterable"
+}, {
+	channel: CHANNELS.ANTHROPIC_MESSAGES_STREAM,
+	operation: "chat",
+	stream: "message-stream"
+}])();
+const _anthropicAIIntegration = ((options = {}) => {
+	return {
+		name: INTEGRATION_NAME$33,
+		setup(client) {
+			invokeOrchestrionInstrumentation(client, anthropicAiModuleNames, instrumentAnthropic, [options]);
+		}
+	};
+});
+function disableNativeTracing() {
+	try {
+		var _process$env;
+		(_process$env = process.env).ANTHROPIC_OPEN_TELEMETRY ?? (_process$env.ANTHROPIC_OPEN_TELEMETRY = "false");
+	} catch {}
+}
+function instrumentAnthropic(options) {
+	disableNativeTracing();
+	for (const { channel, operation, stream } of INSTRUMENTED_CHANNELS$3) bindTracingChannelToSpan(tracingChannel(channel), (data) => createGenAiSpan$4(data, operation, options, stream), {
+		beforeSpanEnd: (span, data) => {
+			if ("error" in data) markCancelledIfAborted(span, getRequestSignal(data.arguments?.[1]));
+			addResponseAttributes$1(span, data.result, !!data._bugtrackRecordOutputs);
+			data._bugtrackOnSpanEnd?.("error" in data ? { error: data.error } : { response: data.result });
+		},
+		deferSpanEnd: ({ span, data, end }) => wrapThreadStreamRequest(span, data, end) || wrapApiPromiseResponse(data.result, (response) => {
+			data.result = response;
+			if (!wrapStreamResult$3(span, data, stream)) end();
+		}, end) || wrapStreamResult$3(span, data, stream)
+	});
+	tracingChannel(CHANNELS.ANTHROPIC_TOOL_RUNNER).end.subscribe((message) => {
+		instrumentToolRunner(message.result, options);
+	});
+	tracingChannel(CHANNELS.ANTHROPIC_SESSION_TOOL_RUNNER).end.subscribe((message) => {
+		instrumentSessionToolRunner(message.self, options);
+	});
+	tracingChannel(CHANNELS.ANTHROPIC_THREAD_STREAM).start.subscribe((message) => {
+		const data = message;
+		const stream = data.self;
+		if (isMessageStream(stream) && stream.controller?.signal) threadStreams.set(stream.controller.signal, {
+			stream,
+			callerSignal: getRequestSignal(data.arguments?.[2])
+		});
+	});
+}
+/**
+* Build the span for an instrumented call.
+* Returning `undefined` opts the payload out so no span is opened.
+*/
+function createGenAiSpan$4(data, operation, options, stream) {
+	const args = data.arguments ?? [];
+	if (shouldSkipAiProviderSpan(INTEGRATION_NAME$33)) return;
+	if (isStreamHelperRequest(args[1]?.headers) && isInsideStreamHelperSpan()) return;
+	const params = typeof args[0] === "object" && args[0] !== null ? args[0] : void 0;
+	const call = {
+		operation,
+		request: params
+	};
+	const { recordInputs, recordOutputs } = resolveGenAiCallRecording(options, call);
+	data._bugtrackRecordOutputs = recordOutputs;
+	const attributes = extractRequestAttributes$1(args, operation, recordInputs, getProviderName$1(data.self));
+	const model = attributes[GEN_AI_REQUEST_MODEL] || "unknown";
+	attributes[BUGTRACK_ORIGIN] = ANTHROPIC_AI_ORIGIN;
+	const client = getClient();
+	const span = startInactiveSpan({
+		name: model !== "unknown" || !(client && hasSpanStreamingEnabled(client)) ? `${operation} ${model}` : operation,
+		op: getGenAiSpanOp(operation),
+		attributes
+	});
+	if (recordInputs && params) addPrivateRequestAttributes(span, params);
+	runGenAiSpanStart(options, span, call);
+	data._bugtrackOnSpanEnd = (result) => runGenAiSpanEnd(options, span, call, result);
+	if (stream === "message-stream") streamHelperSpans.add(span);
+	return span;
+}
+const STREAM_HELPER_METHOD_HEADER = "x-stainless-helper-method";
+/** The spans opened for the messages-stream channel, i.e. for `messages.stream()` calls. */
+const streamHelperSpans = /* @__PURE__ */ new WeakSet();
+/**
+* Whether the active span is one this integration opened for `messages.stream()`. The helper's
+* internal `create` runs inside that span, so this is what tells it apart from the beta helper and
+* the tool runner, which send the same header but are not on the messages-stream channel.
+*/
+function isInsideStreamHelperSpan() {
+	const activeSpan = getActiveSpan();
+	return !!activeSpan && streamHelperSpans.has(activeSpan);
+}
+/**
+* Whether request options carry the header the SDK's `messages.stream()` helper puts on its internal
+* `create` call. The SDK sent it as `X-Stainless-Helper-Method` up to 0.105 and lowercase since 0.106, and
+* HTTP header names are case-insensitive either way, so match without regard to case. The headers
+* arrive as a plain object; a `Headers` instance is handled for completeness.
+*/
+function isStreamHelperRequest(headers) {
+	if (!headers || typeof headers !== "object") return false;
+	if (typeof headers.get === "function") return headers.get(STREAM_HELPER_METHOD_HEADER) === "stream";
+	return Object.entries(headers).some(([name, value]) => name.toLowerCase() === STREAM_HELPER_METHOD_HEADER && value === "stream");
+}
+function isAsyncIterable$3(value) {
+	return !!value && typeof value[Symbol.asyncIterator] === "function";
+}
+function isMessageStream(value) {
+	return !!value && typeof value.on === "function";
+}
+/**
+* The streams of threads and tool runners on 1.2+, by the signal they send each `create()` call with. Such a
+* stream parses the response itself, so the `create()` result is never parsed and never ends its span.
+*/
+const threadStreams = /* @__PURE__ */ new WeakMap();
+/**
+* End the span of a thread stream's `create()` call from the stream once the response arrives. A thread may
+* retry a rejected call, so a failed call ends its own span and only the one that succeeds reads the stream.
+*/
+function wrapThreadStreamRequest(span, data, end) {
+	const signal = (data.arguments?.[1])?.signal;
+	const threadStream = signal && threadStreams.get(signal);
+	const request = data.result;
+	if (!threadStream || threadStream.stream.ended || typeof request?._responseProps !== "function") return false;
+	const { stream, callerSignal } = threadStream;
+	const recordOutputs = !!data._bugtrackRecordOutputs;
+	request._responseProps().then(() => {
+		threadStreams.delete(signal);
+		instrumentMessageStream(stream, span, recordOutputs, callerSignal, data._bugtrackOnSpanEnd);
+	}, (error) => {
+		if (signal.aborted) instrumentMessageStream(stream, span, recordOutputs, callerSignal, data._bugtrackOnSpanEnd);
+		else end(error);
+	});
+	return true;
+}
+/**
+* Hand span-ending ownership to a streamed result: returns `true` to skip the normal `beforeSpanEnd`,
+* `false` for non-streaming results (which end via `beforeSpanEnd`).
+*
+* - `async-iterable`: patch the `Stream`'s async iterator in place so `instrumentAsyncIterableStream` ends
+*   the span when iteration finishes.
+* - `message-stream`: `instrumentMessageStream` attaches `'message'`/`'error'`/`'end'` listeners that end the span.
+*/
+function wrapStreamResult$3(span, data, stream) {
+	const recordOutputs = !!data._bugtrackRecordOutputs;
+	const result = data.result;
+	if (stream === "async-iterable" && isAsyncIterable$3(result)) {
+		const iterate = result[Symbol.asyncIterator].bind(result);
+		const instrumented = instrumentAsyncIterableStream({ [Symbol.asyncIterator]: iterate }, span, recordOutputs, data._bugtrackOnSpanEnd);
+		result[Symbol.asyncIterator] = () => instrumented;
+		return true;
+	}
+	if (stream === "message-stream" && isMessageStream(result)) {
+		instrumentMessageStream(result, span, recordOutputs, getRequestSignal(data.arguments?.[1]), data._bugtrackOnSpanEnd);
+		return true;
+	}
+	return false;
+}
+/**
+* Adds tracing for calls made with the Anthropic SDK (`@anthropic-ai/sdk` >=0.19.2 <2), including streamed messages.
+* Requires the BugTrack runtime hook (`--import`) or a BugTrack bundler plugin.
+*/
+const anthropicAIIntegration = /* @__PURE__ */ defineIntegration(_anthropicAIIntegration);
+// src/integrations/aws-sdk/constants.ts
+/**
+* AWS-specific span constants used by the aws-sdk channel integration that are NOT covered by
+* `@bugtrack/conventions/attributes` (attribute names that exist there are imported from there
+* directly). These are either BugTrack-specific (the span origin) or attribute *values* (not keys).
+*/
+/** The integration name part of every aws-sdk channel span origin (`auto.<category>.aws_sdk`). */
+const AWS_SDK_ORIGIN_INTEGRATION_NAME = "aws_sdk";
+/** DynamoDB `db.system.name` value (an attribute value, not a key, so not covered by conventions). */
+const DB_SYSTEM_VALUE_DYNAMODB = "dynamodb";
+/** SNS `messaging.destination_kind` value (an attribute value, not a key, so not covered by conventions). */
+const MESSAGING_DESTINATION_KIND_VALUE_TOPIC = "topic";
+const GEN_AI_OPERATION_NAME_VALUE_CHAT = "chat";
+const GEN_AI_OPERATION_NAME_VALUE_GENERATE_CONTENT = "generate_content";
+const GEN_AI_SYSTEM_VALUE_AWS_BEDROCK = "aws.bedrock";
+// src/integrations/aws-sdk/services/bedrock-runtime-content.ts
+/**
+* Translate Converse `ContentBlock`s (also used by Amazon Nova `InvokeModel` bodies) and the Anthropic Messages
+* blocks of Claude `InvokeModel` responses into message parts.
+* The conventions require a `type` on each part, and Bedrock's blocks (`{ text }`, `{ toolUse }`, ...) have none.
+*
+* Media is reported by modality only: inline media is raw bytes, which would serialize as a large array of
+* numbers. Blocks without content worth recording (`cachePoint`, redacted
+* reasoning, unknown members) are left out rather than serialized, so no binary payload slips through.
+*/
+function contentBlocksToParts(content) {
+	return Array.isArray(content) ? content.flatMap(contentBlockToParts) : [];
+}
+function contentBlockToParts(block) {
+	if (!isObjectLike(block)) return [];
+	if (typeof block.text === "string") return [{
+		type: "text",
+		content: block.text
+	}];
+	if (typeof block.thinking === "string") return [{
+		type: "reasoning",
+		content: block.thinking
+	}];
+	const { toolUse = block.type === "tool_use" ? block : void 0, toolResult, reasoningContent, guardContent, citationsContent } = block;
+	if (isObjectLike(toolUse)) return [{
+		type: "tool_call",
+		id: toolUse.toolUseId ?? toolUse.id,
+		name: toolUse.name,
+		arguments: stringify(toolUse.input ?? {}, String)
+	}];
+	if (isObjectLike(toolResult)) return [{
+		type: "tool_call_response",
+		id: toolResult.toolUseId,
+		result: toolResultToString(toolResult.content)
+	}];
+	if (isObjectLike(reasoningContent)) {
+		const reasoningText = reasoningContent.reasoningText;
+		return isObjectLike(reasoningText) && typeof reasoningText.text === "string" ? [{
+			type: "reasoning",
+			content: reasoningText.text
+		}] : [];
+	}
+	if (isObjectLike(guardContent)) return contentBlockToParts(isObjectLike(guardContent.text) ? guardContent.text : guardContent);
+	if (isObjectLike(citationsContent)) return contentBlocksToParts(citationsContent.content);
+	for (const modality of [
+		"image",
+		"video",
+		"audio",
+		"document"
+	]) {
+		const media = block[modality];
+		if (isObjectLike(media)) return [{
+			type: "blob",
+			modality,
+			mime_type: modality === "image" && typeof media.format === "string" ? `image/${media.format}` : void 0
+		}];
+	}
+	return [];
+}
+function toolResultToString(content) {
+	if (!Array.isArray(content)) return "";
+	return content.map((block) => {
+		if (!isObjectLike(block)) return;
+		if (typeof block.text === "string") return block.text;
+		return block.json !== void 0 ? stringify(block.json, String) : void 0;
+	}).filter((text) => text !== void 0).join("\n");
+}
+function converseMessagesToMessages(messages) {
+	if (!Array.isArray(messages)) return [];
+	return messages.filter(isObjectLike).map((message) => ({
+		role: typeof message.role === "string" ? message.role : "user",
+		parts: contentBlocksToParts(message.content)
+	})).filter((message) => message.parts.length > 0);
+}
+/**
+* Input attributes of a Converse-shaped request (`Converse`, `ConverseStream`, and Amazon Nova
+* `InvokeModel` bodies, which use the same `messages`/`system`/`toolConfig` shape).
+*/
+function getConverseInputAttributes(input) {
+	const attributes = {};
+	const systemInstructions = contentBlocksToParts(input.system);
+	if (systemInstructions.length) attributes[GEN_AI_SYSTEM_INSTRUCTIONS] = JSON.stringify(systemInstructions);
+	const messages = converseMessagesToMessages(input.messages);
+	if (messages.length) attributes[GEN_AI_INPUT_MESSAGES] = JSON.stringify(messages);
+	const toolConfig = input.toolConfig;
+	if (isObjectLike(toolConfig) && Array.isArray(toolConfig.tools)) {
+		const toolSpecs = toolConfig.tools.map((tool) => isObjectLike(tool) ? tool.toolSpec : void 0).filter(isObjectLike);
+		if (toolSpecs.length) attributes[GEN_AI_TOOL_DEFINITIONS] = JSON.stringify(toolSpecs);
+	}
+	return attributes;
+}
+/**
+* Claude `InvokeModel` bodies are Anthropic Messages API requests, so they are recorded like the Anthropic
+* integration records them.
+*/
+function getClaudeInputAttributes(body) {
+	const attributes = getMessagesAttributes(messagesFromParams(body));
+	if (Array.isArray(body.tools)) attributes[GEN_AI_TOOL_DEFINITIONS] = JSON.stringify(body.tools);
+	return attributes;
+}
+/** Input attributes of the single-prompt `InvokeModel` bodies (Titan, Llama, Cohere, Mistral, ...). */
+function getPromptInputAttributes(prompt) {
+	if (typeof prompt !== "string") return {};
+	return { [GEN_AI_INPUT_MESSAGES]: JSON.stringify([{
+		role: "user",
+		parts: [{
+			type: "text",
+			content: prompt
+		}]
+	}]) };
+}
+/** Record the parts as one assistant message. Parts of a stream are kept at their block index, so skip the gaps. */
+function setOutputMessages(span, parts) {
+	const filledParts = parts.filter(Boolean);
+	if (filledParts.length) span.setAttribute(GEN_AI_OUTPUT_MESSAGES, JSON.stringify([{
+		role: "assistant",
+		parts: filledParts
+	}]));
+}
+/** Append a streamed fragment to the part at the block `index`, and open a `type` part there if there is none. */
+function appendStreamPart(parts, index, type, fragment) {
+	var _ref;
+	if (!parts || typeof fragment !== "string") return;
+	const field = type === "tool_call" ? "arguments" : "content";
+	const part = parts[_ref = typeof index === "number" ? index : 0] ?? (parts[_ref] = {
+		type,
+		[field]: ""
+	});
+	part[field] = `${part[field]}${fragment}`;
+}
+function startStreamToolCall(parts, index, id, name) {
+	if (parts) parts[typeof index === "number" ? index : 0] = {
+		type: "tool_call",
+		id,
+		name,
+		arguments: ""
+	};
+}
+// src/integrations/aws-sdk/services/bedrock-runtime.ts
+const textDecoder = /* @__PURE__ */ new TextDecoder();
+var BedrockRuntimeServiceExtension = class {
+	constructor(_options = {}) {
+		this._options = _options;
+		this._piAiRequests = /* @__PURE__ */ new WeakSet();
+		this._calls = /* @__PURE__ */ new WeakMap();
+	}
+	_resolveRecording(request) {
+		const info = {
+			commandName: request.commandName,
+			input: request.commandInput
+		};
+		const { recordInputs, recordOutputs } = resolveGenAiCallRecording(this._options, info);
+		this._calls.set(request, {
+			info,
+			recordOutputs
+		});
+		return recordInputs;
+	}
+	_shouldRecordOutputs(response) {
+		return this._calls.get(response.request)?.recordOutputs ?? false;
+	}
+	_runSpanEnd(request, span, result) {
+		const call = this._calls.get(request);
+		if (call) runGenAiSpanEnd(this._options, span, call.info, result);
+	}
+	requestPostSpanHook(request, span) {
+		const call = this._calls.get(request);
+		if (call) runGenAiSpanStart(this._options, span, call.info);
+	}
+	errorHook(request, error, span) {
+		this._runSpanEnd(request, span, { error });
+	}
+	requestPreSpanHook(request) {
+		if (isInsidePiAiSpan()) {
+			this._piAiRequests.add(request);
+			return {};
+		}
+		switch (request.commandName) {
+			case "Converse": return this._requestPreSpanHookConverse(request, false);
+			case "ConverseStream": return this._requestPreSpanHookConverse(request, true);
+			case "InvokeModel": return this._requestPreSpanHookInvokeModel(request, false);
+			case "InvokeModelWithResponseStream": return this._requestPreSpanHookInvokeModel(request, true);
+		}
+		return {};
+	}
+	responseHook(response, span) {
+		if (this._piAiRequests.has(response.request)) return;
+		const commandName = response.request.commandName;
+		if (!span.isRecording()) {
+			if (commandName === "ConverseStream" || commandName === "InvokeModelWithResponseStream") span.end();
+			return;
+		}
+		switch (commandName) {
+			case "Converse": return this._responseHookConverse(response, span);
+			case "ConverseStream": return this._responseHookConverseStream(response, span);
+			case "InvokeModel": return this._responseHookInvokeModel(response, span);
+			case "InvokeModelWithResponseStream": return this._responseHookInvokeModelWithResponseStream(response, span);
+		}
+	}
+	_requestPreSpanHookConverse(request, isStream) {
+		let spanName = GEN_AI_OPERATION_NAME_VALUE_CHAT;
+		const spanAttributes = {
+			[GEN_AI_PROVIDER_NAME]: GEN_AI_SYSTEM_VALUE_AWS_BEDROCK,
+			[GEN_AI_OPERATION_NAME]: GEN_AI_OPERATION_NAME_VALUE_CHAT
+		};
+		const recordInputs = this._resolveRecording(request);
+		const modelId = request.commandInput.modelId;
+		if (modelId) {
+			spanAttributes[GEN_AI_REQUEST_MODEL] = modelId;
+			if (spanName) spanName += ` ${modelId}`;
+		}
+		const inferenceConfig = request.commandInput.inferenceConfig;
+		if (inferenceConfig) {
+			const { maxTokens, temperature, topP, stopSequences } = inferenceConfig;
+			if (maxTokens !== void 0) spanAttributes[GEN_AI_REQUEST_MAX_TOKENS] = maxTokens;
+			if (temperature !== void 0) spanAttributes[GEN_AI_REQUEST_TEMPERATURE] = temperature;
+			if (topP !== void 0) spanAttributes[GEN_AI_REQUEST_TOP_P] = topP;
+			if (stopSequences !== void 0) spanAttributes[GEN_AI_REQUEST_STOP_SEQUENCES] = stopSequences;
+		}
+		if (recordInputs) Object.assign(spanAttributes, getConverseInputAttributes(request.commandInput));
+		return {
+			spanName,
+			spanOp: GEN_AI_CHAT,
+			isStream,
+			spanAttributes
+		};
+	}
+	_requestPreSpanHookInvokeModel(request, isStream) {
+		let spanName = GEN_AI_OPERATION_NAME_VALUE_GENERATE_CONTENT;
+		const spanAttributes = {
+			[GEN_AI_PROVIDER_NAME]: GEN_AI_SYSTEM_VALUE_AWS_BEDROCK,
+			[GEN_AI_OPERATION_NAME]: GEN_AI_OPERATION_NAME_VALUE_GENERATE_CONTENT
+		};
+		const recordInputs = this._resolveRecording(request);
+		const modelId = request.commandInput?.modelId;
+		if (modelId) {
+			spanAttributes[GEN_AI_REQUEST_MODEL] = modelId;
+			spanName += ` ${modelId}`;
+		}
+		const requestBody = parseRequestBody(request.commandInput?.body);
+		if (requestBody && typeof modelId === "string") {
+			if (modelId.includes("amazon.titan")) {
+				if (requestBody.textGenerationConfig?.temperature !== void 0) spanAttributes[GEN_AI_REQUEST_TEMPERATURE] = requestBody.textGenerationConfig.temperature;
+				if (requestBody.textGenerationConfig?.topP !== void 0) spanAttributes[GEN_AI_REQUEST_TOP_P] = requestBody.textGenerationConfig.topP;
+				if (requestBody.textGenerationConfig?.maxTokenCount !== void 0) spanAttributes[GEN_AI_REQUEST_MAX_TOKENS] = requestBody.textGenerationConfig.maxTokenCount;
+				if (requestBody.textGenerationConfig?.stopSequences !== void 0) spanAttributes[GEN_AI_REQUEST_STOP_SEQUENCES] = requestBody.textGenerationConfig.stopSequences;
+			} else if (modelId.includes("amazon.nova")) {
+				if (requestBody.inferenceConfig?.temperature !== void 0) spanAttributes[GEN_AI_REQUEST_TEMPERATURE] = requestBody.inferenceConfig.temperature;
+				if (requestBody.inferenceConfig?.top_p !== void 0) spanAttributes[GEN_AI_REQUEST_TOP_P] = requestBody.inferenceConfig.top_p;
+				if (requestBody.inferenceConfig?.max_new_tokens !== void 0) spanAttributes[GEN_AI_REQUEST_MAX_TOKENS] = requestBody.inferenceConfig.max_new_tokens;
+				if (requestBody.inferenceConfig?.stopSequences !== void 0) spanAttributes[GEN_AI_REQUEST_STOP_SEQUENCES] = requestBody.inferenceConfig.stopSequences;
+			} else if (modelId.includes("anthropic.claude")) {
+				if (requestBody.max_tokens !== void 0) spanAttributes[GEN_AI_REQUEST_MAX_TOKENS] = requestBody.max_tokens;
+				if (requestBody.temperature !== void 0) spanAttributes[GEN_AI_REQUEST_TEMPERATURE] = requestBody.temperature;
+				if (requestBody.top_p !== void 0) spanAttributes[GEN_AI_REQUEST_TOP_P] = requestBody.top_p;
+				if (requestBody.stop_sequences !== void 0) spanAttributes[GEN_AI_REQUEST_STOP_SEQUENCES] = requestBody.stop_sequences;
+			} else if (modelId.includes("meta.llama")) {
+				if (requestBody.max_gen_len !== void 0) spanAttributes[GEN_AI_REQUEST_MAX_TOKENS] = requestBody.max_gen_len;
+				if (requestBody.temperature !== void 0) spanAttributes[GEN_AI_REQUEST_TEMPERATURE] = requestBody.temperature;
+				if (requestBody.top_p !== void 0) spanAttributes[GEN_AI_REQUEST_TOP_P] = requestBody.top_p;
+			} else if (modelId.includes("cohere.command-r")) {
+				if (requestBody.max_tokens !== void 0) spanAttributes[GEN_AI_REQUEST_MAX_TOKENS] = requestBody.max_tokens;
+				if (requestBody.temperature !== void 0) spanAttributes[GEN_AI_REQUEST_TEMPERATURE] = requestBody.temperature;
+				if (requestBody.p !== void 0) spanAttributes[GEN_AI_REQUEST_TOP_P] = requestBody.p;
+				if (requestBody.message !== void 0) spanAttributes[GEN_AI_USAGE_INPUT_TOKENS] = Math.ceil(requestBody.message.length / 6);
+				if (requestBody.stop_sequences !== void 0) spanAttributes[GEN_AI_REQUEST_STOP_SEQUENCES] = requestBody.stop_sequences;
+			} else if (modelId.includes("cohere.command")) {
+				if (requestBody.max_tokens !== void 0) spanAttributes[GEN_AI_REQUEST_MAX_TOKENS] = requestBody.max_tokens;
+				if (requestBody.temperature !== void 0) spanAttributes[GEN_AI_REQUEST_TEMPERATURE] = requestBody.temperature;
+				if (requestBody.p !== void 0) spanAttributes[GEN_AI_REQUEST_TOP_P] = requestBody.p;
+				if (requestBody.prompt !== void 0) spanAttributes[GEN_AI_USAGE_INPUT_TOKENS] = Math.ceil(requestBody.prompt.length / 6);
+				if (requestBody.stop_sequences !== void 0) spanAttributes[GEN_AI_REQUEST_STOP_SEQUENCES] = requestBody.stop_sequences;
+			} else if (modelId.includes("mistral")) {
+				if (requestBody.prompt !== void 0) spanAttributes[GEN_AI_USAGE_INPUT_TOKENS] = Math.ceil(requestBody.prompt.length / 6);
+				if (requestBody.max_tokens !== void 0) spanAttributes[GEN_AI_REQUEST_MAX_TOKENS] = requestBody.max_tokens;
+				if (requestBody.temperature !== void 0) spanAttributes[GEN_AI_REQUEST_TEMPERATURE] = requestBody.temperature;
+				if (requestBody.top_p !== void 0) spanAttributes[GEN_AI_REQUEST_TOP_P] = requestBody.top_p;
+				if (requestBody.stop !== void 0) spanAttributes[GEN_AI_REQUEST_STOP_SEQUENCES] = requestBody.stop;
+			}
+			if (recordInputs) Object.assign(spanAttributes, getInvokeModelInputAttributes(modelId, requestBody));
+		}
+		return {
+			spanName,
+			spanOp: GEN_AI_GENERATE_CONTENT,
+			isStream,
+			spanAttributes
+		};
+	}
+	_responseHookConverse(response, span) {
+		const { stopReason, usage, output } = response.data;
+		setStopReason(span, stopReason);
+		if (this._shouldRecordOutputs(response)) setOutputMessages(span, contentBlocksToParts(output?.message?.content));
+		span.setAttributes(getTokenUsageAttributes(typeof usage?.inputTokens === "number" ? usage.inputTokens + (usage.cacheReadInputTokens ?? 0) + (usage.cacheWriteInputTokens ?? 0) : void 0, usage?.outputTokens, usage?.cacheWriteInputTokens, usage?.cacheReadInputTokens));
+		this._runSpanEnd(response.request, span, { response: response.data });
+	}
+	_responseHookConverseStream(response, span) {
+		if (!response.data?.stream) {
+			this._runSpanEnd(response.request, span, { response: response.data });
+			span.end();
+			return;
+		}
+		response.data.stream = instrumentStream(response.data.stream, span, response.request.abortSignal, this._shouldRecordOutputs(response), processConverseStreamEvent, (result) => this._runSpanEnd(response.request, span, result));
+	}
+	_responseHookInvokeModel(response, span) {
+		const currentModelId = response.request.commandInput?.modelId;
+		if (response.data?.body) {
+			const decodedResponseBody = textDecoder.decode(response.data.body);
+			const responseBody = JSON.parse(decodedResponseBody);
+			setStopReason(span, responseBody.stopReason ?? responseBody.stop_reason ?? responseBody.finish_reason ?? responseBody.results?.[0]?.completionReason ?? responseBody.generations?.[0]?.finish_reason ?? responseBody.outputs?.[0]?.stop_reason);
+			if (currentModelId.includes("amazon.titan")) {
+				if (responseBody.inputTextTokenCount !== void 0) span.setAttribute(GEN_AI_USAGE_INPUT_TOKENS, responseBody.inputTextTokenCount);
+				if (responseBody.results?.[0]?.tokenCount !== void 0) span.setAttribute(GEN_AI_USAGE_OUTPUT_TOKENS, responseBody.results[0].tokenCount);
+			} else if (currentModelId.includes("amazon.nova")) {
+				if (responseBody.usage !== void 0) {
+					if (responseBody.usage.inputTokens !== void 0) span.setAttribute(GEN_AI_USAGE_INPUT_TOKENS, responseBody.usage.inputTokens);
+					if (responseBody.usage.outputTokens !== void 0) span.setAttribute(GEN_AI_USAGE_OUTPUT_TOKENS, responseBody.usage.outputTokens);
+				}
+			} else if (currentModelId.includes("anthropic.claude")) {
+				const usage = responseBody.usage;
+				span.setAttributes(getTokenUsageAttributes(typeof usage?.input_tokens === "number" ? usage.input_tokens + (usage.cache_read_input_tokens ?? 0) + (usage.cache_creation_input_tokens ?? 0) : void 0, usage?.output_tokens, usage?.cache_creation_input_tokens, usage?.cache_read_input_tokens));
+			} else if (currentModelId.includes("meta.llama")) {
+				if (responseBody.prompt_token_count !== void 0) span.setAttribute(GEN_AI_USAGE_INPUT_TOKENS, responseBody.prompt_token_count);
+				if (responseBody.generation_token_count !== void 0) span.setAttribute(GEN_AI_USAGE_OUTPUT_TOKENS, responseBody.generation_token_count);
+			} else if (currentModelId.includes("cohere.command-r")) {
+				if (responseBody.text !== void 0) span.setAttribute(GEN_AI_USAGE_OUTPUT_TOKENS, Math.ceil(responseBody.text.length / 6));
+			} else if (currentModelId.includes("cohere.command")) {
+				if (responseBody.generations?.[0]?.text !== void 0) span.setAttribute(GEN_AI_USAGE_OUTPUT_TOKENS, Math.ceil(responseBody.generations[0].text.length / 6));
+			} else if (currentModelId.includes("mistral")) {
+				if (responseBody.outputs?.[0]?.text !== void 0) span.setAttribute(GEN_AI_USAGE_OUTPUT_TOKENS, Math.ceil(responseBody.outputs[0].text.length / 6));
+			}
+			if (this._shouldRecordOutputs(response)) setOutputMessages(span, getInvokeModelOutputParts(responseBody));
+		}
+		this._runSpanEnd(response.request, span, { response: response.data });
+	}
+	_responseHookInvokeModelWithResponseStream(response, span) {
+		const stream = response.data?.body;
+		const modelId = response.request.commandInput?.modelId;
+		if (!stream) {
+			this._runSpanEnd(response.request, span, { response: response.data });
+			span.end();
+			return;
+		}
+		const processChunk = typeof modelId === "string" ? resolveStreamProcessor(modelId) : void 0;
+		response.data.body = instrumentStream(stream, span, response.request.abortSignal, this._shouldRecordOutputs(response), (item, state) => {
+			if (processChunk) {
+				const parsedChunk = parseChunk(item?.chunk?.bytes);
+				if (parsedChunk) {
+					appendStreamPart(state.parts, 0, "text", getResponseText(parsedChunk));
+					processChunk(parsedChunk, state);
+				}
+			}
+		}, (result) => this._runSpanEnd(response.request, span, result));
+	}
+};
+function getInvokeModelOutputParts(responseBody) {
+	return contentBlocksToParts(responseBody.output?.message?.content ?? responseBody.content ?? [{ text: getResponseText(responseBody) }]);
+}
+/** The text of a Titan, Llama, Cohere Command R, Cohere Command, or Mistral response body or stream chunk. */
+function getResponseText(body) {
+	return body.outputText ?? body.results?.[0]?.outputText ?? body.generation ?? body.text ?? body.generations?.[0]?.text ?? body.outputs?.[0]?.text;
+}
+function getInvokeModelInputAttributes(modelId, requestBody) {
+	if (modelId.includes("amazon.nova")) return getConverseInputAttributes(requestBody);
+	if (modelId.includes("anthropic.claude")) return getClaudeInputAttributes(requestBody);
+	return getPromptInputAttributes(requestBody.inputText ?? requestBody.message ?? requestBody.prompt);
+}
+function resolveStreamProcessor(modelId) {
+	if (modelId.includes("amazon.titan")) return processTitanChunk;
+	if (modelId.includes("anthropic.claude")) return processClaudeChunk;
+	if (modelId.includes("amazon.nova")) return processNovaChunk;
+	if (modelId.includes("meta.llama")) return processLlamaChunk;
+	if (modelId.includes("cohere.command-r")) return processCohereRChunk;
+	if (modelId.includes("cohere.command")) return processCohereChunk;
+	if (modelId.includes("mistral")) return processMistralChunk;
+}
+/** Collects the stream items into a state and sets the span attributes from it when the stream ends. */
+function instrumentStream(stream, span, abortSignal, recordOutputs, processItem, beforeSpanEnd) {
+	const state = {
+		finishReasons: [],
+		responseTexts: [],
+		toolCalls: [],
+		parts: recordOutputs ? [] : void 0
+	};
+	return traceStream(stream, (item) => processItem(item, state), (result) => {
+		if ("error" in result) span.setStatus(getErrorStatus(abortSignal));
+		if (state.parts) setOutputMessages(span, state.parts);
+		endStreamSpan(span, state, false, () => beforeSpanEnd(result));
+	});
+}
+function processConverseStreamEvent(event, state) {
+	appendConverseStreamContent(event, state);
+	pushFinishReason(state, event.messageStop?.stopReason);
+	const usage = event.metadata?.usage;
+	if (usage) {
+		state.promptTokens = typeof usage.inputTokens === "number" ? usage.inputTokens + (usage.cacheReadInputTokens ?? 0) + (usage.cacheWriteInputTokens ?? 0) : void 0;
+		state.completionTokens = usage.outputTokens;
+		state.cacheReadInputTokens = usage.cacheReadInputTokens;
+		state.cacheCreationInputTokens = usage.cacheWriteInputTokens;
+	}
+}
+/** `ConverseStream` events, and Amazon Nova `InvokeModelWithResponseStream` chunks, which share their shape. */
+function appendConverseStreamContent({ contentBlockStart, contentBlockDelta }, state) {
+	const toolUse = contentBlockStart?.start?.toolUse;
+	if (toolUse) startStreamToolCall(state.parts, contentBlockStart.contentBlockIndex, toolUse.toolUseId, toolUse.name);
+	const delta = contentBlockDelta?.delta;
+	const index = contentBlockDelta?.contentBlockIndex;
+	appendStreamPart(state.parts, index, "text", delta?.text);
+	appendStreamPart(state.parts, index, "tool_call", delta?.toolUse?.input);
+	appendStreamPart(state.parts, index, "reasoning", delta?.reasoningContent?.text);
+}
+function setStopReason(span, stopReason) {
+	if (stopReason !== void 0) span.setAttribute(GEN_AI_RESPONSE_FINISH_REASONS, JSON.stringify([stopReason]));
+}
+function pushFinishReason(state, reason) {
+	if (typeof reason === "string") state.finishReasons.push(reason);
+}
+function parseRequestBody(body) {
+	const text = typeof body === "string" ? body : body instanceof Uint8Array ? textDecoder.decode(body) : void 0;
+	if (!text) return;
+	try {
+		return JSON.parse(text);
+	} catch {
+		return;
+	}
+}
+function parseChunk(bytes) {
+	if (!bytes || !(bytes instanceof Uint8Array)) return null;
+	try {
+		const str = Buffer.from(bytes).toString("utf-8");
+		return JSON.parse(str);
+	} catch (err) {
+		DEBUG_BUILD && debug.warn("[instrumentation:aws-sdk] failed to parse streamed bedrock chunk", err);
+		return null;
+	}
+}
+function processNovaChunk(parsedChunk, state) {
+	appendConverseStreamContent(parsedChunk, state);
+	const usage = parsedChunk.metadata?.usage;
+	if (typeof usage?.inputTokens === "number") state.promptTokens = usage.inputTokens;
+	if (typeof usage?.outputTokens === "number") state.completionTokens = usage.outputTokens;
+	pushFinishReason(state, parsedChunk.messageStop?.stopReason);
+}
+/** Claude chunks are Anthropic Messages streaming events. */
+function processClaudeChunk(parsedChunk, state) {
+	const { index, content_block: block, delta } = parsedChunk;
+	if (block?.type === "tool_use") startStreamToolCall(state.parts, index, block.id, block.name);
+	appendStreamPart(state.parts, index, "text", delta?.text);
+	appendStreamPart(state.parts, index, "tool_call", delta?.partial_json);
+	appendStreamPart(state.parts, index, "reasoning", delta?.thinking);
+	const inputUsage = parsedChunk.message?.usage;
+	if (typeof inputUsage?.cache_read_input_tokens === "number") state.cacheReadInputTokens = inputUsage.cache_read_input_tokens;
+	if (typeof inputUsage?.cache_creation_input_tokens === "number") state.cacheCreationInputTokens = inputUsage.cache_creation_input_tokens;
+	if (typeof inputUsage?.input_tokens === "number") state.promptTokens = inputUsage.input_tokens + (state.cacheReadInputTokens ?? 0) + (state.cacheCreationInputTokens ?? 0);
+	if (typeof parsedChunk.usage?.output_tokens === "number") state.completionTokens = parsedChunk.usage.output_tokens;
+	pushFinishReason(state, parsedChunk.delta?.stop_reason);
+}
+function processTitanChunk(parsedChunk, state) {
+	if (typeof parsedChunk.inputTextTokenCount === "number") state.promptTokens = parsedChunk.inputTextTokenCount;
+	if (typeof parsedChunk.totalOutputTextTokenCount === "number") state.completionTokens = parsedChunk.totalOutputTextTokenCount;
+	pushFinishReason(state, parsedChunk.completionReason);
+}
+function processLlamaChunk(parsedChunk, state) {
+	if (typeof parsedChunk.prompt_token_count === "number") state.promptTokens = parsedChunk.prompt_token_count;
+	if (typeof parsedChunk.generation_token_count === "number") state.completionTokens = parsedChunk.generation_token_count;
+	pushFinishReason(state, parsedChunk.stop_reason);
+}
+/**
+* Bedrock adds the token counts to the last chunk of a stream. For models that send no counts of their own,
+* this is the only real count.
+*/
+function processInvocationMetrics(parsedChunk, state) {
+	const metrics = parsedChunk["amazon-bedrock-invocationMetrics"];
+	if (typeof metrics?.inputTokenCount === "number") state.promptTokens = metrics.inputTokenCount;
+	if (typeof metrics?.outputTokenCount === "number") state.completionTokens = metrics.outputTokenCount;
+}
+function processMistralChunk(parsedChunk, state) {
+	processInvocationMetrics(parsedChunk, state);
+	pushFinishReason(state, parsedChunk.outputs?.[0]?.stop_reason);
+}
+function processCohereChunk(parsedChunk, state) {
+	processInvocationMetrics(parsedChunk, state);
+	pushFinishReason(state, parsedChunk.generations?.[0]?.finish_reason);
+}
+function processCohereRChunk(parsedChunk, state) {
+	processInvocationMetrics(parsedChunk, state);
+	pushFinishReason(state, parsedChunk.finish_reason);
+}
+// src/integrations/aws-sdk/services/dynamodb.ts
+function toArray(values) {
+	return Array.isArray(values) ? values : [values];
+}
+var DynamodbServiceExtension = class {
+	requestPreSpanHook(normalizedRequest) {
+		const operation = normalizedRequest.commandName;
+		const tableName = normalizedRequest.commandInput?.TableName;
+		const spanAttributes = {};
+		spanAttributes[DB_SYSTEM_NAME] = DB_SYSTEM_VALUE_DYNAMODB;
+		spanAttributes[DB_NAMESPACE] = tableName;
+		spanAttributes[DB_OPERATION_NAME] = operation;
+		if (normalizedRequest.commandInput?.TableName) spanAttributes[AWS_DYNAMODB_TABLE_NAMES] = [normalizedRequest.commandInput.TableName];
+		else if (normalizedRequest.commandInput?.RequestItems) spanAttributes[AWS_DYNAMODB_TABLE_NAMES] = Object.keys(normalizedRequest.commandInput.RequestItems);
+		if (operation === "CreateTable" || operation === "UpdateTable") {
+			if (normalizedRequest.commandInput?.ProvisionedThroughput) {
+				spanAttributes[AWS_DYNAMODB_PROVISIONED_READ_CAPACITY] = normalizedRequest.commandInput.ProvisionedThroughput.ReadCapacityUnits;
+				spanAttributes[AWS_DYNAMODB_PROVISIONED_WRITE_CAPACITY] = normalizedRequest.commandInput.ProvisionedThroughput.WriteCapacityUnits;
+			}
+		}
+		if (operation === "GetItem" || operation === "Scan" || operation === "Query") {
+			if (normalizedRequest.commandInput?.ConsistentRead) spanAttributes[AWS_DYNAMODB_CONSISTENT_READ] = normalizedRequest.commandInput.ConsistentRead;
+		}
+		if (operation === "Query" || operation === "Scan") {
+			if (normalizedRequest.commandInput?.ProjectionExpression) spanAttributes[AWS_DYNAMODB_PROJECTION] = normalizedRequest.commandInput.ProjectionExpression;
+		}
+		if (operation === "CreateTable") {
+			if (normalizedRequest.commandInput?.GlobalSecondaryIndexes) spanAttributes[AWS_DYNAMODB_GLOBAL_SECONDARY_INDEXES] = toArray(normalizedRequest.commandInput.GlobalSecondaryIndexes).map((x) => JSON.stringify(x));
+			if (normalizedRequest.commandInput?.LocalSecondaryIndexes) spanAttributes[AWS_DYNAMODB_LOCAL_SECONDARY_INDEXES] = toArray(normalizedRequest.commandInput.LocalSecondaryIndexes).map((x) => JSON.stringify(x));
+		}
+		if (operation === "ListTables" || operation === "Query" || operation === "Scan") {
+			if (normalizedRequest.commandInput?.Limit) spanAttributes[AWS_DYNAMODB_LIMIT] = normalizedRequest.commandInput.Limit;
+		}
+		if (operation === "ListTables") {
+			if (normalizedRequest.commandInput?.ExclusiveStartTableName) spanAttributes[AWS_DYNAMODB_EXCLUSIVE_START_TABLE] = normalizedRequest.commandInput.ExclusiveStartTableName;
+		}
+		if (operation === "Query") {
+			if (normalizedRequest.commandInput?.ScanIndexForward) spanAttributes[AWS_DYNAMODB_SCAN_FORWARD] = normalizedRequest.commandInput.ScanIndexForward;
+			if (normalizedRequest.commandInput?.IndexName) spanAttributes[AWS_DYNAMODB_INDEX_NAME] = normalizedRequest.commandInput.IndexName;
+			if (normalizedRequest.commandInput?.Select) spanAttributes[AWS_DYNAMODB_SELECT] = normalizedRequest.commandInput.Select;
+		}
+		if (operation === "Scan") {
+			if (normalizedRequest.commandInput?.Segment) spanAttributes[AWS_DYNAMODB_SEGMENT] = normalizedRequest.commandInput?.Segment;
+			if (normalizedRequest.commandInput?.TotalSegments) spanAttributes[AWS_DYNAMODB_TOTAL_SEGMENTS] = normalizedRequest.commandInput?.TotalSegments;
+			if (normalizedRequest.commandInput?.IndexName) spanAttributes[AWS_DYNAMODB_INDEX_NAME] = normalizedRequest.commandInput.IndexName;
+			if (normalizedRequest.commandInput?.Select) spanAttributes[AWS_DYNAMODB_SELECT] = normalizedRequest.commandInput.Select;
+		}
+		if (operation === "UpdateTable") {
+			if (normalizedRequest.commandInput?.AttributeDefinitions) spanAttributes[AWS_DYNAMODB_ATTRIBUTE_DEFINITIONS] = toArray(normalizedRequest.commandInput.AttributeDefinitions).map((x) => JSON.stringify(x));
+			if (normalizedRequest.commandInput?.GlobalSecondaryIndexUpdates) spanAttributes[AWS_DYNAMODB_GLOBAL_SECONDARY_INDEX_UPDATES] = toArray(normalizedRequest.commandInput.GlobalSecondaryIndexUpdates).map((x) => JSON.stringify(x));
+		}
+		return {
+			spanAttributes,
+			spanOp: DB
+		};
+	}
+	responseHook(response, span) {
+		if (response.data?.ConsumedCapacity) span.setAttribute(AWS_DYNAMODB_CONSUMED_CAPACITY, toArray(response.data.ConsumedCapacity).map((x) => JSON.stringify(x)));
+		if (response.data?.ItemCollectionMetrics) span.setAttribute(AWS_DYNAMODB_ITEM_COLLECTION_METRICS, toArray(response.data.ItemCollectionMetrics).map((x) => JSON.stringify(x)));
+		if (response.data?.TableNames) span.setAttribute(AWS_DYNAMODB_TABLE_COUNT, response.data?.TableNames.length);
+		if (response.data?.Count) span.setAttribute(AWS_DYNAMODB_COUNT, response.data?.Count);
+		if (response.data?.ScannedCount) span.setAttribute(AWS_DYNAMODB_SCANNED_COUNT, response.data?.ScannedCount);
+	}
+};
+// src/integrations/aws-sdk/services/kinesis.ts
+var KinesisServiceExtension = class {
+	requestPreSpanHook(request) {
+		const streamName = request.commandInput?.StreamName;
+		const spanAttributes = {};
+		if (streamName) spanAttributes[_AWS_KINESIS_STREAM_NAME] = streamName;
+		return { spanAttributes };
+	}
+};
+// src/integrations/aws-sdk/services/lambda.ts
+const INVOKE_COMMAND = "Invoke";
+var LambdaServiceExtension = class {
+	requestPreSpanHook(request) {
+		const functionName = request.commandInput?.FunctionName;
+		const spanAttributes = {};
+		let spanName;
+		if (request.commandName === INVOKE_COMMAND) {
+			spanAttributes[FAAS_INVOKED_NAME] = functionName;
+			spanAttributes[FAAS_INVOKED_PROVIDER] = "aws";
+			spanName = `${functionName} ${INVOKE_COMMAND}`;
+		}
+		return {
+			spanAttributes,
+			spanName
+		};
+	}
+	requestPostSpanHook(request, span) {
+		if (request.commandName === INVOKE_COMMAND && request.commandInput) request.commandInput.ClientContext = injectLambdaPropagationContext(request.commandInput.ClientContext, span);
+	}
+	responseHook(response, span) {
+		if (response.request.commandName === INVOKE_COMMAND) {
+			span.setAttribute(FAAS_INVOCATION_ID, response.requestId);
+			if (response.request.region) span.setAttribute(FAAS_INVOKED_REGION, response.request.region);
+		}
+	}
+};
+function injectLambdaPropagationContext(clientContext, span) {
+	try {
+		const propagatedContext = getTraceData({ span });
+		const parsedClientContext = clientContext ? JSON.parse(Buffer.from(clientContext, "base64").toString("utf8")) : {};
+		const updatedClientContext = {
+			...parsedClientContext,
+			custom: {
+				...parsedClientContext.custom,
+				...propagatedContext
+			}
+		};
+		const encodedClientContext = Buffer.from(JSON.stringify(updatedClientContext)).toString("base64");
+		if (encodedClientContext.length > 3583) {
+			DEBUG_BUILD && debug.warn("[instrumentation:aws-sdk] cannot set trace propagation on lambda invoke parameters due to ClientContext length limitations.");
+			return clientContext;
+		}
+		return encodedClientContext;
+	} catch (e) {
+		DEBUG_BUILD && debug.log("[instrumentation:aws-sdk] failed to set trace propagation on lambda ClientContext", e);
+		return clientContext;
+	}
+}
+// src/integrations/aws-sdk/services/s3.ts
+var S3ServiceExtension = class {
+	requestPreSpanHook(request) {
+		const bucketName = request.commandInput?.Bucket;
+		const spanAttributes = {};
+		if (bucketName) spanAttributes[AWS_S3_BUCKET] = bucketName;
+		return { spanAttributes };
+	}
+};
+// src/integrations/aws-sdk/services/secretsmanager.ts
+var SecretsManagerServiceExtension = class {
+	requestPreSpanHook(request) {
+		const secretId = request.commandInput?.SecretId;
+		const spanAttributes = {};
+		if (typeof secretId === "string" && secretId.startsWith("arn:aws:secretsmanager:")) spanAttributes[AWS_SECRETSMANAGER_SECRET_ARN] = secretId;
+		return { spanAttributes };
+	}
+	responseHook(response, span) {
+		const secretArn = response.data?.ARN;
+		if (secretArn) span.setAttribute(AWS_SECRETSMANAGER_SECRET_ARN, secretArn);
+	}
+};
+const BUGTRACK_TRACE_HEADER = "bugtrack-trace";
+const BAGGAGE_HEADER = "baggage";
+const PROPAGATION_FIELDS = [BUGTRACK_TRACE_HEADER, BAGGAGE_HEADER];
+/**
+* Inject trace-propagation headers (from `getTraceData({ span })`) into an SQS/SNS message-attribute
+* map, so the consumer can continue the trace. Respects the SQS 10-attribute quota. Mirrors the OTel
+* integration's `injectPropagationContext`, but writes BugTrack's `bugtrack-trace`/`baggage` instead of
+* W3C headers. Callers pass the precomputed headers so batch sends serialize them only once.
+*/
+function injectPropagationContext(attributesMap, traceData) {
+	const attributes = attributesMap ?? {};
+	const headerKeys = Object.keys(traceData);
+	if (Object.keys(attributes).length + headerKeys.length <= 10) for (const key of headerKeys) {
+		const value = traceData[key];
+		if (value) attributes[key] = {
+			DataType: "String",
+			StringValue: value
+		};
+	}
+	else DEBUG_BUILD && debug.warn("[instrumentation:aws-sdk] cannot set trace propagation on SQS/SNS message due to maximum amount of MessageAttributes");
+	return attributes;
+}
+/** Read the propagation headers back off a received SQS message, if present. */
+function extractPropagationHeaders(message) {
+	const carrier = message.MessageAttributes ?? {};
+	const bugtrackTrace = carrier[BUGTRACK_TRACE_HEADER]?.StringValue ?? carrier[BUGTRACK_TRACE_HEADER]?.Value;
+	if (!bugtrackTrace) return;
+	return {
+		bugtrackTrace,
+		baggage: carrier[BAGGAGE_HEADER]?.StringValue ?? carrier[BAGGAGE_HEADER]?.Value
+	};
+}
+function addPropagationFieldsToAttributeNames(messageAttributeNames = []) {
+	return uniq([...messageAttributeNames, ...PROPAGATION_FIELDS]);
+}
+// src/integrations/aws-sdk/services/sns.ts
+/** Stands in for a destination the command does not name. */
+const UNKNOWN_DESTINATION = "unknown";
+const SEND_OPERATION = "send";
+/**
+* Streamed names follow the messaging conventions, `<operation type> <destination>`. Transaction-mode
+* names keep the order they had. A destination the command does not name drops out of both.
+*/
+function buildSpanName$1(operation, destination, isStreamed) {
+	if (!destination) return operation;
+	return isStreamed ? `${operation} ${destination}` : `${destination} ${operation}`;
+}
+var SnsServiceExtension = class {
+	requestPreSpanHook(request) {
+		let spanName = `SNS ${request.commandName}`;
+		let spanOp;
+		const spanAttributes = {
+			[MESSAGING_SYSTEM]: "aws.sns",
+			[BUGTRACK_KIND]: "client"
+		};
+		if (request.commandName === "Publish") {
+			spanOp = QUEUE_PUBLISH;
+			spanAttributes[BUGTRACK_KIND] = "producer";
+			spanAttributes[MESSAGING_DESTINATION_KIND] = MESSAGING_DESTINATION_KIND_VALUE_TOPIC;
+			const { TopicArn, TargetArn, PhoneNumber } = request.commandInput;
+			const destinationName = extractDestinationName(TopicArn, TargetArn, PhoneNumber);
+			spanAttributes[MESSAGING_DESTINATION] = destinationName;
+			spanAttributes[MESSAGING_DESTINATION_NAME] = TopicArn || TargetArn || PhoneNumber || UNKNOWN_DESTINATION;
+			spanAttributes[MESSAGING_OPERATION_TYPE] = SEND_OPERATION;
+			const client = getClient();
+			const isStreamed = !!client && hasSpanStreamingEnabled(client);
+			const named = PhoneNumber ? "phone_number" : destinationName;
+			const destinationForName = named === UNKNOWN_DESTINATION || isStreamed && !PhoneNumber && named.includes("/") ? void 0 : named;
+			spanName = buildSpanName$1(SEND_OPERATION, destinationForName, isStreamed);
+		}
+		const topicArn = request.commandInput?.TopicArn;
+		if (topicArn) spanAttributes[AWS_SNS_TOPIC_ARN] = topicArn;
+		return {
+			spanAttributes,
+			spanName,
+			spanOp
+		};
+	}
+	requestPostSpanHook(request, span) {
+		if (request.commandName === "Publish") {
+			const origMessageAttributes = request.commandInput.MessageAttributes ?? {};
+			request.commandInput.MessageAttributes = injectPropagationContext(origMessageAttributes, getTraceData({ span }));
+		}
+	}
+	responseHook(response, span) {
+		const topicArn = response.data?.TopicArn;
+		if (topicArn) span.setAttribute(AWS_SNS_TOPIC_ARN, topicArn);
+	}
+};
+function extractDestinationName(topicArn, targetArn, phoneNumber) {
+	if (topicArn || targetArn) {
+		const arn = topicArn ?? targetArn;
+		try {
+			return arn.substring(arn.lastIndexOf(":") + 1);
+		} catch {
+			return arn;
+		}
+	} else if (phoneNumber) return phoneNumber;
+	else return UNKNOWN_DESTINATION;
+}
+// src/integrations/aws-sdk/services/sqs.ts
+var SqsServiceExtension = class {
+	requestPreSpanHook(request) {
+		const queueUrl = extractQueueUrl(request.commandInput);
+		const queueName = extractQueueNameFromUrl(queueUrl);
+		let operation;
+		let spanOp;
+		const spanAttributes = {
+			[MESSAGING_SYSTEM]: "aws_sqs",
+			[MESSAGING_DESTINATION_NAME]: queueName,
+			[URL_FULL]: queueUrl,
+			[BUGTRACK_KIND]: "client"
+		};
+		switch (request.commandName) {
+			case "ReceiveMessage":
+				operation = "receive";
+				spanOp = QUEUE_RECEIVE;
+				spanAttributes[BUGTRACK_KIND] = "consumer";
+				request.commandInput.MessageAttributeNames = addPropagationFieldsToAttributeNames(request.commandInput.MessageAttributeNames);
+				break;
+			case "SendMessage":
+			case "SendMessageBatch":
+				operation = "send";
+				spanOp = QUEUE_PUBLISH;
+				spanAttributes[BUGTRACK_KIND] = "producer";
+		}
+		if (operation) spanAttributes[MESSAGING_OPERATION_TYPE] = operation;
+		const client = getClient();
+		const isStreamed = !!client && hasSpanStreamingEnabled(client);
+		return {
+			spanAttributes,
+			spanName: buildSpanName(operation, queueName, isStreamed),
+			spanOp
+		};
+	}
+	requestPostSpanHook(request, span) {
+		switch (request.commandName) {
+			case "SendMessage":
+				{
+					const origMessageAttributes = request.commandInput.MessageAttributes ?? {};
+					request.commandInput.MessageAttributes = injectPropagationContext(origMessageAttributes, getTraceData({ span }));
+				}
+				break;
+			case "SendMessageBatch": {
+				const entries = request.commandInput?.Entries;
+				if (Array.isArray(entries)) {
+					const traceData = getTraceData({ span });
+					entries.forEach((messageParams) => {
+						messageParams.MessageAttributes = injectPropagationContext(messageParams.MessageAttributes ?? {}, traceData);
+					});
+				}
+			}
+		}
+	}
+	responseHook(response, span) {
+		switch (response.request.commandName) {
+			case "SendMessage":
+				span.setAttribute(MESSAGING_MESSAGE_ID, response?.data?.MessageId);
+				break;
+			case "SendMessageBatch": break;
+			case "ReceiveMessage": {
+				const messages = response?.data?.Messages || [];
+				span.setAttribute(MESSAGING_BATCH_MESSAGE_COUNT, messages.length);
+				for (const message of messages) linkReceivedMessageToProducer(span, message);
+				break;
+			}
+		}
+	}
+};
+/**
+* Link a received SQS message's span back to the producer trace carried in its propagation headers.
+* No-op when the message has no (valid) `bugtrack-trace`/`baggage` attributes.
+*/
+function linkReceivedMessageToProducer(span, message) {
+	const headers = extractPropagationHeaders(message);
+	if (!headers) return;
+	const { parentSpanId, traceId, sampled } = propagationContextFromHeaders(headers.bugtrackTrace, headers.baggage);
+	if (traceId && parentSpanId) span.addLink({
+		context: {
+			traceId,
+			spanId: parentSpanId,
+			traceFlags: sampled ? 1 : 0
+		},
+		attributes: { [MESSAGING_MESSAGE_ID]: message.MessageId }
+	});
+}
+/**
+* Streamed names follow the messaging conventions, `<operation type> <destination>`. Transaction-mode
+* names keep the order they had. Either way a command with no `QueueUrl` drops to the operation alone,
+* which wins over the aws-sdk house style (`SQS.ReceiveMessage`). That style still names the commands
+* with no messaging operation, which is why this returns undefined for them.
+*/
+function buildSpanName(operation, queueName, isStreamed) {
+	if (!operation) return;
+	if (!queueName) return operation;
+	return isStreamed ? `${operation} ${queueName}` : `${queueName} ${operation}`;
+}
+function extractQueueUrl(commandInput) {
+	return commandInput?.QueueUrl;
+}
+function extractQueueNameFromUrl(queueUrl) {
+	if (!queueUrl) return void 0;
+	const segments = queueUrl.split("/");
+	if (segments.length === 0) return void 0;
+	return segments[segments.length - 1] || void 0;
+}
+// src/integrations/aws-sdk/services/stepfunctions.ts
+var StepFunctionsServiceExtension = class {
+	requestPreSpanHook(request) {
+		const stateMachineArn = request.commandInput?.stateMachineArn;
+		const activityArn = request.commandInput?.activityArn;
+		const spanAttributes = {};
+		if (stateMachineArn) spanAttributes[AWS_STEP_FUNCTIONS_STATE_MACHINE_ARN] = stateMachineArn;
+		if (activityArn) spanAttributes[AWS_STEP_FUNCTIONS_ACTIVITY_ARN] = activityArn;
+		return { spanAttributes };
+	}
+};
+// src/integrations/aws-sdk/services/ServicesExtensions.ts
+var ServicesExtensions = class {
+	constructor(genAiOptions) {
+		this._services = /* @__PURE__ */ new Map([
+			["SecretsManager", new SecretsManagerServiceExtension()],
+			["SFN", new StepFunctionsServiceExtension()],
+			["SQS", new SqsServiceExtension()],
+			["SNS", new SnsServiceExtension()],
+			["DynamoDB", new DynamodbServiceExtension()],
+			["Lambda", new LambdaServiceExtension()],
+			["S3", new S3ServiceExtension()],
+			["Kinesis", new KinesisServiceExtension()],
+			["BedrockRuntime", new BedrockRuntimeServiceExtension(genAiOptions)]
+		]);
+	}
+	requestPreSpanHook(request) {
+		const serviceExtension = this._services.get(request.serviceName);
+		if (!serviceExtension) return {};
+		return serviceExtension.requestPreSpanHook(request);
+	}
+	requestPostSpanHook(request, span) {
+		this._services.get(request.serviceName)?.requestPostSpanHook?.(request, span);
+	}
+	responseHook(response, span) {
+		this._services.get(response.request.serviceName)?.responseHook?.(response, span);
+	}
+	errorHook(request, error, span) {
+		this._services.get(request.serviceName)?.errorHook?.(request, error, span);
+	}
+};
+// src/integrations/aws-sdk/utils.ts
+function removeSuffixFromStringIfExists(str, suffixToRemove) {
+	const suffixLength = suffixToRemove.length;
+	return str?.slice(-suffixLength) === suffixToRemove ? str.slice(0, -suffixLength) : str;
+}
+function normalizeV3Request(serviceName, commandNameWithSuffix, commandInput, region) {
+	return {
+		serviceName: serviceName?.replace(/\s+/g, ""),
+		commandName: removeSuffixFromStringIfExists(commandNameWithSuffix, "Command"),
+		commandInput,
+		region
+	};
+}
+function extractAttributesFromNormalizedRequest(normalizedRequest) {
+	return {
+		[RPC_SYSTEM]: "aws-api",
+		[RPC_METHOD]: normalizedRequest.commandName,
+		[RPC_SERVICE]: normalizedRequest.serviceName,
+		[CLOUD_REGION]: normalizedRequest.region
+	};
+}
+// src/integrations/aws-sdk/index.ts
+const INTEGRATION_NAME$32 = "Aws";
+function setMetadataAttributes(span, metadata) {
+	if (!metadata) return;
+	if (metadata.requestId) span.setAttribute(_AWS_REQUEST_ID, metadata.requestId);
+	if (metadata.httpStatusCode) span.setAttribute(HTTP_RESPONSE_STATUS_CODE, metadata.httpStatusCode);
+	if (metadata.extendedRequestId) span.setAttribute(AWS_REQUEST_EXTENDED_ID, metadata.extendedRequestId);
+}
+const _awsIntegration = ((options) => {
+	const servicesExtensions = new ServicesExtensions(options);
+	return {
+		name: INTEGRATION_NAME$32,
+		setup(client) {
+			invokeOrchestrionInstrumentation(client, awsSdkModuleNames, instrumentAwsSdk, [servicesExtensions]);
+		}
+	};
+});
+function getSpanOrigin(op) {
+	const opCategory = op.split(".")[0];
+	return `auto.${opCategory === "gen_ai" ? "ai" : opCategory}.${AWS_SDK_ORIGIN_INTEGRATION_NAME}`;
+}
+function instrumentAwsSdk(servicesExtensions) {
+	const getSpan = (data) => safeChannelCallback(() => {
+		const command = data.arguments[0];
+		const commandName = command?.constructor?.name;
+		if (!command || !commandName) return;
+		const clientConfig = data.self?.config;
+		const serviceName = clientConfig?.serviceId ?? removeSuffixFromStringIfExists(data.self?.constructor?.name || "AWS", "Client");
+		if (!command.input) command.input = {};
+		const normalizedRequest = normalizeV3Request(serviceName, commandName, command.input, void 0);
+		normalizedRequest.abortSignal = data.arguments[1]?.abortSignal;
+		const requestMetadata = servicesExtensions.requestPreSpanHook(normalizedRequest);
+		const op = requestMetadata.spanOp || RPC;
+		const span = startInactiveSpan({
+			name: requestMetadata.spanName ?? `${normalizedRequest.serviceName}.${normalizedRequest.commandName}`,
+			op,
+			attributes: {
+				[BUGTRACK_KIND]: "client",
+				[BUGTRACK_ORIGIN]: getSpanOrigin(op),
+				...extractAttributesFromNormalizedRequest(normalizedRequest),
+				...requestMetadata.spanAttributes
+			}
+		});
+		data._bugtrackNormalizedRequest = normalizedRequest;
+		data._bugtrackRequestMetadata = requestMetadata;
+		let regionResult;
+		try {
+			regionResult = clientConfig?.region?.();
+		} catch {}
+		const regionHolder = {
+			settled: false,
+			promise: Promise.resolve(regionResult).then((region) => {
+				if (region) {
+					normalizedRequest.region = region;
+					span.setAttribute(CLOUD_REGION, region);
+				}
+			}).catch(() => {}).finally(() => {
+				regionHolder.settled = true;
+			})
+		};
+		data._bugtrackRegion = regionHolder;
+		safeChannelCallback(() => servicesExtensions.requestPostSpanHook(normalizedRequest, span));
+		return span;
+	});
+	const opts = { deferSpanEnd({ span, data, end }) {
+		const normalizedRequest = data._bugtrackNormalizedRequest;
+		const requestMetadata = data._bugtrackRequestMetadata;
+		if (!normalizedRequest) return false;
+		const failed = "error" in data;
+		safeChannelCallback(() => {
+			if (failed) {
+				const err = data.error;
+				const errMetadata = err?.$metadata;
+				setMetadataAttributes(span, {
+					requestId: err?.RequestId ?? errMetadata?.requestId,
+					httpStatusCode: errMetadata?.httpStatusCode,
+					extendedRequestId: err?.extendedRequestId ?? errMetadata?.extendedRequestId
+				});
+				servicesExtensions.errorHook(normalizedRequest, data.error, span);
+				return;
+			}
+			const output = data.result;
+			setMetadataAttributes(span, output?.$metadata);
+			const normalizedResponse = {
+				data: output,
+				request: normalizedRequest,
+				requestId: output?.$metadata?.requestId
+			};
+			servicesExtensions.responseHook(normalizedResponse, span);
+		});
+		if (requestMetadata?.isStream && !failed) return true;
+		const region = data._bugtrackRegion;
+		if (region && !region.settled) {
+			region.promise.then(() => end());
+			return true;
+		}
+		return false;
+	} };
+	const awsSendChannels = [
+		CHANNELS.AWS_SMITHY_CORE_SEND,
+		CHANNELS.AWS_SMITHY_CLIENT_SEND,
+		CHANNELS.AWS_SDK_SMITHY_CLIENT_SEND
+	];
+	for (const channelName of awsSendChannels) bindTracingChannelToSpan(tracingChannel(channelName), getSpan, opts);
+}
+/**
+* Adds tracing for AWS SDK v3 calls, with extra detail for services like S3, SQS, SNS, DynamoDB, Lambda, Kinesis,
+* Step Functions and Bedrock. Requires the BugTrack runtime hook (`--import`) or a BugTrack bundler plugin.
+*/
+const awsIntegration = /* @__PURE__ */ defineIntegration(_awsIntegration);
+// src/integrations/dataloader.ts
+const INTEGRATION_NAME$31 = "Dataloader";
+const MODULE_NAME = "dataloader";
+const ORIGIN$22 = "auto.db.dataloader";
+/**
+* Maps each operation to a convention cache op. `load`, `loadMany` and `batch` are cache reads,
+* `prime` writes an entry, and `clear`/`clearAll` remove entries. The precise operation stays
+* available on `db.operation.name`.
+*/
+const OPERATION_SPAN_OPS$1 = {
+	load: CACHE_GET,
+	loadMany: CACHE_GET,
+	batch: CACHE_GET,
+	prime: CACHE_PUT,
+	clear: CACHE_REMOVE,
+	clearAll: CACHE_REMOVE
+};
+const WRAPPED$1 = Symbol("bugtrack.dataloader.wrapped");
+function getSpanName$1(loader, operation) {
+	const name = loader?.name;
+	return name ? `${MODULE_NAME}.${operation} ${name}` : `${MODULE_NAME}.${operation}`;
+}
+function getCacheKey(keyArg) {
+	if (Array.isArray(keyArg)) return keyArg.map((key) => String(key));
+	return keyArg == null ? void 0 : [String(keyArg)];
+}
+function makeSpanOptions(loader, operation, keyArg) {
+	const cacheOperation = OPERATION_SPAN_OPS$1[operation];
+	const client = getClient();
+	return {
+		name: client && hasSpanStreamingEnabled(client) ? cacheOperation : getSpanName$1(loader, operation),
+		onlyIfParent: true,
+		attributes: {
+			[BUGTRACK_OP]: cacheOperation,
+			[CACHE_OPERATION]: CACHE_OPERATION_NAMES[cacheOperation],
+			[BUGTRACK_KIND]: operation === "batch" ? void 0 : "client",
+			[BUGTRACK_ORIGIN]: ORIGIN$22,
+			[DB_OPERATION_NAME]: operation,
+			[DB_COLLECTION_NAME]: loader?.name ?? void 0,
+			[CACHE_KEY]: getCacheKey(keyArg)
+		}
+	};
+}
+const _dataloaderIntegration = (() => {
+	return {
+		name: INTEGRATION_NAME$31,
+		setupOnce() {
+			if (!tracingChannel) return;
+			DEBUG_BUILD && debug.log("[instrumentation:dataloader] subscribing to dataloader tracing channels");
+			subscribeConstruct();
+			subscribeLoad();
+			subscribeSimpleOperation(CHANNELS.DATALOADER_LOAD_MANY, "loadMany");
+			subscribeSimpleOperation(CHANNELS.DATALOADER_PRIME, "prime");
+			subscribeSimpleOperation(CHANNELS.DATALOADER_CLEAR, "clear");
+			subscribeSimpleOperation(CHANNELS.DATALOADER_CLEAR_ALL, "clearAll");
+		}
+	};
+});
+/**
+* Wraps the user's `batchLoadFn` (constructor arg 0) so the batch span opens when it runs on the
+* deferred dispatch tick. The span links back to the `load` calls that populated the batch.
+*/
+function subscribeConstruct() {
+	tracingChannel(CHANNELS.DATALOADER_CONSTRUCT).start.subscribe((message) => {
+		const data = message;
+		const batchLoadFn = data.arguments[0];
+		if (typeof batchLoadFn !== "function" || batchLoadFn[WRAPPED$1]) return;
+		const original = batchLoadFn;
+		const wrapped = function(...args) {
+			return startSpan$1({
+				...makeSpanOptions(this, "batch", args[0]),
+				links: this._batch?.spanLinks
+			}, () => original.apply(this, args));
+		};
+		wrapped[WRAPPED$1] = true;
+		data.arguments[0] = wrapped;
+	});
+}
+/**
+* `load` is a cache read that additionally records its span so the batch it feeds into can link back.
+*
+* The span itself is `Async` (ends on `asyncEnd`, so its duration covers the awaited load). But the
+* link has to be recorded earlier, on the synchronous `end` (fired when `load` returns): the batch
+* dispatches on a deferred tick and reads `spanLinks` at batch-span creation, which happens BEFORE
+* `load`'s promise resolves (`asyncEnd`) — so recording at span end would be too late and drop the
+* link. The sync `end` runs after `dataloader` has assigned `this._batch` in `load`'s body and before
+* the deferred dispatch, so the link lands in time.
+*/
+function subscribeLoad() {
+	const channel = tracingChannel(CHANNELS.DATALOADER_LOAD);
+	bindTracingChannelToSpan(channel, (data) => startInactiveSpanFor(data.self, "load", data.arguments[0]));
+	channel.end.subscribe((message) => {
+		const data = message;
+		const span = data._bugtrackSpan;
+		const batch = data.self?._batch;
+		if (span && batch && span.isRecording()) (batch.spanLinks ?? (batch.spanLinks = [])).push({ context: span.spanContext() });
+	});
+}
+function subscribeSimpleOperation(channelName, operation) {
+	bindTracingChannelToSpan(tracingChannel(channelName), (data) => startInactiveSpanFor(data.self, operation, data.arguments[0]));
+}
+function startInactiveSpanFor(loader, operation, keyArg) {
+	return startInactiveSpan(makeSpanOptions(loader, operation, keyArg));
+}
+/**
+* Adds tracing for loads and batches of DataLoader (`dataloader` >=2 <3). Requires the BugTrack runtime hook (`--import`)
+* or a BugTrack bundler plugin.
+*/
+const dataloaderIntegration = /* @__PURE__ */ defineIntegration(_dataloaderIntegration);
+// src/integrations/generic-pool.ts
+const INTEGRATION_NAME$30 = "GenericPool";
+const _genericPoolIntegration = (() => {
+	return {
+		name: INTEGRATION_NAME$30,
+		setup(client) {
+			invokeOrchestrionInstrumentation(client, genericPoolModuleNames, instrumentGenericPool, []);
+		}
+	};
+});
+/**
+* Adds tracing for acquiring resources from a `generic-pool` pool (>=2.4.0 <4). Requires the BugTrack runtime hook
+* (`--import`) or a BugTrack bundler plugin.
+*/
+const genericPoolIntegration = /* @__PURE__ */ defineIntegration(_genericPoolIntegration);
+function instrumentGenericPool() {
+	bindTracingChannelToSpan(tracingChannel(CHANNELS.GENERIC_POOL_ACQUIRE), () => startInactiveSpan({
+		name: "generic-pool.acquire",
+		attributes: {
+			[BUGTRACK_OP]: DB,
+			[BUGTRACK_ORIGIN]: "auto.db.generic_pool"
+		}
+	}));
+}
+// src/utils/cronMonitoring.ts
+const MONITORED$1 = Symbol.for("bugtrack.cron.monitored");
+/**
+* Calls `onJob` with the arguments of each call on a scheduler's job-creation channel, so it can wrap the job.
+* Errors are logged and the job is created unmonitored.
+*/
+function subscribeToJobCreation(channelName, integrationName, onJob) {
+	tracingChannel(channelName).start.subscribe((message) => {
+		try {
+			onJob(message.arguments);
+		} catch (e) {
+			DEBUG_BUILD && debug.error(`[${integrationName}] Failed to set up the cron monitor:`, e);
+		}
+	});
+}
+/**
+* Calls `onChange` after each call on a scheduler's schedule-change channel, so it can update the job's monitor config.
+* `onStart` gets the same object before the call. Errors are logged and the job keeps its config.
+*/
+function subscribeToScheduleChange(channelName, integrationName, onChange, onStart) {
+	const channel = tracingChannel(channelName);
+	const handle = (handler) => (message) => {
+		try {
+			handler(message);
+		} catch (e) {
+			DEBUG_BUILD && debug.error(`[${integrationName}] Failed to update the cron monitor:`, e);
+		}
+	};
+	if (onStart) channel.start.subscribe(handle(onStart));
+	channel.end.subscribe(handle(onChange));
+}
+/** Whether a job is named, not excluded, and not already monitored by `BugTrack.cron.instrument*` or `wrapScheduledJob`. */
+function shouldMonitorJob(name, job, excludeJobs) {
+	return typeof name === "string" && !!name && typeof job === "function" && !job[MONITORED$1] && !stringMatchesSomePattern(name, excludeJobs, true);
+}
+const COMMON_NICKNAMES = {
+	"@yearly": "0 0 1 1 *",
+	"@monthly": "0 0 1 * *",
+	"@weekly": "0 0 * * 0",
+	"@daily": "0 0 * * *",
+	"@hourly": "0 * * * *"
+};
+const NICKNAMES = /* @__PURE__ */ (() => ({
+	"node-cron": {
+		...COMMON_NICKNAMES,
+		"@annually": "0 0 1 1 *",
+		"@midnight": "0 0 * * *"
+	},
+	cron: {
+		...COMMON_NICKNAMES,
+		"@minutely": "* * * * *",
+		"@weekdays": "0 0 * * 1-5",
+		"@weekends": "0 0 * * 0,6"
+	},
+	"cron-parser": COMMON_NICKNAMES
+}))();
+const MONTHS = [
+	"january",
+	"february",
+	"march",
+	"april",
+	"may",
+	"june",
+	"july",
+	"august",
+	"september",
+	"october",
+	"november",
+	"december"
+];
+const WEEKDAYS = [
+	"sunday",
+	"monday",
+	"tuesday",
+	"wednesday",
+	"thursday",
+	"friday",
+	"saturday"
+];
+/**
+* The BugTrack monitor config for a cron expression, or `undefined` if BugTrack would read it differently.
+* Without a `timezone`, the server's time zone is used, like the schedulers do.
+*/
+function cronExpressionToMonitorConfig(expression, timezone, dialect) {
+	const trimmed = expression.trim();
+	const fields = (NICKNAMES[dialect][trimmed.toLowerCase()] || trimmed).split(/\s+/);
+	if (fields.length === 6 && /^\d+$/.test(fields[0])) fields.shift();
+	if (fields.length !== 5 || !fields.every((field) => /^[\d*,/a-z#-]+$/i.test(field))) return;
+	const [minute, hour, dayOfMonth, month, dayOfWeek] = fields;
+	const monthNumbers = replaceNames(month, MONTHS, 1, dialect);
+	const weekdayNames = replaceNames(dayOfWeek, WEEKDAYS, 0, dialect);
+	const weekdayNumbers = dialect === "node-cron" ? endRangesOnSundayAsSeven(weekdayNames) : weekdayNames;
+	const crontab = [
+		minute,
+		hour,
+		dayOfMonth,
+		monthNumbers,
+		weekdayNumbers
+	];
+	if (crontab.some((field, index) => hasUnsupportedCharacter(field, dialect === "cron-parser" ? CRON_PARSER_DAY_TOKENS[index] : void 0) || hasReversedRange(field) || hasSteppedSingleValueRange(field)) || !isSameDayMatching(dayOfMonth, weekdayNumbers, dialect) || !hasDayInSelectedMonths(dayOfMonth, monthNumbers)) return;
+	const bugtrackTimezone = toBugTrackTimezone(typeof timezone === "string" && timezone ? timezone : void 0);
+	if (!bugtrackTimezone) return;
+	return {
+		schedule: {
+			type: "crontab",
+			value: crontab.join(" ")
+		},
+		timezone: bugtrackTimezone
+	};
+}
+const CRON_PARSER_DAY_TOKENS = [
+	void 0,
+	void 0,
+	/^L$/,
+	void 0,
+	/^[0-7](?:L|#[1-5])$/
+];
+function hasUnsupportedCharacter(field, dayToken) {
+	return field.split(",").some((part) => /[a-z#]/i.test(part) && !dayToken?.test(part));
+}
+function isSameDayMatching(dayOfMonth, dayOfWeek, dialect) {
+	const monthDays = parseDayField(dayOfMonth, 1, 31);
+	const weekdays = parseDayField(dayOfWeek, 0, 7);
+	if (!monthDays || !weekdays) return false;
+	const bugtrackNeedsBoth = dayOfMonth.startsWith("*") || dayOfWeek.startsWith("*");
+	if (dialect === "cron-parser") return isSameDayMatchingInCronParser(dayOfMonth, dayOfWeek, monthDays, weekdays, bugtrackNeedsBoth);
+	const allMonthDays = monthDays.days === 31;
+	const allWeekdays = weekdays.days === 7;
+	return allMonthDays && allWeekdays || (dialect === "node-cron" || allMonthDays || allWeekdays) === bugtrackNeedsBoth;
+}
+function isSameDayMatchingInCronParser(dayOfMonth, dayOfWeek, monthDays, weekdays, bugtrackNeedsBoth) {
+	if (weekdays.cronParserAddsSunday || dayOfWeek.includes("#") && (dayOfMonth !== "*" || dayOfWeek.includes(","))) return false;
+	if (dayOfWeek === "*") return true;
+	if (dayOfMonth === "*") return weekdays.cronParserValues !== 8 || weekdays.days === 7;
+	return !bugtrackNeedsBoth && monthDays.cronParserValues < 29 && weekdays.cronParserValues !== 8;
+}
+const DAYS_IN_MONTH = [
+	31,
+	29,
+	31,
+	30,
+	31,
+	30,
+	31,
+	31,
+	30,
+	31,
+	30,
+	31
+];
+function hasDayInSelectedMonths(dayOfMonth, month) {
+	const days = parseDayField(dayOfMonth, 1, 31)?.values;
+	const months = parseDayField(month, 1, 12)?.values;
+	if (!days || !months) return false;
+	return !days.size || Math.min(...days) <= Math.max(...[...months].map((m) => DAYS_IN_MONTH[m - 1]));
+}
+function parseDayField(field, low, high) {
+	const days = /* @__PURE__ */ new Set();
+	let cronParserValues = 0;
+	let cronParserListsSunday = false;
+	for (const part of field.split(",")) {
+		if (/^(?:L|[0-7](?:L|#[1-5]))$/.test(part)) {
+			cronParserValues++;
+			continue;
+		}
+		const match = /^(?:(\*)|(\d+)(?:-(\d+))?)(?:\/(\d+))?$/.exec(part);
+		if (!match) return;
+		const [, wildcard, from, to, step] = match;
+		const lower = wildcard ? low : Number(from);
+		const upper = wildcard || step && !to ? high : Number(to ?? from);
+		const increment = Number(step ?? 1);
+		if (!increment || lower < low || upper > high || lower > upper) return;
+		if (high === 7 && upper === 7 && lower !== 0 && (to || step)) {
+			cronParserValues++;
+			cronParserListsSunday = true;
+		}
+		for (let day = lower; day <= upper; day += increment) {
+			days.add(high === 7 && day === 7 ? 0 : day);
+			cronParserValues++;
+		}
+	}
+	return {
+		values: days,
+		days: days.size,
+		cronParserValues,
+		cronParserAddsSunday: cronParserListsSunday && !days.has(0)
+	};
+}
+function replaceNames(field, names, offset, dialect) {
+	return field.replace(/[a-z]+/gi, (word) => {
+		const lowerCase = word.toLowerCase();
+		const index = names.findIndex((name) => lowerCase === name.slice(0, 3) || dialect === "node-cron" && lowerCase === name);
+		return index === -1 ? word : String(index + offset);
+	});
+}
+function endRangesOnSundayAsSeven(field) {
+	return field.split(",").map((part) => part.replace(/^(\d+)-0(?!\d)/, (range, start) => Number(start) ? `${start}-7` : range)).join(",");
+}
+function hasReversedRange(field) {
+	return field.split(",").some((part) => {
+		const range = /^(\d+)-(\d+)/.exec(part);
+		return !!range && Number(range[1]) > Number(range[2]);
+	});
+}
+function hasSteppedSingleValueRange(field) {
+	return field.split(",").some((part) => {
+		const range = /^(\d+)-(\d+)\//.exec(part);
+		return !!range && Number(range[1]) === Number(range[2]);
+	});
+}
+function toBugTrackTimezone(timezone) {
+	if (timezone && /^(?:utc|gmt)?[+-]/i.test(timezone)) return;
+	try {
+		const resolved = new Intl.DateTimeFormat("en-US", { timeZone: timezone }).resolvedOptions().timeZone;
+		return resolved && resolved !== "Etc/Unknown" ? resolved : void 0;
+	} catch {
+		return;
+	}
+}
+const monitorConfigs = /* @__PURE__ */ new WeakMap();
+/**
+* Wraps a scheduled job with check-ins. Errors are captured, because schedulers catch them, and rethrown.
+* Jobs without a monitor config send no check-ins.
+*/
+function wrapScheduledJob(func, monitorSlug, monitorConfig, mechanismType) {
+	const captureAndRethrow = (error) => {
+		captureException(error, { mechanism: {
+			handled: false,
+			type: mechanismType
+		} });
+		throw error;
+	};
+	const wrapped = function(...args) {
+		const run = () => {
+			try {
+				const result = func.apply(this, args);
+				return isThenable$1(result) ? result.then(void 0, captureAndRethrow) : result;
+			} catch (e) {
+				return captureAndRethrow(e);
+			}
+		};
+		const currentConfig = monitorConfigs.get(wrapped);
+		return startNewTrace(() => currentConfig ? withMonitor(monitorSlug, run, currentConfig) : run());
+	};
+	monitorConfigs.set(wrapped, monitorConfig);
+	addNonEnumerableProperty(wrapped, MONITORED$1, true);
+	return wrapped;
+}
+/** Sets the monitor config a job from `wrapScheduledJob` sends on its next runs. Other functions are ignored. */
+function updateMonitorConfig(job, monitorConfig) {
+	if (typeof job === "function" && monitorConfigs.has(job)) monitorConfigs.set(job, monitorConfig);
+}
+// src/integrations/cron.ts
+const INTEGRATION_NAME$29 = "CronJob";
+const _cronJobIntegration = ((options = {}) => {
+	return {
+		name: INTEGRATION_NAME$29,
+		setup(client) {
+			invokeOrchestrionInstrumentation(client, cronModuleNames, subscribe$4, [options], { requiresTracingChannelBinding: false });
+		}
+	};
+});
+/**
+* Sends Crons check-ins for every `CronJob` (`cron` >=4.3 <6) that has a `name`. The monitor slug is the job name.
+* Jobs without a name, one-off jobs, and jobs with a schedule Crons can't express are not monitored. Requires the
+* BugTrack runtime hook (`--import`) or a BugTrack bundler plugin.
+*/
+const cronJobIntegration = /* @__PURE__ */ defineIntegration(_cronJobIntegration);
+function subscribe$4(options) {
+	subscribeToJobCreation(CHANNELS.CRON_JOB_CONSTRUCTOR, INTEGRATION_NAME$29, (args) => wrapJob(args, options));
+	subscribeToScheduleChange(CHANNELS.CRON_JOB_SET_TIME, INTEGRATION_NAME$29, onSetTime);
+}
+/** Sets the new time's config after `job.setTime(cronTime)`. Without one, the job doesn't check in. */
+function onSetTime({ arguments: [cronTime], self }) {
+	const job = self;
+	if (!job || job.cronTime !== cronTime) return;
+	const { source, timeZone, utcOffset } = cronTime;
+	const monitorConfig = typeof source === "string" && utcOffset == null ? cronExpressionToMonitorConfig(source, timeZone, "cron") : void 0;
+	for (const callback of job._callbacks || []) updateMonitorConfig(callback, monitorConfig);
+}
+function wrapJob(args, options) {
+	const [cronTime, onTick, , , timeZone] = args;
+	const utcOffset = args[7];
+	const name = args[11];
+	if (typeof cronTime !== "string" || !shouldMonitorJob(name, onTick, options.excludeJobs)) return;
+	args[1] = wrapScheduledJob(onTick, name, utcOffset == null ? cronExpressionToMonitorConfig(cronTime, timeZone, "cron") : void 0, "auto.function.cron");
+}
+// src/integrations/node-cron.ts
+const INTEGRATION_NAME$28 = "NodeCron";
+const _nodeCronIntegration = ((options = {}) => {
+	return {
+		name: INTEGRATION_NAME$28,
+		setup(client) {
+			invokeOrchestrionInstrumentation(client, nodeCronModuleNames, subscribe$3, [options], { requiresTracingChannelBinding: false });
+		}
+	};
+});
+/**
+* Sends Crons check-ins for every named node-cron task (`node-cron` >=3 <5), with its schedule as the monitor config.
+* The monitor slug is the task's `name` option. Tasks without a name, or with a schedule BugTrack can't express, are not
+* monitored. Requires the BugTrack runtime hook (`--import`) or a BugTrack bundler plugin.
+*/
+const nodeCronIntegration = /* @__PURE__ */ defineIntegration(_nodeCronIntegration);
+function subscribe$3(options) {
+	subscribeToJobCreation(CHANNELS.NODE_CRON_CREATE_TASK, INTEGRATION_NAME$28, (args) => wrapTask(args, options));
+	subscribeToJobCreation(CHANNELS.NODE_CRON_V4_CREATE_TASK, INTEGRATION_NAME$28, (args) => wrapTask(args, options, isReadAlikeByNodeCron4));
+	subscribeToJobCreation(CHANNELS.NODE_CRON_V3_CREATE_TASK, INTEGRATION_NAME$28, (args) => wrapTask(args, options, isReadAlikeByNodeCron3));
+}
+function wrapTask(args, options, isReadAlike) {
+	const [expression, func, taskOptions] = args;
+	const { name, timezone } = taskOptions || {};
+	if (!shouldMonitorJob(name, func, options.excludeJobs)) return;
+	args[1] = wrapScheduledJob(func, name, getMonitorConfig$1(String(expression), timezone, isReadAlike), "auto.function.node-cron");
+}
+/** The monitor config for a task, or `undefined` if `isReadAlike` says this node-cron version reads it differently. */
+function getMonitorConfig$1(expression, timezone, isReadAlike) {
+	return isReadAlike && !isReadAlike(expression) ? void 0 : cronExpressionToMonitorConfig(expression, timezone, "node-cron");
+}
+const NODE_CRON_3_FIELD_MINIMUMS = [
+	0,
+	0,
+	1,
+	1,
+	0
+];
+/**
+* node-cron before 4.6 reads `7` as `0` and swaps reversed ranges, so it runs `sat-sun`, `6-0` and `6-7` every day.
+* It also reads a step without a range, like `5/10`, as its start. Returns `false` where that could differ.
+*/
+function isReadAlikeByNodeCron4(expression) {
+	const fields = expression.trim().split(/\s+/);
+	const weekday = fields[fields.length - 1] || "";
+	return !(weekday.includes("-") && (weekday.includes("7") || /-(?:0|sun)/i.test(weekday))) && !fields.some((field) => field.split(",").some((part) => /^[a-z\d]+\//i.test(part)));
+}
+/**
+* node-cron 3 keeps the values of a stepped field that are multiples of the step (`*\/2` days are 2, 4, ...)
+* and reads weekday ranges like node-cron 4 before 4.6. Returns `false` where that differs from standard cron.
+*/
+function isReadAlikeByNodeCron3(expression) {
+	const fields = expression.trim().split(/\s+/);
+	const minimums = fields.length === 6 ? [0, ...NODE_CRON_3_FIELD_MINIMUMS] : NODE_CRON_3_FIELD_MINIMUMS;
+	return isReadAlikeByNodeCron4(expression) && fields.every((field, index) => {
+		if (!field.includes("/")) return true;
+		const match = /^(?:\*|(\d+)-\d+)\/(\d+)$/.exec(field);
+		return !!match && Number(match[1] ?? minimums[index]) % Number(match[2]) === 0;
+	});
+}
+// src/integrations/node-schedule.ts
+const INTEGRATION_NAME$27 = "NodeSchedule";
+const _nodeScheduleIntegration = ((options = {}) => {
+	return {
+		name: INTEGRATION_NAME$27,
+		setup(client) {
+			invokeOrchestrionInstrumentation(client, nodeScheduleModuleNames, subscribe$2, [options], { requiresTracingChannelBinding: false });
+		}
+	};
+});
+/**
+* Sends Crons check-ins for every named node-schedule job (`node-schedule` >=1.3.0 <3), whether it's created with
+* `scheduleJob` or `new Job()`. The monitor slug is the job name. Jobs without a name, one-off jobs, and jobs with a
+* schedule Crons can't express are not monitored. Requires the BugTrack runtime hook (`--import`) or a BugTrack bundler
+* plugin.
+*/
+const nodeScheduleIntegration = /* @__PURE__ */ defineIntegration(_nodeScheduleIntegration);
+function subscribe$2(options) {
+	subscribeToScheduleChange(CHANNELS.NODE_SCHEDULE_SCHEDULE, INTEGRATION_NAME$27, onSchedule, (change) => beforeSchedule(change, options));
+}
+const ANONYMOUS_NAME = /^<Anonymous Job \d+[ >]/;
+const addsToPendingRuns = /* @__PURE__ */ new WeakSet();
+/** Wraps a named job's method before `job.schedule(spec)` with a recurring spec, unless it's already wrapped. */
+function beforeSchedule(change, options) {
+	const job = change.self;
+	if (!job) return;
+	if (typeof job.nextInvocation === "function" && job.nextInvocation() != null) addsToPendingRuns.add(change);
+	const name = typeof job.name === "string" && !ANONYMOUS_NAME.test(job.name) ? job.name : void 0;
+	if (isOneOffSpec(change.arguments[0]) || !shouldMonitorJob(name, job.job, options.excludeJobs)) return;
+	job.job = wrapScheduledJob(job.job, name, void 0, "auto.function.node-schedule");
+}
+/**
+* Sets the spec's config after `job.schedule(spec)`. Without one, from a spec Crons can't express or a job that also
+* keeps runs from an earlier spec, the job doesn't check in.
+*/
+function onSchedule(change) {
+	if (change.result === true) updateMonitorConfig(change.self?.job, addsToPendingRuns.has(change) ? void 0 : getMonitorConfig(change.arguments[0]));
+}
+/** Whether node-schedule runs a job with this spec once: a `Date`, a timestamp, or a date string. */
+function isOneOffSpec(spec) {
+	const { rule } = spec || {};
+	const when = typeof spec === "object" && rule ? rule : spec;
+	if (typeof when === "string") return !isCronShaped(when) && !Number.isNaN(Date.parse(when));
+	return when instanceof Date || typeof when === "number";
+}
+function isCronShaped(value) {
+	const fields = value.trim().split(/\s+/);
+	return /^@[a-z]+$/i.test(value.trim()) || (fields.length === 5 || fields.length === 6) && fields.every((field) => /^[\d*,/?#a-z-]+$/i.test(field));
+}
+function getMonitorConfig(spec) {
+	if (typeof spec === "string") return cronExpressionToMonitorConfig(spec, void 0, "cron-parser");
+	const { rule, tz, start, end } = spec || {};
+	return typeof rule === "string" && !start && !end ? cronExpressionToMonitorConfig(rule, tz, "cron-parser") : void 0;
+}
+// src/cron/common.ts
+/**
+* The monitor config for a cron expression, or `undefined` if BugTrack would read the expression differently than the
+* scheduler runs it.
+*/
+function getCronMonitorConfig(expression, timezone, dialect, isReadAlike = () => true) {
+	const monitorConfig = isReadAlike(expression) ? cronExpressionToMonitorConfig(expression, timezone, dialect) : void 0;
+	if (!monitorConfig) DEBUG_BUILD && debug.warn(`[Cron] Can't convert "${expression}" to a BugTrack schedule, sending check-ins without a monitor config.`);
+	return monitorConfig;
+}
+// src/cron/cron.ts
+const MONITORED = Symbol.for("bugtrack.cron.monitored");
+const ERROR_TEXT = "Automatic instrumentation of CronJob only supports crontab string";
+/**
+* Instruments the `cron` library to send a check-in event to BugTrack for each job execution.
+*
+* ```ts
+* import * as BugTrack from '@bugtrack/node';
+* import { CronJob } from 'cron';
+*
+* const CronJobWithCheckIn = BugTrack.cron.instrumentCron(CronJob, 'my-cron-job');
+*
+* // use the constructor
+* const job = new CronJobWithCheckIn('* * * * *', () => {
+*  console.log('You will see this message every minute');
+* });
+*
+* // or from
+* const job = CronJobWithCheckIn.from({ cronTime: '* * * * *', onTick: () => {
+*   console.log('You will see this message every minute');
+* });
+* ```
+*
+* @deprecated Use `cronJobIntegration` instead.
+*/
+function instrumentCron(lib, monitorSlug) {
+	let jobScheduled = false;
+	return new Proxy(lib, {
+		construct(target, args) {
+			const [cronTime, onTick, onComplete, start, timeZone, ...rest] = args;
+			if (typeof cronTime !== "string") throw new Error(ERROR_TEXT);
+			if (jobScheduled) throw new Error(`A job named '${monitorSlug}' has already been scheduled`);
+			jobScheduled = true;
+			const monitorConfig = args[7] == null ? getCronMonitorConfig(cronTime, timeZone, "cron") : void 0;
+			async function monitoredTick(context, onComplete) {
+				return withMonitor(monitorSlug, async () => {
+					try {
+						await onTick(context, onComplete);
+					} catch (e) {
+						captureException(e, { mechanism: {
+							handled: false,
+							type: "auto.function.cron.instrumentCron"
+						} });
+						throw e;
+					}
+				}, monitorConfig);
+			}
+			addNonEnumerableProperty(monitoredTick, MONITORED, true);
+			return new target(cronTime, monitoredTick, onComplete, start, timeZone, ...rest);
+		},
+		get(target, prop) {
+			if (prop === "from") return (param) => {
+				const { cronTime, onTick, timeZone, utcOffset } = param;
+				if (typeof cronTime !== "string") throw new Error(ERROR_TEXT);
+				if (jobScheduled) throw new Error(`A job named '${monitorSlug}' has already been scheduled`);
+				jobScheduled = true;
+				const monitorConfig = utcOffset == null ? getCronMonitorConfig(cronTime, timeZone, "cron") : void 0;
+				param.onTick = async (context, onComplete) => {
+					return withMonitor(monitorSlug, async () => {
+						try {
+							await onTick(context, onComplete);
+						} catch (e) {
+							captureException(e, { mechanism: {
+								handled: false,
+								type: "auto.function.cron.instrumentCron"
+							} });
+							throw e;
+						}
+					}, monitorConfig);
+				};
+				addNonEnumerableProperty(param.onTick, MONITORED, true);
+				return target.from(param);
+			};
+			else return target[prop];
+		}
+	});
+}
+// src/cron/node-cron.ts
+/**
+* Wraps the `node-cron` library with check-in monitoring.
+*
+* ```ts
+* import * as BugTrack from "@bugtrack/node";
+* import * as cron from "node-cron";
+*
+* const cronWithCheckIn = BugTrack.cron.instrumentNodeCron(cron);
+*
+* cronWithCheckIn.schedule(
+*   "* * * * *",
+*   () => {
+*     console.log("running a task every minute");
+*   },
+*   { name: "my-cron-job" },
+* );
+* ```
+*
+* On node-cron 4, steps on `*` in the day-of-month or month field (such as every second day) aren't sent as a
+* schedule, because this wrapper can't tell the node-cron version. `nodeCronIntegration` can.
+*
+* @deprecated Use `nodeCronIntegration` instead.
+*/
+function instrumentNodeCron(lib, monitorConfig = {}) {
+	return new Proxy(lib, { get(target, prop) {
+		if (prop === "schedule" && target.schedule) return new Proxy(target.schedule, { apply(target, thisArg, argArray) {
+			const [expression, callback, options] = argArray;
+			const name = options?.name;
+			const timezone = options?.timezone;
+			if (!name) throw new Error("Missing \"name\" for scheduled job. A name is required for BugTrack check-in monitoring.");
+			const cronConfig = getCronMonitorConfig(expression, timezone, "node-cron", isReadAlikeByNodeCron3);
+			const upsertMonitorConfig = cronConfig && {
+				...cronConfig,
+				...monitorConfig
+			};
+			const monitoredCallback = async (...args) => {
+				const runWithMonitor = () => withMonitor(name, async () => {
+					try {
+						return await callback(...args);
+					} catch (e) {
+						captureException(e, { mechanism: {
+							handled: false,
+							type: "auto.function.node-cron.instrumentNodeCron"
+						} });
+						throw e;
+					}
+				}, upsertMonitorConfig);
+				return !upsertMonitorConfig && monitorConfig.isolateTrace ? startNewTrace(runWithMonitor) : runWithMonitor();
+			};
+			addNonEnumerableProperty(monitoredCallback, Symbol.for("bugtrack.cron.monitored"), true);
+			return target.apply(thisArg, [
+				expression,
+				monitoredCallback,
+				options
+			]);
+		} });
+		else return target[prop];
+	} });
+}
+// src/cron/node-schedule.ts
+/**
+* Instruments the `node-schedule` library to send a check-in event to BugTrack for each job execution.
+*
+* ```ts
+* import * as BugTrack from '@bugtrack/node';
+* import * as schedule from 'node-schedule';
+*
+* const scheduleWithCheckIn = BugTrack.cron.instrumentNodeSchedule(schedule);
+*
+* const job = scheduleWithCheckIn.scheduleJob('my-cron-job', '* * * * *', () => {
+*  console.log('You will see this message every minute');
+* });
+* ```
+*/
+function instrumentNodeSchedule(lib) {
+	return new Proxy(lib, { get(target, prop) {
+		if (prop === "scheduleJob") return new Proxy(target.scheduleJob, { apply(target, thisArg, argArray) {
+			const [nameOrExpression, expressionOrCallback, callback] = argArray;
+			if (typeof nameOrExpression !== "string" || typeof expressionOrCallback !== "string" || typeof callback !== "function") throw new Error("Automatic instrumentation of 'node-schedule' requires the first parameter of 'scheduleJob' to be a job name string and the second parameter to be a crontab string");
+			const monitorSlug = nameOrExpression;
+			const expression = expressionOrCallback;
+			const monitorConfig = getCronMonitorConfig(expression, void 0, "cron-parser");
+			async function monitoredCallback() {
+				return withMonitor(monitorSlug, async () => {
+					await callback?.();
+				}, monitorConfig);
+			}
+			addNonEnumerableProperty(monitoredCallback, Symbol.for("bugtrack.cron.monitored"), true);
+			return target.apply(thisArg, [
+				monitorSlug,
+				expression,
+				monitoredCallback
+			]);
+		} });
+		return target[prop];
+	} });
+}
+// src/cron/index.ts
+/** Methods to instrument cron libraries for BugTrack check-ins */
+const cron = {
+	instrumentCron,
+	instrumentNodeCron,
+	instrumentNodeSchedule
+};
+// src/integrations/bullmq/contextManager.ts
+var BugTrackBullMQContextManager = class {
+	active() {
+		return {
+			span: getActiveSpan(),
+			scope: getCurrentScope()
+		};
+	}
+	with(context, fn) {
+		if (context.span) return withIsolationScope(() => {
+			return withActiveSpan(context.span, fn);
+		});
+		return withIsolationScope(() => withActiveSpan(null, fn));
+	}
+	/**
+	* Returns a context without a span. BullMQ 6.3.11+ runs the stalled jobs checker in it, so the
+	* checker does not stay attached to the span that was active when the worker started.
+	*/
+	root() {
+		return {
+			span: void 0,
+			scope: getCurrentScope()
+		};
+	}
+	getMetadata(context) {
+		if (context.span) return spanToTraceHeader(context.span);
+		return "";
+	}
+	fromMetadata(activeContext, metadata) {
+		const traceparent = extractTraceparentData(metadata);
+		if (!traceparent?.traceId || !traceparent?.parentSpanId) return activeContext;
+		return {
+			...activeContext,
+			producerSpanContext: {
+				traceId: traceparent.traceId,
+				spanId: traceparent.parentSpanId,
+				sampled: traceparent.parentSampled === true
+			}
+		};
+	}
+};
+// src/integrations/bullmq/span.ts
+const DROPPED_ATTRIBUTES = /* @__PURE__ */ new Set([
+	"bullmq.job.options",
+	"bullmq.job.progress",
+	"bullmq.queue.options",
+	"bullmq.worker.options",
+	"bullmq.job.finished.timestamp"
+]);
+const MESSAGING_BULLMQ_KEYS = /* @__PURE__ */ new Map([
+	["bullmq.flow.name", MESSAGING_BULLMQ_FLOW_NAME],
+	["bullmq.job.attempt_finished_timestamp", MESSAGING_BULLMQ_JOB_ATTEMPT_FINISHED_TIMESTAMP],
+	["bullmq.job.bulk.names", MESSAGING_BULLMQ_JOB_BULK_NAMES],
+	["bullmq.job.deduplication.key", MESSAGING_BULLMQ_JOB_DEDUPLICATION_KEY],
+	["bullmq.job.ids", MESSAGING_BULLMQ_JOB_IDS],
+	["bullmq.job.key", MESSAGING_BULLMQ_JOB_KEY],
+	["bullmq.job.name", MESSAGING_BULLMQ_JOB_NAME],
+	["bullmq.job.processed.timestamp", MESSAGING_BULLMQ_JOB_PROCESSED_TIMESTAMP],
+	["bullmq.job.scheduler.id", MESSAGING_BULLMQ_JOB_SCHEDULER_ID],
+	["bullmq.job.type", MESSAGING_BULLMQ_JOB_TYPE],
+	["bullmq.queue.clean.count", MESSAGING_BULLMQ_QUEUE_CLEAN_COUNT],
+	["bullmq.queue.clean.limit", MESSAGING_BULLMQ_QUEUE_CLEAN_LIMIT],
+	["bullmq.queue.drain.delay", MESSAGING_BULLMQ_QUEUE_DRAIN_DELAY],
+	["bullmq.queue.event.max.length", MESSAGING_BULLMQ_QUEUE_EVENT_MAX_LENGTH],
+	["bullmq.queue.grace", MESSAGING_BULLMQ_QUEUE_GRACE],
+	["bullmq.queue.jobs.state", MESSAGING_BULLMQ_QUEUE_JOBS_STATE],
+	["bullmq.queue.rate.limit", MESSAGING_BULLMQ_QUEUE_RATE_LIMIT],
+	["bullmq.worker.do.not.wait.active", MESSAGING_BULLMQ_WORKER_DO_NOT_WAIT_ACTIVE],
+	["bullmq.worker.force.close", MESSAGING_BULLMQ_WORKER_FORCE_CLOSE],
+	["bullmq.worker.jobs.to.extend.locks", MESSAGING_BULLMQ_WORKER_JOBS_TO_EXTEND_LOCKS],
+	["bullmq.worker.name", MESSAGING_BULLMQ_WORKER_NAME],
+	["bullmq.worker.rate.limit", MESSAGING_BULLMQ_WORKER_RATE_LIMIT],
+	["bullmq.worker.stalled.jobs", MESSAGING_BULLMQ_WORKER_STALLED_JOBS]
+]);
+/**
+* Returns the BugTrack key for a `bullmq.*` attribute key or metric name: the key from `MESSAGING_BULLMQ_KEYS`, or
+* `messaging.<key>` for the keys that are not in it, such as the metric names. Returns all other keys unchanged.
+*/
+function toMessagingKey(key) {
+	return MESSAGING_BULLMQ_KEYS.get(key) ?? (key.startsWith("bullmq.") ? `messaging.${key}` : key);
+}
+/**
+* Returns the BullMQ attributes with BugTrack keys: the `messaging.*` convention where one exists, and the
+* `messaging.bullmq.*` key for all others. The attributes that hold JSON strings and the deprecated ones are left out.
+*/
+function toBugTrackAttributes(attributes) {
+	const { "bullmq.queue.name": queueName, "bullmq.queue.operation": operation, "bullmq.job.id": jobId, "bullmq.job.attempts.made": attemptsMade, "bullmq.job.bulk.count": bulkCount, "bullmq.worker.id": workerId, "bullmq.job.state": jobState, "bullmq.job.status": jobStatus, ...rest } = attributes;
+	const result = {};
+	for (const [key, value] of Object.entries(rest)) if (!DROPPED_ATTRIBUTES.has(key)) result[toMessagingKey(key)] = value;
+	if (typeof queueName === "string") result[MESSAGING_DESTINATION_NAME] = queueName;
+	if (typeof operation === "string") result[MESSAGING_OPERATION_NAME] = operation;
+	if (jobId !== void 0) result[MESSAGING_MESSAGE_ID] = String(jobId);
+	if (typeof attemptsMade === "number") result[MESSAGING_MESSAGE_RETRY_COUNT] = Math.max(attemptsMade - 1, 0);
+	if (typeof bulkCount === "number") result[MESSAGING_BATCH_MESSAGE_COUNT] = bulkCount;
+	if (typeof workerId === "string") result[MESSAGING_CLIENT_ID] = workerId;
+	const state = jobState ?? jobStatus;
+	if (typeof state === "string") result[MESSAGING_BULLMQ_JOB_STATE] = state;
+	return result;
+}
+var BugTrackBullMQSpan = class {
+	constructor(span, scope) {
+		this._span = span;
+		this._scope = scope;
+	}
+	setAttribute(key, value) {
+		this.setAttributes({ [key]: value });
+	}
+	setAttributes(attributes) {
+		this._span.setAttributes(toBugTrackAttributes(attributes));
+	}
+	addEvent(name, attributes) {
+		this._span.addEvent(name, attributes);
+		if (name === "job failed") {
+			this._span.setStatus({
+				code: SPAN_STATUS_ERROR,
+				message: "internal_error"
+			});
+			let error = this._recordedError;
+			this._recordedError = void 0;
+			if (!error) {
+				error = new Error(String(attributes?.["bullmq.job.failed.reason"] || "Unknown error"));
+				error.stack = void 0;
+			}
+			captureException(error, { mechanism: {
+				handled: false,
+				type: "auto.queue.bullmq"
+			} });
+		}
+	}
+	/**
+	* Does not capture to BugTrack. BullMQ calls this for Redis, lock and serialization errors that it
+	* retries itself, often several times for one fault, and for the job error right before the `job failed` event.
+	* Job failures are captured in `addEvent`.
+	*/
+	recordException(exception) {
+		this._recordedError = exception instanceof Error ? exception : void 0;
+		const error = this._recordedError ?? new Error(typeof exception === "string" ? exception : exception.message || "Unknown error");
+		this._span.recordException(error);
+	}
+	setSpanOnContext(context) {
+		return {
+			...context,
+			span: this._span,
+			scope: this._scope
+		};
+	}
+	end() {
+		this._span.end();
+	}
+};
+// src/integrations/bullmq/meter.ts
+function toMetricAttributes(attributes) {
+	if (!attributes) return;
+	const result = {};
+	for (const [key, value] of Object.entries(toBugTrackAttributes(attributes))) if (typeof value === "string" || typeof value === "number" || typeof value === "boolean") result[key] = value;
+	return result;
+}
+/**
+* Converts the OpenTelemetry (UCUM) unit that BullMQ passes to the matching BugTrack unit.
+*/
+function toBugTrackUnit(unit) {
+	if (unit === "ms") return "millisecond";
+	if (unit === "1" || unit?.startsWith("{")) return "none";
+	return unit;
+}
+var BugTrackBullMQCounter = class {
+	constructor(name, unit) {
+		this._name = name;
+		this._unit = unit;
+	}
+	add(value, attributes) {
+		metrics.count(this._name, value, {
+			unit: this._unit,
+			attributes: toMetricAttributes(attributes)
+		});
+	}
+};
+var BugTrackBullMQHistogram = class {
+	constructor(name, unit) {
+		this._name = name;
+		this._unit = unit;
+	}
+	record(value, attributes) {
+		metrics.distribution(this._name, value, {
+			unit: this._unit,
+			attributes: toMetricAttributes(attributes)
+		});
+	}
+};
+var BugTrackBullMQGauge = class {
+	constructor(name, unit) {
+		this._name = name;
+		this._unit = unit;
+	}
+	record(value, attributes) {
+		metrics.gauge(this._name, value, {
+			unit: this._unit,
+			attributes: toMetricAttributes(attributes)
+		});
+	}
+};
+/**
+* Records BullMQ's `bullmq.job.duration` histogram, which is in milliseconds, as the OTel
+* `messaging.process.duration` metric in seconds.
+*/
+var BugTrackBullMQProcessDuration = class {
+	record(value, attributes) {
+		metrics.distribution(MESSAGING_PROCESS_DURATION, value / 1e3, {
+			unit: "second",
+			attributes: {
+				...toMetricAttributes(attributes),
+				[MESSAGING_SYSTEM]: "bullmq",
+				[MESSAGING_OPERATION_NAME]: "process"
+			}
+		});
+	}
+};
+var BugTrackBullMQMeter = class {
+	createCounter(name, options) {
+		return new BugTrackBullMQCounter(toMessagingKey(name), toBugTrackUnit(options?.unit));
+	}
+	createHistogram(name, options) {
+		if (name === "bullmq.job.duration") return new BugTrackBullMQProcessDuration();
+		return new BugTrackBullMQHistogram(toMessagingKey(name), toBugTrackUnit(options?.unit));
+	}
+	createGauge(name, options) {
+		return new BugTrackBullMQGauge(toMessagingKey(name), toBugTrackUnit(options?.unit));
+	}
+};
+// src/integrations/bullmq/tracer.ts
+const PRODUCER_OPERATIONS = /* @__PURE__ */ new Set([
+	"add",
+	"addbulk",
+	"addflow",
+	"addbulkflows"
+]);
+const CONSUMER_OPERATIONS = /* @__PURE__ */ new Set(["process"]);
+function getOperation$1(name) {
+	return name.split(" ")[0].toLowerCase();
+}
+function getOpFromSpanName(name) {
+	const operation = getOperation$1(name);
+	if (CONSUMER_OPERATIONS.has(operation)) return QUEUE_PROCESS;
+	if (PRODUCER_OPERATIONS.has(operation)) return QUEUE_PUBLISH;
+	return QUEUE;
+}
+function getOriginFromSpanName(name) {
+	const operation = getOperation$1(name);
+	if (CONSUMER_OPERATIONS.has(operation)) return "auto.queue.bullmq.consumer";
+	if (PRODUCER_OPERATIONS.has(operation)) return "auto.queue.bullmq.producer";
+	return "auto.queue.bullmq";
+}
+var BugTrackBullMQTracer = class {
+	startSpan(name, options, context) {
+		const op = getOpFromSpanName(name);
+		const origin = getOriginFromSpanName(name);
+		const attributes = {
+			[BUGTRACK_OP]: op,
+			[BUGTRACK_ORIGIN]: origin,
+			[MESSAGING_SYSTEM]: "bullmq",
+			...options?.attributes && toBugTrackAttributes(options.attributes)
+		};
+		const span = op === QUEUE_PROCESS ? startNewTrace(() => startInactiveSpan({
+			name,
+			attributes
+		})) : startInactiveSpan({
+			name,
+			attributes,
+			onlyIfParent: op === QUEUE
+		});
+		if (context?.producerSpanContext) {
+			const producerSpanCtx = {
+				traceId: context.producerSpanContext.traceId,
+				spanId: context.producerSpanContext.spanId,
+				traceFlags: context.producerSpanContext.sampled ? 1 : 0
+			};
+			span.addLink({
+				context: producerSpanCtx,
+				attributes: { [BUGTRACK_LINK_TYPE]: "message_origin" }
+			});
+		}
+		return new BugTrackBullMQSpan(span, getCurrentScope());
+	}
+};
+// src/integrations/bullmq/index.ts
+/**
+* A BugTrack-specific telemetry implementation for BullMQ.
+*
+* This implements BullMQ's Telemetry interface to provide automatic tracing
+* for queue operations with proper Queue Insights attributes.
+*
+* @example
+* ```javascript
+* import * as BugTrack from '@bugtrack/node';
+* import { Queue, Worker } from 'bullmq';
+*
+* const telemetry = new BugTrack.BullMQTelemetry();
+*
+* const queue = new Queue('myQueue', {
+*   connection: { host: '127.0.0.1', port: 6379 },
+*   telemetry,
+* });
+*
+* const worker = new Worker('myQueue', async (job) => {
+*   // Process job
+* }, {
+*   connection: { host: '127.0.0.1', port: 6379 },
+*   telemetry,
+* });
+* ```
+*
+* To also send BullMQ's job metrics to BugTrack, use `new BugTrack.BullMQTelemetry({ enableMetrics: true })`.
+*
+* @see https://docs.bullmq.io/guide/telemetry
+*/
+var BullMQTelemetry = class {
+	constructor(options = {}) {
+		this.tracer = new BugTrackBullMQTracer();
+		this.contextManager = new BugTrackBullMQContextManager();
+		if (options.enableMetrics) this.meter = new BugTrackBullMQMeter();
+	}
+};
+// src/integrations/google-genai.ts
+const INTEGRATION_NAME$26 = "Google_GenAI";
+const ORIGIN$21 = "auto.ai.google_genai";
+const INSTRUMENTED_CHANNELS$2 = /* @__PURE__ */ (() => [
+	{
+		channel: CHANNELS.GOOGLE_GENAI_GENERATE_CONTENT,
+		operation: "generate_content"
+	},
+	{
+		channel: CHANNELS.GOOGLE_GENAI_EMBED_CONTENT,
+		operation: "embeddings"
+	},
+	{
+		channel: CHANNELS.GOOGLE_GENAI_CHAT,
+		operation: "chat"
+	},
+	{
+		channel: CHANNELS.GOOGLE_GENAI_DECIDE,
+		operation: "decide"
+	},
+	{
+		channel: CHANNELS.GOOGLE_GENAI_INTERACTIONS,
+		operation: "interactions"
+	}
+])();
+const _googleGenAIIntegration = ((options = {}) => {
+	return {
+		name: INTEGRATION_NAME$26,
+		setup(client) {
+			invokeOrchestrionInstrumentation(client, googleGenAiModuleNames, instrumentGoogleGenai, [options]);
+		}
+	};
+});
+function instrumentGoogleGenai(options) {
+	for (const { channel, operation } of INSTRUMENTED_CHANNELS$2) bindTracingChannelToSpan(tracingChannel(channel), (data) => createGenAiSpan$3(data, operation, options), {
+		beforeSpanEnd: (span, data) => {
+			if ("error" in data) {
+				const params = resolveChatParams(operation, data.arguments?.[0], data.self);
+				markCancelledIfAborted(span, getCallAbortSignal(operation, params, data.arguments?.[1]));
+			}
+			if (operation !== "embeddings") addResponseAttributes$2(span, data.result, !!data._bugtrackRecordOutputs, operation);
+			data._bugtrackOnSpanEnd?.("error" in data ? { error: data.error } : { response: data.result });
+		},
+		deferSpanEnd: ({ span, data, end }) => wrapApiPromiseResponse(data.result, (response) => {
+			data.result = response;
+			if (!wrapStreamResult$2(span, data, operation)) end();
+		}, end) || wrapStreamResult$2(span, data, operation)
+	});
+}
+/**
+* Build the span for an instrumented call.
+* Returning `undefined` opts the payload out so no span is opened.
+*/
+function createGenAiSpan$3(data, operation, options) {
+	if (shouldSkipAiProviderSpan(INTEGRATION_NAME$26)) return;
+	if (operation !== "chat") {
+		const activeSpan = getActiveSpan();
+		if (activeSpan) {
+			const { attributes: { [BUGTRACK_OP]: op, [BUGTRACK_ORIGIN]: origin } } = spanToJSON(activeSpan);
+			if (origin === ORIGIN$21 && op === "gen_ai.chat") return;
+		}
+	}
+	const request = (data.arguments ?? [])[0];
+	const params = resolveChatParams(operation, request, data.self);
+	const call = {
+		operation: operation === "interactions" ? getInteractionOperation(request) : operation,
+		request
+	};
+	const { recordInputs, recordOutputs } = resolveGenAiCallRecording(options, call);
+	data._bugtrackRecordOutputs = recordOutputs;
+	const attributes = extractRequestAttributes$2(operation, params, data.self, recordInputs);
+	const model = (attributes[GEN_AI_AGENT_NAME] ?? attributes[GEN_AI_REQUEST_MODEL]) || "unknown";
+	attributes[BUGTRACK_ORIGIN] = ORIGIN$21;
+	const client = getClient();
+	const span = startInactiveSpan({
+		name: model !== "unknown" || !(client && hasSpanStreamingEnabled(client)) ? `${call.operation} ${model}` : call.operation,
+		op: getGenAiSpanOp(call.operation),
+		attributes
+	});
+	if (recordInputs && params) addPrivateRequestAttributes$1(span, params, operation);
+	runGenAiSpanStart(options, span, call);
+	data._bugtrackOnSpanEnd = (result) => runGenAiSpanEnd(options, span, call, result);
+	return span;
+}
+function isAsyncIterable$2(value) {
+	return !!value && typeof value[Symbol.asyncIterator] === "function";
+}
+/**
+* Only streaming calls resolve to an async iterable. For a stream we patch `result[Symbol.asyncIterator]` in
+* place so the stream instrumentation ends the span when iteration finishes. From `@google/genai` 2.9 an
+* interactions stream can be a Proxy whose iterator reads this property again from its target, which would
+* call the patched iterator from inside itself. So the source iterator comes from the prototype, called on
+* the receiver the iterator was invoked on (the target, for such a Proxy).
+*/
+function wrapStreamResult$2(span, data, operation) {
+	const result = data.result;
+	if (!isAsyncIterable$2(result)) return false;
+	const params = resolveChatParams(operation, data.arguments?.[0], data.self);
+	const instrument = operation === "interactions" ? instrumentInteractionStream : instrumentStream$1;
+	const original = result[Symbol.asyncIterator];
+	result[Symbol.asyncIterator] = function() {
+		const iterate = Object.getPrototypeOf(this)[Symbol.asyncIterator] ?? original;
+		return instrument({ [Symbol.asyncIterator]: () => iterate.call(this) }, span, !!data._bugtrackRecordOutputs, getCallAbortSignal(operation, params, data.arguments?.[1]), data._bugtrackOnSpanEnd);
+	};
+	return true;
+}
+/**
+* Adds tracing for calls made with the Google Gen AI SDK (`@google/genai` >=0.10.0 <4), including chats, streaming
+* and embeddings. Requires the BugTrack runtime hook (`--import`) or a BugTrack bundler plugin.
+*/
+const googleGenAIIntegration = /* @__PURE__ */ defineIntegration(_googleGenAIIntegration);
+// src/integrations/graphql/constants.ts
+const ORIGIN$20 = "auto.graphql.graphql";
+const SPAN_NAME_PARSE = "graphql.parse";
+const SPAN_NAME_VALIDATE = "graphql.validate";
+const SPAN_NAME_EXECUTE = "graphql.execute";
+const SPAN_NAME_SUBSCRIBE = "graphql.subscribe";
+const SPAN_NAME_RESOLVE = "graphql.resolve";
+const PROCESSING_TYPE_PARSE = "parse";
+const PROCESSING_TYPE_VALIDATE = "validate";
+const PROCESSING_TYPE_EXECUTE = "execute";
+const PROCESSING_TYPE_RESOLVE = "resolve";
+const GRAPHQL_FIELD_NAME = "graphql.field.name";
+const GRAPHQL_FIELD_PATH = "graphql.field.path";
+const GRAPHQL_FIELD_TYPE = "graphql.field.type";
+const GRAPHQL_PARENT_NAME = "graphql.parent.name";
+const GRAPHQL_DATA_SYMBOL = Symbol.for("opentelemetry.graphql_data");
+const GRAPHQL_PATCHED_SYMBOL = Symbol.for("opentelemetry.patched");
+// src/integrations/graphql/utils.ts
+const ORIGINAL_DESCRIPTION_ATTRIBUTE = "original-description";
+const REDACTED_LITERAL_KINDS = /* @__PURE__ */ new Set([
+	"Int",
+	"Float",
+	"String",
+	"BlockString"
+]);
+/**
+* Record the operation name(s) on the enclosing root span and, unless span streaming is enabled,
+* rename it to include them, e.g. `GET /graphql (query GetUser)`.
+*/
+function renameRootSpanWithOperation(span, operationType, operationName) {
+	const rootSpan = getRootSpan(span);
+	if (rootSpan === span) return;
+	const rootSpanJson = spanToJSON(rootSpan);
+	const newOperation = operationName ? `${operationType} ${operationName}` : operationType;
+	const existingOperations = rootSpanJson.attributes[BUGTRACK_GRAPHQL_OPERATION];
+	let operations;
+	if (Array.isArray(existingOperations)) operations = [...existingOperations, newOperation];
+	else if (typeof existingOperations === "string") operations = [existingOperations, newOperation];
+	else operations = newOperation;
+	rootSpan.setAttribute(BUGTRACK_GRAPHQL_OPERATION, operations);
+	const client = getClient();
+	if (client && hasSpanStreamingEnabled(client)) return;
+	const originalDescription = rootSpanJson.attributes[ORIGINAL_DESCRIPTION_ATTRIBUTE] ?? rootSpanJson.name;
+	if (!rootSpanJson.attributes[ORIGINAL_DESCRIPTION_ATTRIBUTE]) rootSpan.setAttribute(ORIGINAL_DESCRIPTION_ATTRIBUTE, originalDescription);
+	const source = rootSpanJson.attributes[BUGTRACK_SEGMENT_NAME_SOURCE];
+	rootSpan.updateName(`${originalDescription} (${getGraphqlOperationNamesFromAttribute(operations)})`);
+	rootSpan.setAttribute(BUGTRACK_SEGMENT_NAME_SOURCE, source);
+}
+/** Format the accumulated operations for the root span name: up to 5 sorted names, then `+N`. */
+function getGraphqlOperationNamesFromAttribute(attr) {
+	if (Array.isArray(attr)) {
+		const sorted = attr.slice().sort();
+		if (sorted.length <= 5) return sorted.join(", ");
+		return `${sorted.slice(0, 5).join(", ")}, +${sorted.length - 5}`;
+	}
+	return attr;
+}
+/**
+* Span name follows the GraphQL semantic conventions: `<operation.type> <operation.name>` when both
+* are available, `<operation.type>` when only the type is, otherwise a static fallback.
+*/
+function getOperationSpanName(operationType, operationName, fallbackName) {
+	if (operationType && operationName) return `${operationType} ${operationName}`;
+	if (operationType) return operationType;
+	return fallbackName;
+}
+/** Whether a graphql execution result carries GraphQL errors (returned on `result.errors`). */
+function hasResultErrors(result) {
+	if (isObjectLike(result) && "errors" in result) {
+		const errors = result.errors;
+		return Array.isArray(errors) && errors.length > 0;
+	}
+	return false;
+}
+/**
+* Serialize a parsed document into `graphql.document` while redacting every literal argument value:
+* the original source text is preserved verbatim except that string/number literal spans are
+* replaced (`"foo"` -> `"*"`, `42` -> `*`). graphql does not sanitize its channel payload, so this
+* prevents raw inline values (potential PII) from leaving the process. Variable values are never
+* included. Returns `undefined` (rather than throwing) on anything it cannot serialize.
+*/
+function redactGraphqlDocument(document) {
+	const loc = document?.loc;
+	const body = loc?.source?.body;
+	if (typeof body !== "string" || !loc?.startToken) return;
+	try {
+		const ranges = [];
+		for (let token = loc.startToken; token; token = token.next) if (REDACTED_LITERAL_KINDS.has(token.kind)) ranges.push({
+			start: token.start,
+			end: token.end,
+			kind: token.kind
+		});
+		let out = body;
+		for (let i = ranges.length - 1; i >= 0; i--) {
+			const { start, end, kind } = ranges[i];
+			const replacement = kind === "String" || kind === "BlockString" ? "\"*\"" : "*";
+			out = out.slice(0, start) + replacement + out.slice(end);
+		}
+		return out;
+	} catch {
+		return;
+	}
+}
+/**
+* Returns the redacted document if `dataCollection.graphQL.document` is enabled, `undefined` otherwise.
+*/
+function collectGraphqlDocument(document) {
+	if (getClient()?.getDataCollectionOptions().graphQL.document !== true) return;
+	return redactGraphqlDocument(document);
+}
+// src/integrations/graphql/graphql-dc-subscriber.ts
+const GRAPHQL_DC_CHANNEL_PARSE = "graphql:parse";
+const GRAPHQL_DC_CHANNEL_VALIDATE = "graphql:validate";
+const GRAPHQL_DC_CHANNEL_EXECUTE = "graphql:execute";
+const GRAPHQL_DC_CHANNEL_SUBSCRIBE = "graphql:subscribe";
+const GRAPHQL_DC_CHANNEL_RESOLVE = "graphql:resolve";
+/**
+* Subscribe BugTrack span handlers to graphql's diagnostics-channel events
+* (`graphql:parse`, `:validate`, `:execute`, `:subscribe`), published by graphql >= 17.0.0.
+*
+* On older graphql versions the channels are never published to, so the subscribers are inert —
+* there is no double-instrumentation against the vendored OTel patcher, which is gated to `< 17`.
+*
+* The per-field `graphql:resolve` channel is only subscribed when `ignoreResolveSpans` is `false`:
+* resolver spans are per-field and can be extremely high-volume, so they are off by default (matching
+* the legacy OTel path). When enabled, `ignoreTrivialResolveSpans` (default `true`) additionally skips
+* graphql's default property resolver.
+*/
+function subscribeGraphqlDiagnosticChannels(tracingChannel, options = {}) {
+	const ignoreResolveSpans = options.ignoreResolveSpans !== false;
+	const ignoreTrivialResolveSpans = options.ignoreTrivialResolveSpans !== false;
+	const useOperationNameForRootSpan = options.useOperationNameForRootSpan !== false;
+	setupParseChannel(tracingChannel);
+	setupValidateChannel(tracingChannel);
+	setupOperationChannel(tracingChannel, GRAPHQL_DC_CHANNEL_EXECUTE, SPAN_NAME_EXECUTE, useOperationNameForRootSpan);
+	setupOperationChannel(tracingChannel, GRAPHQL_DC_CHANNEL_SUBSCRIBE, SPAN_NAME_SUBSCRIBE, useOperationNameForRootSpan);
+	if (!ignoreResolveSpans) setupResolveChannel(tracingChannel, ignoreTrivialResolveSpans);
+}
+function setupParseChannel(tracingChannel) {
+	bindTracingChannelToSpan(tracingChannel(GRAPHQL_DC_CHANNEL_PARSE), () => {
+		const client = getClient();
+		return startInactiveSpan({
+			name: client && hasSpanStreamingEnabled(client) ? `GraphQL ${PROCESSING_TYPE_PARSE}` : SPAN_NAME_PARSE,
+			attributes: {
+				[BUGTRACK_ORIGIN]: ORIGIN$20,
+				[BUGTRACK_OP]: GRAPHQL,
+				[GRAPHQL_PROCESSING_TYPE]: PROCESSING_TYPE_PARSE
+			}
+		});
+	});
+}
+function setupValidateChannel(tracingChannel) {
+	bindTracingChannelToSpan(tracingChannel(GRAPHQL_DC_CHANNEL_VALIDATE), (data) => {
+		const client = getClient();
+		return startInactiveSpan({
+			name: client && hasSpanStreamingEnabled(client) ? `GraphQL ${PROCESSING_TYPE_VALIDATE}` : SPAN_NAME_VALIDATE,
+			attributes: {
+				[BUGTRACK_ORIGIN]: ORIGIN$20,
+				[BUGTRACK_OP]: GRAPHQL,
+				[GRAPHQL_PROCESSING_TYPE]: PROCESSING_TYPE_VALIDATE,
+				[GRAPHQL_DOCUMENT]: collectGraphqlDocument(data.document)
+			}
+		});
+	}, { beforeSpanEnd: (span, data) => {
+		if (Array.isArray(data.result) && data.result.length > 0) span.setStatus({
+			code: SPAN_STATUS_ERROR,
+			message: "invalid_argument"
+		});
+	} });
+}
+function setupOperationChannel(tracingChannel, channelName, fallbackName, useOperationNameForRootSpan) {
+	bindTracingChannelToSpan(tracingChannel(channelName), (data) => {
+		const client = getClient();
+		const streamedName = `GraphQL ${data.operationType || "execute"}`;
+		const span = startInactiveSpan({
+			name: client && hasSpanStreamingEnabled(client) ? streamedName : getOperationSpanName(data.operationType, data.operationName, fallbackName),
+			attributes: {
+				[BUGTRACK_ORIGIN]: ORIGIN$20,
+				[BUGTRACK_OP]: GRAPHQL,
+				[GRAPHQL_PROCESSING_TYPE]: PROCESSING_TYPE_EXECUTE,
+				[GRAPHQL_OPERATION_TYPE]: data.operationType,
+				[GRAPHQL_OPERATION_NAME]: data.operationName || void 0,
+				[GRAPHQL_DOCUMENT]: collectGraphqlDocument(data.document)
+			}
+		});
+		if (useOperationNameForRootSpan && data.operationType) renameRootSpanWithOperation(span, data.operationType, data.operationName);
+		return span;
+	}, { beforeSpanEnd: (span, data) => {
+		if (hasResultErrors(data.result)) span.setStatus({
+			code: SPAN_STATUS_ERROR,
+			message: "internal_error"
+		});
+	} });
+}
+function setupResolveChannel(tracingChannel, ignoreTrivialResolveSpans) {
+	bindTracingChannelToSpan(tracingChannel(GRAPHQL_DC_CHANNEL_RESOLVE), (data) => {
+		if (ignoreTrivialResolveSpans && data.isDefaultResolver) return;
+		const client = getClient();
+		return startInactiveSpan({
+			name: client && hasSpanStreamingEnabled(client) ? `GraphQL ${PROCESSING_TYPE_RESOLVE}` : `${SPAN_NAME_RESOLVE} ${data.fieldPath}`,
+			attributes: {
+				[BUGTRACK_ORIGIN]: ORIGIN$20,
+				[BUGTRACK_OP]: GRAPHQL,
+				[GRAPHQL_PROCESSING_TYPE]: PROCESSING_TYPE_RESOLVE,
+				[GRAPHQL_FIELD_NAME]: data.fieldName,
+				[GRAPHQL_FIELD_PATH]: data.fieldPath,
+				[GRAPHQL_FIELD_TYPE]: data.fieldType,
+				[GRAPHQL_PARENT_NAME]: data.parentType
+			}
+		});
+	});
+}
+// src/integrations/graphql/resolvers.ts
+function isPromise(value) {
+	return typeof value?.then === "function";
+}
+/**
+* Walks the query/mutation type tree and swaps each field's `resolve` for a span-creating proxy.
+* Idempotent per type via {@link GRAPHQL_PATCHED_SYMBOL}.
+*/
+function wrapFields(type, getConfig) {
+	if (!type || type[GRAPHQL_PATCHED_SYMBOL]) return;
+	type[GRAPHQL_PATCHED_SYMBOL] = true;
+	const fields = type.getFields();
+	Object.keys(fields).forEach((key) => {
+		const field = fields[key];
+		if (!field) return;
+		if (field.resolve) field.resolve = wrapFieldResolver(getConfig, field.resolve);
+		if (field.type) for (const unwrappedType of unwrapType(field.type)) wrapFields(unwrappedType, getConfig);
+	});
+}
+function wrapFieldResolver(getConfig, fieldResolver, isDefaultResolver = false) {
+	if (typeof fieldResolver !== "function" || fieldResolver[GRAPHQL_PATCHED_SYMBOL]) return fieldResolver;
+	function wrappedFieldResolver(source, args, rawContextValue, info) {
+		if (!fieldResolver) return;
+		const contextValue = rawContextValue ?? {};
+		if (getConfig().ignoreTrivialResolveSpans && isDefaultResolver && (isObjectLike(source) || typeof source === "function")) {
+			if (typeof source[info.fieldName] !== "function") return fieldResolver.call(this, source, args, contextValue, info);
+		}
+		if (!contextValue[GRAPHQL_DATA_SYMBOL]) return fieldResolver.call(this, source, args, contextValue, info);
+		const { field, spanAdded } = createFieldIfNotExists(contextValue, info, pathToArray(info.path));
+		const span = field.span;
+		return withActiveSpan(span, () => {
+			try {
+				const res = fieldResolver.call(this, source, args, contextValue, info);
+				if (isPromise(res)) return res.then((r) => {
+					endResolveSpan(span, spanAdded);
+					return r;
+				}, (err) => {
+					endResolveSpan(span, spanAdded, err);
+					throw err;
+				});
+				endResolveSpan(span, spanAdded);
+				return res;
+			} catch (err) {
+				endResolveSpan(span, spanAdded, err);
+				throw err;
+			}
+		});
+	}
+	wrappedFieldResolver[GRAPHQL_PATCHED_SYMBOL] = true;
+	return wrappedFieldResolver;
+}
+function endResolveSpan(span, shouldEndSpan, error) {
+	if (!shouldEndSpan) return;
+	if (error) span.setStatus({
+		code: SPAN_STATUS_ERROR,
+		message: error.message
+	});
+	span.end();
+}
+function createFieldIfNotExists(contextValue, info, path) {
+	const existing = getField(contextValue, path);
+	if (existing) return {
+		field: existing,
+		spanAdded: false
+	};
+	const field = { span: createResolverSpan(info, path, getParentFieldSpan(contextValue, path)) };
+	addField(contextValue, path, field);
+	return {
+		field,
+		spanAdded: true
+	};
+}
+function createResolverSpan(info, path, parentSpan) {
+	const attributes = {
+		[BUGTRACK_ORIGIN]: ORIGIN$20,
+		[BUGTRACK_OP]: GRAPHQL,
+		[GRAPHQL_PROCESSING_TYPE]: PROCESSING_TYPE_RESOLVE,
+		[GRAPHQL_FIELD_NAME]: info.fieldName,
+		[GRAPHQL_FIELD_PATH]: path.join("."),
+		[GRAPHQL_FIELD_TYPE]: info.returnType.toString(),
+		[GRAPHQL_PARENT_NAME]: info.parentType.name
+	};
+	const client = getClient();
+	return startInactiveSpan({
+		name: client && hasSpanStreamingEnabled(client) ? `GraphQL ${PROCESSING_TYPE_RESOLVE}` : `${SPAN_NAME_RESOLVE} ${path.join(".")}`,
+		attributes,
+		parentSpan
+	});
+}
+function addField(contextValue, path, field) {
+	const data = contextValue[GRAPHQL_DATA_SYMBOL];
+	if (data) data.fields[path.join(".")] = field;
+}
+function getField(contextValue, path) {
+	return contextValue[GRAPHQL_DATA_SYMBOL]?.fields[path.join(".")];
+}
+function getParentFieldSpan(contextValue, path) {
+	for (let i = path.length - 1; i > 0; i--) {
+		const field = getField(contextValue, path.slice(0, i));
+		if (field) return field.span;
+	}
+	return contextValue[GRAPHQL_DATA_SYMBOL]?.span;
+}
+function pathToArray(path) {
+	const flattened = [];
+	let curr = path;
+	while (curr) {
+		flattened.push(String(curr.key));
+		curr = curr.prev;
+	}
+	return flattened.reverse();
+}
+function unwrapType(type) {
+	if ("ofType" in type && type.ofType) return unwrapType(type.ofType);
+	if (isGraphQLUnionType(type)) return type.getTypes();
+	if (isGraphQLObjectType(type)) return [type];
+	return [];
+}
+function isGraphQLUnionType(type) {
+	return "getTypes" in type && typeof type.getTypes === "function";
+}
+function isGraphQLObjectType(type) {
+	return "getFields" in type && typeof type.getFields === "function";
+}
+/**
+* Returns the operation definition for `operationName` (or the first operation) from a parsed
+* document, or `undefined` for schema documents / when no operation is present.
+*/
+function getOperation(document, operationName) {
+	const definitions = document?.definitions;
+	if (!definitions || !Array.isArray(definitions)) return;
+	const isOperation = (def) => !!def?.operation && [
+		"query",
+		"mutation",
+		"subscription"
+	].indexOf(def.operation) !== -1;
+	if (operationName) return definitions.filter(isOperation).find((def) => operationName === def?.name?.value);
+	return definitions.find(isOperation);
+}
+// src/integrations/graphql/spans.ts
+const BASE_ATTRIBUTES = /* @__PURE__ */ (() => ({
+	[BUGTRACK_ORIGIN]: ORIGIN$20,
+	[BUGTRACK_OP]: GRAPHQL
+}))();
+function startParseSpan() {
+	const client = getClient();
+	return startInactiveSpan({
+		name: client && hasSpanStreamingEnabled(client) ? `GraphQL ${PROCESSING_TYPE_PARSE}` : SPAN_NAME_PARSE,
+		attributes: {
+			...BASE_ATTRIBUTES,
+			[GRAPHQL_PROCESSING_TYPE]: PROCESSING_TYPE_PARSE
+		}
+	});
+}
+/** `documentAST` is the 2nd argument to `validate(schema, documentAST, …)`. */
+function startValidateSpan(documentAST) {
+	const client = getClient();
+	return startInactiveSpan({
+		name: client && hasSpanStreamingEnabled(client) ? `GraphQL ${PROCESSING_TYPE_VALIDATE}` : SPAN_NAME_VALIDATE,
+		attributes: {
+			...BASE_ATTRIBUTES,
+			[GRAPHQL_PROCESSING_TYPE]: PROCESSING_TYPE_VALIDATE,
+			[GRAPHQL_DOCUMENT]: collectGraphqlDocument(documentAST)
+		}
+	});
+}
+/** `result` is validation's return value: a (possibly empty) array of errors. */
+function finalizeValidateSpan(span, result) {
+	if (Array.isArray(result) && result.length > 0) span.setStatus({
+		code: SPAN_STATUS_ERROR,
+		message: "invalid_argument"
+	});
+}
+/**
+* `execute` accepts either a single `ExecutionArgs` object (modern callers, always in v16) or
+* positional args (v14/v15). Both are normalized here; `writeBack` puts mutations onto the correct
+* slot so they reach the real call.
+*/
+function normalizeExecuteArgs(argsArray) {
+	if (argsArray.length >= 2) return {
+		schema: argsArray[0],
+		document: argsArray[1],
+		contextValue: argsArray[3] ?? {},
+		operationName: argsArray[5],
+		fieldResolver: argsArray[6],
+		writeBack: (contextValue, fieldResolver) => {
+			argsArray[3] = contextValue;
+			argsArray[6] = fieldResolver;
+		}
+	};
+	const obj = argsArray[0] ?? {};
+	return {
+		schema: obj.schema,
+		document: obj.document,
+		contextValue: obj.contextValue ?? {},
+		operationName: obj.operationName,
+		fieldResolver: obj.fieldResolver,
+		writeBack: (contextValue, fieldResolver) => {
+			obj.contextValue = contextValue;
+			obj.fieldResolver = fieldResolver;
+		}
+	};
+}
+/**
+* Opens the execute span and, unless resolver spans are disabled, swaps the schema's field resolvers
+* (and the default field resolver) for span-creating proxies — mutating the live `arguments` in place
+* so the wrapped `execute` call runs with them. Always returns a span; the caller guards against
+* throws (see `safe` in `index.ts`).
+*/
+function startExecuteSpan(argsArray, self, config, getConfig) {
+	const args = normalizeExecuteArgs(argsArray);
+	const { schema, document } = args;
+	let { contextValue, fieldResolver } = args;
+	const alreadyInstrumented = !!contextValue[GRAPHQL_DATA_SYMBOL];
+	if (!config.ignoreResolveSpans && !alreadyInstrumented) {
+		const isUsingDefaultResolver = fieldResolver == null;
+		const defaultFieldResolver = self?.defaultFieldResolver;
+		const fieldResolverForExecute = fieldResolver ?? defaultFieldResolver;
+		if (fieldResolverForExecute) fieldResolver = wrapFieldResolver(getConfig, fieldResolverForExecute, isUsingDefaultResolver);
+		if (schema) {
+			wrapFields(schema.getQueryType(), getConfig);
+			wrapFields(schema.getMutationType(), getConfig);
+		}
+	}
+	const operation = getOperation(document, args.operationName);
+	const operationType = operation?.operation;
+	const operationName = operation?.name?.value ?? args.operationName ?? void 0;
+	const client = getClient();
+	const streamedName = `GraphQL ${operationType || "execute"}`;
+	const span = startInactiveSpan({
+		name: client && hasSpanStreamingEnabled(client) ? streamedName : getOperationSpanName(operationType, operationName || void 0, SPAN_NAME_EXECUTE),
+		attributes: {
+			...BASE_ATTRIBUTES,
+			[GRAPHQL_PROCESSING_TYPE]: PROCESSING_TYPE_EXECUTE,
+			[GRAPHQL_OPERATION_TYPE]: operationType,
+			[GRAPHQL_OPERATION_NAME]: operationName || void 0,
+			[GRAPHQL_DOCUMENT]: collectGraphqlDocument(document)
+		}
+	});
+	if (config.useOperationNameForRootSpan && operationType) renameRootSpanWithOperation(span, operationType, operationName || void 0);
+	contextValue[GRAPHQL_DATA_SYMBOL] = {
+		source: document,
+		span,
+		fields: {}
+	};
+	args.writeBack(contextValue, fieldResolver);
+	return span;
+}
+/** `result` is the settled `ExecutionResult`; GraphQL errors surface on `result.errors`, not a throw. */
+function finalizeExecuteSpan(span, result) {
+	if (hasResultErrors(result)) span.setStatus({
+		code: SPAN_STATUS_ERROR,
+		message: "internal_error"
+	});
+}
+// src/integrations/graphql/index.ts
+const INTEGRATION_NAME$25 = "Graphql";
+function getOptionsWithDefaults(options) {
+	return {
+		ignoreResolveSpans: options.ignoreResolveSpans !== false,
+		ignoreTrivialResolveSpans: options.ignoreTrivialResolveSpans !== false,
+		useOperationNameForRootSpan: options.useOperationNameForRootSpan !== false
+	};
+}
+const _graphqlIntegration = ((options = {}) => {
+	const config = getOptionsWithDefaults(options);
+	const getConfig = () => config;
+	return {
+		name: INTEGRATION_NAME$25,
+		setup(client) {
+			invokeOrchestrionInstrumentation(client, graphqlModuleNames, instrumentGraphql, [config, getConfig]);
+		},
+		setupOnce() {
+			setupNativeGraphQLInstrumentation(options);
+		}
+	};
+});
+function instrumentGraphql(config, getConfig) {
+	bindTracingChannelToSpan(tracingChannel(CHANNELS.GRAPHQL_PARSE), () => safeChannelCallback(() => startParseSpan()));
+	bindTracingChannelToSpan(tracingChannel(CHANNELS.GRAPHQL_VALIDATE), (data) => safeChannelCallback(() => startValidateSpan(data.arguments[1])), { beforeSpanEnd: (span, data) => safeChannelCallback(() => finalizeValidateSpan(span, data.result)) });
+	bindTracingChannelToSpan(tracingChannel(CHANNELS.GRAPHQL_EXECUTE), (data) => safeChannelCallback(() => startExecuteSpan(data.arguments, data.self, config, getConfig)), { beforeSpanEnd: (span, data) => safeChannelCallback(() => finalizeExecuteSpan(span, data.result)) });
+}
+function setupNativeGraphQLInstrumentation(options) {
+	if (!tracingChannel) return;
+	subscribeGraphqlDiagnosticChannels(tracingChannel, options);
+}
+/**
+* Adds tracing for GraphQL operations (`graphql` >=14 <18), including parsing, validation and execution. Versions
+* before 17 require the BugTrack runtime hook (`--import`) or a BugTrack bundler plugin.
+*/
+const graphqlIntegration = /* @__PURE__ */ defineIntegration(_graphqlIntegration);
+// src/integrations/hapi/index.ts
+const INTEGRATION_NAME$24 = "Hapi";
+const _hapiIntegration = (({ shouldHandleError } = {}) => {
+	return {
+		name: INTEGRATION_NAME$24,
+		setup(client) {
+			invokeOrchestrionInstrumentation(client, hapiModuleNames, instrumentHapi, [shouldHandleError], { requiresTracingChannelBinding: false });
+		}
+	};
+});
+function instrumentHapi(shouldHandleError) {
+	tracingChannel(CHANNELS.HAPI_ROUTE).subscribe({
+		start(rawCtx) {
+			const ctx = rawCtx;
+			wrapRouteArguments(ctx.arguments, ctx.self?.realm?.plugin);
+		},
+		end() {},
+		asyncStart() {},
+		asyncEnd() {},
+		error() {}
+	});
+	tracingChannel(CHANNELS.HAPI_EXT).subscribe({
+		start(rawCtx) {
+			const ctx = rawCtx;
+			wrapExtArguments(ctx.arguments, ctx.self?.realm?.plugin);
+		},
+		end() {},
+		asyncStart() {},
+		asyncEnd() {},
+		error() {}
+	});
+	const attachOnStart = {
+		start(rawCtx) {
+			const server = rawCtx.self;
+			if (server) attachHapiErrorHandler$1(server, shouldHandleError);
+		},
+		end() {},
+		asyncStart() {},
+		asyncEnd() {},
+		error() {}
+	};
+	tracingChannel(CHANNELS.HAPI_START).subscribe(attachOnStart);
+	tracingChannel(CHANNELS.HAPI_INITIALIZE).subscribe(attachOnStart);
+}
+/**
+* Adds tracing for hapi (`@hapi/hapi` >=17 <22) routes and server extensions. Use `setupHapiErrorHandler` to capture
+* errors. Requires the BugTrack runtime hook (`--import`) or a BugTrack bundler plugin.
+*/
+const hapiIntegration = /* @__PURE__ */ defineIntegration(_hapiIntegration);
+/**
+* Add a Hapi plugin to capture errors to BugTrack.
+*
+* @deprecated The error handler is now registered automatically when the Hapi
+* server starts (via the orchestrion `@hapi/hapi` instrumentation), so calling
+* this is no longer necessary. It remains a safe, idempotent operation when the
+* handler is already attached, and is kept for setups where auto-registration is
+* unavailable. This will be removed in a future major version.
+*
+* @param server The Hapi server to attach the error handler to
+*/
+async function setupHapiErrorHandler(server) {
+	attachHapiErrorHandler$1(server);
+}
+// src/integrations/hono/honoIntegration.ts
+const INTEGRATION_NAME$23 = "Hono";
+function getHonoRuntime() {
+	return isBun() ? "bun" : isDeno() ? "deno" : isCloudflareWorkers() ? "cloudflare" : "node";
+}
+/**
+* Manually instruments a Hono app and returns the BugTrack request/response middleware to register
+* first: `app.use(honoMiddleware(app))`.
+*
+* Only needed when neither the BugTrack runtime hook nor the bundler plugin is active — otherwise
+* {@link honoIntegration} does this automatically. Safe to combine with the automatic instrumentation
+* (request handling is deduplicated per request, `applyPatches` is idempotent). `BugTrack.init(...)`
+* must still be called separately.
+*/
+function honoMiddleware(app, options = {}) {
+	applyPatches(app);
+	return createHonoRequestMiddleware({
+		runtime: getHonoRuntime(),
+		shouldHandleError: options.shouldHandleError
+	});
+}
+function wrapMatchedMiddleware(handlers, middlewareFlags) {
+	for (const [i, [pair]] of handlers.entries()) if (middlewareFlags[i]) pair[0] = wrapMiddlewareWithSpan(pair[0]);
+}
+/**
+* Per-request Context hook. `#dispatch` builds `new Context(req, { matchResult })` before its
+* single-handler fast-path check, so from the live `matchResult` we:
+*  1. wrap the matched middleware handlers for spans (route handlers are covered by the request span);
+*  2. wrap the matched route handlers if more than one matched, so the route name follows the handler
+*     that responds;
+*  3. prepend the BugTrack request/response middleware — it drives route naming, request data and error
+*     capture from inside the chain, and forces the ≥2-handler `compose` path so the fast-path is
+*     never taken.
+*
+* Running per request (no module-scope state) is what lets this work on Cloudflare.
+*/
+function injectHonoInstrumentation(message, requestMiddleware, injectedHandlerLists) {
+	const handlers = (message.arguments?.[1])?.matchResult?.[0];
+	if (!Array.isArray(handlers) || injectedHandlerLists.has(handlers)) return;
+	injectedHandlerLists.add(handlers);
+	if (isMatchedHandlerList(handlers)) {
+		const middlewareFlags = getMiddlewareFlags(handlers.map(([[, route]]) => route));
+		wrapMatchedMiddleware(handlers, middlewareFlags);
+		wrapRouteHandlers(handlers, middlewareFlags);
+	}
+	const routeMeta = {
+		basePath: "/",
+		path: "/*",
+		method: "ALL",
+		handler: requestMiddleware
+	};
+	handlers.unshift([[requestMiddleware, routeMeta], {}]);
+}
+/**
+* Traces Hono's internal `app.request(...)` dispatches (sub-app-to-sub-app fetches) as `http.server`
+* child spans, but only when there is a parent span (so a top-level `.request()` is not traced).
+*/
+function instrumentInternalRequests() {
+	bindTracingChannelToSpan(tracingChannel(CHANNELS.HONO_REQUEST), (data) => {
+		if (isInternalRequestSpanActive()) return;
+		const [input, requestInit] = data.arguments;
+		const method = (requestInit?.method ?? (input instanceof Request ? input.method : "GET")).toUpperCase();
+		return startInactiveSpan({
+			name: `${method} ${extractPathname(input)}`,
+			onlyIfParent: true,
+			attributes: {
+				[BUGTRACK_OP]: HTTP_SERVER,
+				[BUGTRACK_ORIGIN]: INTERNAL_REQUEST_ORIGIN
+			}
+		});
+	});
+}
+/**
+* Wires the per-request Hono hooks (Context constructor + internal `app.request`) to the diagnostics
+* channel.
+*
+* Note:
+* Because the BugTrack request/response middleware is prepended into the matched-handler list (`matchResult[0]`),
+* it also shows up in `c.req.matchedRoutes` — apps that inspect `matchedRoutes`
+* will see an extra `ALL /*` entry (the BugTrack middleware) that they did not register themselves.
+*/
+function instrumentHono(options) {
+	const injectedHandlerLists = /* @__PURE__ */ new WeakSet();
+	const requestMiddleware = createHonoRequestMiddleware({
+		runtime: getHonoRuntime(),
+		shouldHandleError: options.shouldHandleError
+	});
+	tracingChannel(CHANNELS.HONO_CONTEXT).end.subscribe((message) => {
+		safeChannelCallback(() => injectHonoInstrumentation(message, requestMiddleware, injectedHandlerLists));
+	});
+	instrumentInternalRequests();
+}
+const _honoIntegration = ((options = {}) => {
+	return {
+		name: INTEGRATION_NAME$23,
+		setup(client) {
+			invokeOrchestrionInstrumentation(client, honoModuleNames, instrumentHono, [options]);
+		}
+	};
+});
+/**
+* Adds tracing and error capture for Hono apps (`hono` >=4 <6), without extra middleware. Requires the BugTrack runtime
+* hook (`--import`) or a BugTrack bundler plugin.
+*/
+const honoIntegration = /* @__PURE__ */ defineIntegration(_honoIntegration);
+// src/integrations/hono/wrapDirectoryMiddleware.ts
+/**
+* Gives a span to a middleware that Hono does not see, because the framework calls it from the route handler
+* (the directory middleware of Void). A BugTrack bundler plugin adds the call to the module of the framework.
+*
+* @internal Only meant for BugTrack-internal SDK usage.
+* @hidden
+*/
+function wrapMiddlewareWithNamedSpan(handler, spanName) {
+	if (typeof handler !== "function") return handler;
+	const middleware = handler;
+	const named = (context, next) => middleware(context, next);
+	Object.defineProperty(named, BUGTRACK_MIDDLEWARE_SPAN, { value: spanName });
+	const withSpan = wrapMiddlewareWithSpan(named);
+	const wrapped = (context, next) => (getClient()?.getIntegrationByName("Hono") ? withSpan : middleware)(context, next);
+	return wrapped;
+}
+// src/integrations/koa/index.ts
+const INTEGRATION_NAME$22 = "Koa";
+const ORIGIN$19 = "auto.http.koa";
+const LAYER_TYPE = {
+	ROUTER: "router",
+	MIDDLEWARE: "middleware"
+};
+const kLayerPatched = Symbol("bugtrack.koa.layer-patched");
+const _koaIntegration = ((options = {}) => {
+	const ignoreLayersType = options.ignoreLayersType ?? [];
+	return {
+		name: INTEGRATION_NAME$22,
+		setup(client) {
+			invokeOrchestrionInstrumentation(client, koaModuleNames, instrumentKoa, [ignoreLayersType], { requiresTracingChannelBinding: false });
+		}
+	};
+});
+function instrumentKoa(ignoreLayersType) {
+	tracingChannel(CHANNELS.KOA_USE).subscribe({
+		start(rawCtx) {
+			handleUse(rawCtx, ignoreLayersType);
+		},
+		end() {},
+		asyncStart() {},
+		asyncEnd() {},
+		error() {}
+	});
+	tracingChannel(CHANNELS.KOA_CALLBACK).subscribe({
+		start() {},
+		end(rawCtx) {
+			const app = rawCtx.self;
+			if (app) attachKoaErrorHandler(app);
+		},
+		asyncStart() {},
+		asyncEnd() {},
+		error() {}
+	});
+}
+function handleUse(ctx, ignoreLayersType) {
+	const middleware = ctx.arguments[0];
+	if (typeof middleware === "function") ctx.arguments[0] = patchUse(middleware, ignoreLayersType);
+}
+/**
+* Wrap a registered koa middleware. A `@koa/router` dispatch layer
+* (`router.routes()`) exposes a `.router`, in which case we patch each routed
+* middleware in its stack (in place) and leave the dispatch itself unwrapped;
+* everything else is a plain middleware.
+*/
+function patchUse(middleware, ignoreLayersType) {
+	return middleware.router ? patchRouterDispatch(middleware, ignoreLayersType) : patchLayer(middleware, false, ignoreLayersType);
+}
+/**
+* Patches the dispatch function used by `@koa/router`, wrapping each routed
+* middleware in the router's stack so routed spans carry their matched path.
+*/
+function patchRouterDispatch(dispatchLayer, ignoreLayersType) {
+	const routesStack = dispatchLayer.router?.stack ?? [];
+	for (const pathLayer of routesStack) {
+		const path = pathLayer.path;
+		const pathStack = pathLayer.stack;
+		pathStack.forEach((routedMiddleware, j) => {
+			pathStack[j] = patchLayer(routedMiddleware, true, ignoreLayersType, path);
+		});
+	}
+	return dispatchLayer;
+}
+/**
+* Wraps an individual middleware layer so it opens a span when invoked. No span
+* is created when there is no active (parent) span, matching the vendored OTel
+* instrumentation's `api.trace.getSpan(api.context.active())` guard.
+*/
+function patchLayer(middlewareLayer, isRouter, ignoreLayersType, layerPath) {
+	const layerType = isRouter ? LAYER_TYPE.ROUTER : LAYER_TYPE.MIDDLEWARE;
+	if (middlewareLayer[kLayerPatched] === true || ignoreLayersType.includes(layerType)) return middlewareLayer;
+	if (middlewareLayer.constructor.name === "GeneratorFunction" || middlewareLayer.constructor.name === "AsyncGeneratorFunction") return middlewareLayer;
+	middlewareLayer[kLayerPatched] = true;
+	return (context, next) => {
+		if (!getActiveSpan()) return middlewareLayer(context, next);
+		const metadata = getMiddlewareMetadata(context, middlewareLayer, isRouter, layerPath);
+		if (context._matchedRoute) setHttpServerSpanRouteAttribute(context._matchedRoute.toString());
+		const layerName = metadata.attributes[HTTP_ROUTE] ?? metadata.attributes[CODE_FUNCTION_NAME];
+		const staticName = typeof layerName === "string" ? layerName || "< unknown >" : metadata.name;
+		const client = getClient();
+		const name = layerType === LAYER_TYPE.ROUTER && !!client && hasSpanStreamingEnabled(client) ? metadata.attributes[HTTP_ROUTE] || ROUTER_SPAN_NAME_FALLBACK : staticName;
+		return startSpan$1({
+			name,
+			attributes: {
+				...metadata.attributes,
+				[BUGTRACK_OP]: layerType === LAYER_TYPE.MIDDLEWARE ? MIDDLEWARE : ROUTER,
+				[BUGTRACK_ORIGIN]: ORIGIN$19
+			}
+		}, () => {
+			if (!context["__BUGTRACK_KOA_SPAN__"]) {
+				const activeSpan = getActiveSpan();
+				if (activeSpan) addNonEnumerableProperty(context, KOA_CONTEXT_SPAN, activeSpan);
+			}
+			const route = metadata.attributes[HTTP_ROUTE];
+			if (getIsolationScope() === getDefaultIsolationScope()) DEBUG_BUILD && debug.warn("Isolation scope is default isolation scope - skipping setting transactionName");
+			else if (route) {
+				const method = context.request?.method?.toUpperCase() || "GET";
+				getIsolationScope().setTransactionName(`${method} ${route}`);
+			}
+			return middlewareLayer(context, next);
+		});
+	};
+}
+function getMiddlewareMetadata(context, layer, isRouter, layerPath) {
+	if (isRouter) return {
+		attributes: {
+			[KOA_TYPE]: LAYER_TYPE.ROUTER,
+			[HTTP_ROUTE]: layerPath?.toString()
+		},
+		name: context._matchedRouteName || `router - ${layerPath}`
+	};
+	return {
+		attributes: {
+			[KOA_TYPE]: LAYER_TYPE.MIDDLEWARE,
+			[CODE_FUNCTION_NAME]: layer.name || "middleware"
+		},
+		name: `middleware - ${layer.name}`
+	};
+}
+/**
+* Adds tracing for Koa (`koa` >=2 <4) middleware and routes. Requires the BugTrack runtime hook (`--import`) or a BugTrack
+* bundler plugin.
+*/
+const koaIntegration = /* @__PURE__ */ defineIntegration(_koaIntegration);
+// src/integrations/orpc/instrumentation.ts
+const ORPC_ORIGIN = "auto.rpc.orpc";
+const renamedRootSpans = /* @__PURE__ */ new WeakSet();
+const procedureErrors = /* @__PURE__ */ new WeakMap();
+const STREAM_STATE = Symbol("bugtrack.orpc.stream");
+const SERVER_ERROR_CODES = /* @__PURE__ */ new Set([
+	"INTERNAL_SERVER_ERROR",
+	"NOT_IMPLEMENTED",
+	"BAD_GATEWAY",
+	"SERVICE_UNAVAILABLE",
+	"GATEWAY_TIMEOUT"
+]);
+/**
+* Captures every error except `ORPCError`s that oRPC responds to with a 4xx status, such as `NOT_FOUND` or
+* input validation failures, and abort errors. oRPC responds to any error other than an `ORPCError` with a 500.
+*/
+function defaultShouldHandleError$1(error) {
+	if (!isObjectLike(error)) return true;
+	if (error.name === "AbortError") return false;
+	if (error.name === "ORPCError") return typeof error.code === "string" && SERVER_ERROR_CODES.has(error.code);
+	return true;
+}
+/**
+* Traces oRPC procedure calls and captures the errors that `RPCHandler` turns into error responses.
+*
+* `executeProcedureInternal` runs the middleware chain and the handler of one procedure call. It also runs for
+* server-side clients (`createRouterClient`, `call`), whose errors go back to the caller, so it only records the
+* span and remembers the error. The capture happens in `RPCHandlerCodec#encodeError`, where oRPC encodes an error
+* into a response that no HTTP error handler sees.
+*/
+function instrumentORPC(shouldHandleError) {
+	const { channel } = bindTracingChannelToSpan(tracingChannel(CHANNELS.ORPC_EXECUTE_PROCEDURE), (data) => startProcedureSpan(getProcedureOptions(data)));
+	channel.subscribe({
+		asyncEnd(data) {
+			safeChannelCallback(() => {
+				if (data.error === void 0) trackAsyncIteratorErrors(data.result, getProcedureOptions(data), shouldHandleError);
+			});
+		},
+		error(data) {
+			safeChannelCallback(() => {
+				const { error } = data;
+				if (isObjectLike(error) && !procedureErrors.has(error)) procedureErrors.set(error, getProcedureOptions(data));
+			});
+		}
+	});
+	tracingChannel(CHANNELS.ORPC_ENCODE_OUTPUT).start.subscribe((message) => {
+		safeChannelCallback(() => {
+			const output = message.arguments[0];
+			const state = isObjectLike(output) ? output[STREAM_STATE] : void 0;
+			if (state) state.handlerOwned = true;
+		});
+	});
+	tracingChannel(CHANNELS.ORPC_ENCODE_ERROR).start.subscribe((message) => {
+		safeChannelCallback(() => {
+			const [error, , path] = message.arguments;
+			captureHandlerError(error, path, shouldHandleError);
+		});
+	});
+}
+function getProcedureOptions(data) {
+	return data.arguments[1];
+}
+function getProcedurePath(options) {
+	const path = options?.path;
+	return Array.isArray(path) && path.length > 0 ? path.join("/") : void 0;
+}
+function startProcedureSpan(options) {
+	const path = getProcedurePath(options);
+	const name = path ?? "orpc procedure";
+	const activeSpan = getActiveSpan();
+	if (path && activeSpan) {
+		const rootSpan = getRootSpan(activeSpan);
+		if (!renamedRootSpans.has(rootSpan) && spanToJSON(rootSpan).attributes[BUGTRACK_OP] === HTTP_SERVER) {
+			renamedRootSpans.add(rootSpan);
+			const method = spanToJSON(rootSpan).attributes[HTTP_REQUEST_METHOD];
+			const transactionName = typeof method === "string" ? `${method} ${path}` : path;
+			updateSpanName(rootSpan, transactionName);
+			INTERNAL_setSegmentNameSourceIfSegment(rootSpan, "route");
+			getIsolationScope().setTransactionName(transactionName);
+		}
+	}
+	return startInactiveSpan({
+		name,
+		attributes: {
+			[BUGTRACK_OP]: RPC,
+			[BUGTRACK_ORIGIN]: ORPC_ORIGIN,
+			[RPC_SYSTEM_NAME]: "orpc",
+			...path && { [RPC_METHOD]: path }
+		}
+	});
+}
+function captureHandlerError(error, path, shouldHandleError) {
+	const cause = isObjectLike(error) ? error.cause : void 0;
+	for (const candidate of [error, cause]) if (isObjectLike(candidate) && procedureErrors.has(candidate)) {
+		captureProcedureError(candidate, procedureErrors.get(candidate), shouldHandleError);
+		return;
+	}
+	captureProcedureError(isObjectLike(error) && error.name === "ORPCError" && error.code === "INTERNAL_SERVER_ERROR" && cause !== void 0 ? cause : error, { path }, shouldHandleError);
+}
+function captureProcedureError(error, options, shouldHandleError) {
+	if (!shouldHandleError(error)) return;
+	withScope((scope) => {
+		scope.setContext("orpc", getProcedureContext(options));
+		captureException(error, { mechanism: {
+			type: ORPC_ORIGIN,
+			handled: false
+		} });
+	});
+}
+function trackAsyncIteratorErrors(output, options, shouldHandleError) {
+	if (!isObjectLike(output) || typeof output.next !== "function" || !(Symbol.asyncIterator in output)) return;
+	if (STREAM_STATE in output) return;
+	const state = { handlerOwned: false };
+	output[STREAM_STATE] = state;
+	const next = output.next;
+	output.next = async function(...args) {
+		try {
+			return await next.apply(this, args);
+		} catch (error) {
+			if (state.handlerOwned) safeChannelCallback(() => captureProcedureError(error, options, shouldHandleError));
+			throw error;
+		}
+	};
+}
+function getProcedureContext(options) {
+	const context = { procedure_path: getProcedurePath(options) };
+	const client = getClient();
+	if (client?.getDataCollectionOptions().httpBodies.includes("incomingRequest") && options?.input !== void 0) {
+		context.input = normalize(options.input);
+		setNormalizationDepthOverrideHint(context, 1 + (client.getOptions().normalizeDepth ?? 5));
+	}
+	return context;
+}
+// src/integrations/orpc/index.ts
+const INTEGRATION_NAME$21 = "ORPC";
+const _orpcIntegration = ((options = {}) => {
+	return {
+		name: INTEGRATION_NAME$21,
+		setup(client) {
+			invokeOrchestrionInstrumentation(client, orpcModuleNames, instrumentORPC, [options.shouldHandleError ?? defaultShouldHandleError$1]);
+		}
+	};
+});
+/**
+* Adds BugTrack tracing and error capture for [oRPC](https://orpc.dev) v2 procedures.
+*
+* Requires the BugTrack runtime hook or bundler plugin, which instrument `@orpc/server`.
+*/
+const orpcIntegration = /* @__PURE__ */ defineIntegration(_orpcIntegration);
+// src/integrations/redis/redis-span-name.ts
+const DB_SYSTEM_VALUE_REDIS$2 = "redis";
+const STORED_PROCEDURE_COMMANDS = ["fcall", "fcall_ro"];
+function getStoredProcedureName(command, args) {
+	if (!STORED_PROCEDURE_COMMANDS.includes(command.toLowerCase())) return;
+	const raw = args[0];
+	const name = typeof raw === "string" ? raw : Buffer.isBuffer(raw) ? raw.toString() : void 0;
+	return name && name !== "?" ? name : void 0;
+}
+function getServerTarget({ host, port }) {
+	return typeof host === "string" && host && (typeof port === "number" || typeof port === "string" && !!port) ? `${host}:${port}` : void 0;
+}
+/**
+* The conventions attributes that name a redis command span, and the name itself when span
+* streaming is enabled (`undefined` otherwise, leaving the caller's existing name in place).
+*
+* `db.query.text` carries the key and its arguments, so it cannot name a streamed span. Redis has
+* no collection to pair the operation with, so the name is
+* `{db.operation.name} {server.address}:{server.port}`, falling back to `{db.system.name}` when the
+* client was configured without a host. `FCALL` names a redis function, which the conventions model
+* as a stored procedure and rank ahead of the connection.
+*
+* `db.namespace` is deliberately not a target: for redis it is the numeric database index, which
+* says nothing about what the command did.
+*/
+function getRedisQueryNaming(command, args, connection) {
+	const storedProcedure = getStoredProcedureName(command, args);
+	const target = storedProcedure || getServerTarget(connection);
+	const name = command && target ? `${command} ${target}` : target || DB_SYSTEM_VALUE_REDIS$2;
+	const client = getClient();
+	return {
+		streamedName: client && hasSpanStreamingEnabled(client) ? name : void 0,
+		attributes: storedProcedure ? { [DB_STORED_PROCEDURE_NAME]: storedProcedure } : {}
+	};
+}
+// src/integrations/redis/redis-statement-serializer.ts
+/**
+* List of regexes and the number of arguments that should be serialized for matching commands.
+* For example, HSET should serialize which key and field it's operating on, but not its value.
+* Setting the subset to -1 will serialize all arguments.
+* Commands without a match will have their first argument serialized.
+*
+* Refer to https://redis.io/commands/ for the full list.
+*/
+const serializationSubsets = [
+	{
+		regex: /^ECHO/i,
+		args: 0
+	},
+	{
+		regex: /^(LPUSH|MSET|PFA|PUBLISH|RPUSH|SADD|SET|SPUBLISH|XADD|ZADD)/i,
+		args: 1
+	},
+	{
+		regex: /^(HSET|HMSET|LSET|LINSERT)/i,
+		args: 2
+	},
+	{
+		regex: /^(ACL|BIT|B[LRZ]|CLIENT|CLUSTER|CONFIG|COMMAND|DECR|DEL|EVAL|EX|FUNCTION|GEO|GET|HINCR|HMGET|HSCAN|INCR|L[TRLM]|MEMORY|P[EFISTU]|RPOP|S[CDIMORSU]|XACK|X[CDGILPRT]|Z[CDILMPRS])/i,
+		args: -1
+	}
+];
+/**
+* Given the redis command name and arguments, return a combination of the
+* command name + the allowed arguments according to `serializationSubsets`.
+*/
+const defaultDbStatementSerializer = (cmdName, cmdArgs) => {
+	if (Array.isArray(cmdArgs) && cmdArgs.length) {
+		const nArgsToSerialize = serializationSubsets.find(({ regex }) => regex.test(cmdName))?.args ?? 0;
+		const argsToSerialize = nArgsToSerialize >= 0 ? cmdArgs.slice(0, nArgsToSerialize) : cmdArgs.slice();
+		if (cmdArgs.length > argsToSerialize.length) argsToSerialize.push(`[${cmdArgs.length - nArgsToSerialize} other arguments]`);
+		return `${cmdName} ${argsToSerialize.join(" ")}`;
+	}
+	return cmdName;
+};
+// src/integrations/redis/redis-cache.ts
+const SINGLE_ARG_COMMANDS = [
+	"get",
+	"set",
+	"setex"
+];
+const GET_COMMANDS = ["get", "mget"];
+const SET_COMMANDS = ["set", "setex"];
+const REMOVE_COMMANDS = ["del", "unlink"];
+/** Checks if a given command is in the list of redis commands.
+*  Useful because commands can come in lowercase or uppercase (depending on the library). */
+function isInCommands(redisCommands, command) {
+	return redisCommands.includes(command.toLowerCase());
+}
+/** Determine cache operation based on redis statement */
+function getCacheOperation(command) {
+	if (isInCommands(GET_COMMANDS, command)) return CACHE_GET;
+	else if (isInCommands(SET_COMMANDS, command)) return CACHE_PUT;
+	else if (isInCommands(REMOVE_COMMANDS, command)) return CACHE_REMOVE;
+	else return;
+}
+function keyHasPrefix(key, prefixes) {
+	return prefixes.some((prefix) => key.startsWith(prefix));
+}
+/** Safely converts a redis key to a string (comma-separated if there are multiple keys) */
+function getCacheKeySafely(redisCommand, cmdArgs) {
+	try {
+		if (cmdArgs.length === 0) return;
+		const processArg = (arg) => {
+			if (typeof arg === "string" || typeof arg === "number" || Buffer.isBuffer(arg)) return [arg.toString()];
+			else if (Array.isArray(arg)) return flatten(arg.map((arg) => processArg(arg)));
+			else return ["<unknown>"];
+		};
+		const firstArg = cmdArgs[0];
+		if (isInCommands(SINGLE_ARG_COMMANDS, redisCommand) && firstArg != null) return processArg(firstArg);
+		return flatten(cmdArgs.map((arg) => processArg(arg)));
+	} catch {
+		return;
+	}
+}
+/** Determines whether a redis operation should be considered as "cache operation" by checking if a key is prefixed.
+*  We only support certain commands (such as 'set', 'get', 'mget'). */
+function shouldConsiderForCache(redisCommand, keys, prefixes) {
+	if (!getCacheOperation(redisCommand)) return false;
+	for (const key of keys) if (keyHasPrefix(key, prefixes)) return true;
+	return false;
+}
+/** Calculates size based on the cache response value */
+function calculateCacheItemSize(response) {
+	const getSize = (value) => {
+		try {
+			if (Buffer.isBuffer(value)) return value.byteLength;
+			else if (typeof value === "string") return value.length;
+			else if (typeof value === "number") return value.toString().length;
+			else if (value === null || value === void 0) return 0;
+			return JSON.stringify(value).length;
+		} catch {
+			return;
+		}
+	};
+	return Array.isArray(response) ? response.reduce((acc, curr) => {
+		const size = getSize(curr);
+		return typeof size === "number" ? acc !== void 0 ? acc + size : size : acc;
+	}, 0) : getSize(response);
+}
+/**
+* Decides at span-start time whether a redis command is a cache operation (its key matches one of
+* the configured `cachePrefixes`) and returns the span name plus attribute overrides to merge into
+* the db span options, or `undefined` for a plain db span. Callers must spread the returned
+* attributes after their db attributes, so the cache op overrides the db op. Deciding at start time
+* — instead of renaming the db span at response time — makes `ignoreSpans` and span streaming see
+* the same op/name the user sees in the UI.
+*
+* `dbAttributes` are the attributes the caller starts the span with; the network peer is derived
+* from `server.address`/`server.port` in there.
+*/
+function getRedisCacheAttributes(redisCommand, cmdArgs, dbAttributes, options) {
+	const safeKey = getCacheKeySafely(redisCommand, cmdArgs);
+	const cacheOperation = getCacheOperation(redisCommand);
+	if (!safeKey || !cacheOperation || !options.cachePrefixes || !shouldConsiderForCache(redisCommand, safeKey, options.cachePrefixes)) return;
+	const attributes = {
+		[BUGTRACK_OP]: cacheOperation,
+		[CACHE_KEY]: safeKey,
+		[CACHE_OPERATION]: CACHE_OPERATION_NAMES[cacheOperation]
+	};
+	const networkPeerAddress = dbAttributes[SERVER_ADDRESS];
+	const networkPeerPort = dbAttributes[SERVER_PORT];
+	if (networkPeerPort && networkPeerAddress) {
+		attributes[NETWORK_PEER_ADDRESS] = networkPeerAddress;
+		attributes[NETWORK_PEER_PORT] = networkPeerPort;
+	}
+	const client = getClient();
+	if (client && hasSpanStreamingEnabled(client)) return {
+		name: cacheOperation,
+		attributes
+	};
+	const spanDescription = safeKey.join(", ");
+	return {
+		name: options.maxCacheKeyLength ? truncate(spanDescription, options.maxCacheKeyLength) : spanDescription,
+		attributes
+	};
+}
+/**
+* Sets the response-derived cache attributes (`cache.hit`, `cache.item_size`) on a span that was
+* started as a cache span via {@link getRedisCacheAttributes}. A no-op for plain db spans and for
+* `cache.remove` spans — a remove response is a delete-count, not a cached value, so its size is
+* meaningless.
+*/
+function applyCacheResponseAttributes(span, response) {
+	const op = spanToJSON(span).attributes[BUGTRACK_OP];
+	if (op !== CACHE_GET && op !== CACHE_PUT) return;
+	const cacheItemSize = calculateCacheItemSize(response);
+	if (cacheItemSize) span.setAttribute(CACHE_ITEM_SIZE, cacheItemSize);
+	if (op === CACHE_GET && cacheItemSize !== void 0) span.setAttribute(CACHE_HIT, cacheItemSize > 0);
+}
+function flatten(input) {
+	const result = [];
+	const flattenHelper = (input) => {
+		input.forEach((el) => {
+			if (Array.isArray(el)) flattenHelper(el);
+			else result.push(el);
+		});
+	};
+	flattenHelper(input);
+	return result;
+}
+// src/integrations/redis/redis-dc-subscriber.ts
+const REDIS_DC_CHANNEL_COMMAND = "node-redis:command";
+const REDIS_DC_CHANNEL_BATCH = "node-redis:batch";
+const REDIS_DC_CHANNEL_CONNECT = "node-redis:connect";
+const IOREDIS_DC_CHANNEL_COMMAND = "ioredis:command";
+const IOREDIS_DC_CHANNEL_CONNECT = "ioredis:connect";
+const ORIGIN$18 = "auto.db.redis.native_channel";
+const DB_SYSTEM_NAME_VALUE_REDIS = "redis";
+/**
+* Subscribe BugTrack span handlers to node-redis and ioredis diagnostics-channel
+* events: `node-redis:command`/`:batch`/`:connect` (published by node-redis
+* >= 5.12.0) and `ioredis:command`/`:connect` (published by ioredis >= 5.11.0).
+*
+* On older client versions the channels are never published to, so subscribers
+* are inert — there is no double-instrumentation against any IITM-based
+* patcher gated to those older versions.
+*/
+function subscribeRedisDiagnosticChannels(tracingChannel, cacheOptions = {}) {
+	setupCommandChannel(tracingChannel, REDIS_DC_CHANNEL_COMMAND, (data) => data.args.slice(1), cacheOptions);
+	setupBatchChannel(tracingChannel, REDIS_DC_CHANNEL_BATCH, (data) => data.batchMode === "PIPELINE" ? "PIPELINE" : "MULTI");
+	setupConnectChannel$1(tracingChannel, REDIS_DC_CHANNEL_CONNECT);
+	setupCommandChannel(tracingChannel, IOREDIS_DC_CHANNEL_COMMAND, (data) => data.args, cacheOptions);
+	setupConnectChannel$1(tracingChannel, IOREDIS_DC_CHANNEL_CONNECT);
+}
+function setupCommandChannel(tracingChannel, channelName, getCommandArgs, cacheOptions) {
+	bindTracingChannelToSpan(tracingChannel(channelName), (data) => {
+		const args = getCommandArgs(data);
+		const statement = args.length ? `${data.command} ${args.join(" ")}` : data.command;
+		const { streamedName, attributes: namingAttributes } = getRedisQueryNaming(data.command, args, {
+			host: data.serverAddress,
+			port: data.serverPort
+		});
+		const attributes = {
+			[BUGTRACK_ORIGIN]: ORIGIN$18,
+			[BUGTRACK_OP]: DB_QUERY,
+			[DB_SYSTEM_NAME]: DB_SYSTEM_NAME_VALUE_REDIS,
+			[DB_OPERATION_NAME]: data.command,
+			...namingAttributes,
+			[DB_QUERY_TEXT]: statement,
+			...data.serverAddress != null ? { [SERVER_ADDRESS]: data.serverAddress } : {},
+			...data.serverPort != null ? { [SERVER_PORT]: data.serverPort } : {}
+		};
+		const cacheProperties = getRedisCacheAttributes(data.command, args, attributes, cacheOptions);
+		return startInactiveSpan({
+			name: cacheProperties?.name ?? streamedName ?? `redis-${data.command}`,
+			attributes: {
+				...attributes,
+				...cacheProperties?.attributes
+			}
+		});
+	}, { beforeSpanEnd(span, data) {
+		if ("error" in data) return;
+		applyCacheResponseAttributes(span, data.result);
+	} });
+}
+function setupBatchChannel(tracingChannel, channelName, getOperationName) {
+	bindTracingChannelToSpan(tracingChannel(channelName), (data) => {
+		const operation = getOperationName(data);
+		return startInactiveSpan({
+			name: operation,
+			attributes: {
+				[BUGTRACK_ORIGIN]: ORIGIN$18,
+				[BUGTRACK_OP]: DB_QUERY,
+				[DB_SYSTEM_NAME]: DB_SYSTEM_NAME_VALUE_REDIS,
+				[DB_OPERATION_NAME]: operation,
+				...Number(data.batchSize) > 1 ? { [DB_OPERATION_BATCH_SIZE]: data.batchSize } : {},
+				...data.serverAddress != null ? { [SERVER_ADDRESS]: data.serverAddress } : {},
+				...data.serverPort != null ? { [SERVER_PORT]: data.serverPort } : {}
+			}
+		});
+	});
+}
+function setupConnectChannel$1(tracingChannel, channelName) {
+	bindTracingChannelToSpan(tracingChannel(channelName), (data) => {
+		return startInactiveSpan({
+			name: "redis-connect",
+			attributes: {
+				[BUGTRACK_ORIGIN]: ORIGIN$18,
+				[BUGTRACK_OP]: DB,
+				[DB_SYSTEM_NAME]: DB_SYSTEM_NAME_VALUE_REDIS,
+				...data.serverAddress != null ? { [SERVER_ADDRESS]: data.serverAddress } : {},
+				...data.serverPort != null ? { [SERVER_PORT]: data.serverPort } : {}
+			}
+		});
+	});
+}
+// src/integrations/redis/ioredis-channel-subscriber.ts
+const ORIGIN$17 = "auto.db.redis";
+const DB_SYSTEM_VALUE_REDIS$1 = "redis";
+function getConnectionOptions(self) {
+	return {
+		host: self?.options?.host,
+		port: self?.options?.port
+	};
+}
+function connectionAttributes(host, port) {
+	return {
+		[DB_SYSTEM_NAME]: DB_SYSTEM_VALUE_REDIS$1,
+		...host != null ? { [SERVER_ADDRESS]: host } : {},
+		...port != null ? { [SERVER_PORT]: port } : {},
+		[BUGTRACK_ORIGIN]: ORIGIN$17
+	};
+}
+const tracedCommands = /* @__PURE__ */ new WeakSet();
+/**
+* Builds the db span for an `orchestrion:ioredis:command` payload, or returns `undefined` to skip
+* it: for a non-command payload, or the offline-queue re-send of an already-traced command.
+*
+* Exported for unit testing.
+*/
+function startIORedisCommandSpan(data, cacheOptions) {
+	const command = data.arguments?.[0];
+	if (!command || typeof command !== "object") return;
+	if (tracedCommands.has(command)) return;
+	tracedCommands.add(command);
+	const { host, port } = getConnectionOptions(data.self);
+	const statement = defaultDbStatementSerializer(command.name, command.args ?? []);
+	const { streamedName, attributes: namingAttributes } = getRedisQueryNaming(command.name, command.args ?? [], {
+		host,
+		port
+	});
+	const attributes = {
+		[BUGTRACK_KIND]: "client",
+		...connectionAttributes(host, port),
+		[BUGTRACK_OP]: DB_QUERY,
+		[DB_OPERATION_NAME]: command.name,
+		...namingAttributes,
+		[DB_QUERY_TEXT]: statement
+	};
+	const cacheProperties = getRedisCacheAttributes(command.name, command.args ?? [], attributes, cacheOptions);
+	return startInactiveSpan({
+		name: cacheProperties?.name ?? streamedName ?? statement,
+		onlyIfParent: true,
+		attributes: {
+			...attributes,
+			...cacheProperties?.attributes
+		}
+	});
+}
+/**
+* Subscribes to `orchestrion:ioredis:command` / `:connect` (injected into ioredis' `<5.11.0`
+* `sendCommand`/`connect`) and creates db spans matching `@opentelemetry/instrumentation-ioredis`.
+* ioredis `>=5.11.0` publishes its own `ioredis:*` diagnostics_channel, handled by the native
+* subscriber in `redis-dc-subscriber.ts` instead.
+*/
+function instrumentIoredis(options) {
+	const commandChannel = tracingChannel(CHANNELS.IOREDIS_COMMAND);
+	const connectChannel = tracingChannel(CHANNELS.IOREDIS_CONNECT);
+	bindTracingChannelToSpan(commandChannel, (data) => startIORedisCommandSpan(data, options), { beforeSpanEnd(span, data) {
+		if (!("error" in data)) applyCacheResponseAttributes(span, data.result);
+	} });
+	bindTracingChannelToSpan(connectChannel, (data) => {
+		const { host, port } = getConnectionOptions(data.self);
+		return startInactiveSpan({
+			name: "connect",
+			onlyIfParent: true,
+			attributes: {
+				[BUGTRACK_KIND]: "client",
+				...connectionAttributes(host, port),
+				[BUGTRACK_OP]: DB
+			}
+		});
+	});
+}
+// src/integrations/redis/index.ts
+const INTEGRATION_NAME$20 = "Redis";
+const ORIGIN$16 = "auto.db.redis";
+const DB_SYSTEM_VALUE_REDIS = "redis";
+function endSpan$1(span, err) {
+	if (err) span.setStatus({
+		code: SPAN_STATUS_ERROR,
+		message: err instanceof Error ? err.message : String(err)
+	});
+	span.end();
+}
+function stripCommandOptions(args) {
+	const first = args[0];
+	if (isObjectLike(first) && Object.getOwnPropertySymbols(first).length > 0) return args.slice(1);
+	return args;
+}
+function nodeRedisAttributes(options) {
+	const socket = options?.socket;
+	const host = socket?.path ?? socket?.host ?? "localhost";
+	const port = socket?.path != null ? void 0 : socket?.port ?? 6379;
+	return {
+		[DB_SYSTEM_NAME]: DB_SYSTEM_VALUE_REDIS,
+		[SERVER_ADDRESS]: host,
+		...port != null ? { [SERVER_PORT]: port } : {},
+		[BUGTRACK_ORIGIN]: ORIGIN$16
+	};
+}
+function startCommandSpan(commandName, commandArgs, attributes, cacheOptions) {
+	const dbStatement = defaultDbStatementSerializer(commandName, commandArgs);
+	const { streamedName, attributes: namingAttributes } = getRedisQueryNaming(commandName, commandArgs, {
+		host: attributes[SERVER_ADDRESS],
+		port: attributes[SERVER_PORT]
+	});
+	const cacheProperties = getRedisCacheAttributes(commandName, commandArgs, attributes, cacheOptions);
+	return startInactiveSpan({
+		name: cacheProperties?.name ?? streamedName ?? (dbStatement || `redis-${commandName}`),
+		attributes: {
+			[BUGTRACK_KIND]: "client",
+			...attributes,
+			[BUGTRACK_OP]: DB_QUERY,
+			[DB_OPERATION_NAME]: commandName,
+			...namingAttributes,
+			[DB_QUERY_TEXT]: dbStatement,
+			...cacheProperties?.attributes
+		}
+	});
+}
+function subscribeLegacyRedisCommand(cacheOptions) {
+	const channel = tracingChannel(CHANNELS.REDIS_COMMAND);
+	const noop = () => {};
+	channel.subscribe({
+		end: noop,
+		asyncStart: noop,
+		asyncEnd: noop,
+		start(data) {
+			const command = data.arguments?.[0];
+			if (!command || typeof command !== "object") return;
+			const originalCallback = command.callback;
+			if (typeof originalCallback !== "function") return;
+			const client = data.self;
+			const attributes = {
+				[DB_SYSTEM_NAME]: DB_SYSTEM_VALUE_REDIS,
+				[BUGTRACK_ORIGIN]: ORIGIN$16
+			};
+			if (client?.connection_options?.host != null) attributes[SERVER_ADDRESS] = client.connection_options.host;
+			if (client?.connection_options?.port != null) attributes[SERVER_PORT] = client.connection_options.port;
+			const span = startCommandSpan(command.command, command.args ?? [], attributes, cacheOptions);
+			data._bugtrackSpan = span;
+			const parentSpan = getActiveSpan();
+			command.callback = function(err, reply) {
+				if (!err) applyCacheResponseAttributes(span, reply);
+				endSpan$1(span, err);
+				const args = arguments;
+				return withActiveSpan(parentSpan ?? null, () => originalCallback.apply(this, args));
+			};
+		},
+		error(data) {
+			const span = data._bugtrackSpan;
+			if (span) endSpan$1(span, data.error);
+		}
+	});
+}
+function bindNodeRedisCommandChannel(channelName, getWireArgs, cacheOptions) {
+	const channel = tracingChannel(channelName);
+	bindTracingChannelToSpan(channel, (data) => {
+		const wireArgs = getWireArgs(data);
+		if (!wireArgs?.length) return;
+		const commandName = String(wireArgs[0]);
+		const options = data.self?.options;
+		return startCommandSpan(commandName, wireArgs.slice(1), nodeRedisAttributes(options), cacheOptions);
+	}, { beforeSpanEnd(span, data) {
+		if (!("error" in data)) applyCacheResponseAttributes(span, data.result);
+	} });
+}
+function getSendCommandArgs(data) {
+	const args = data.arguments?.[0];
+	return Array.isArray(args) ? args : void 0;
+}
+function getExecutorArgs(data) {
+	const command = data.arguments?.[0];
+	const jsArgs = data.arguments?.[1];
+	if (typeof command?.transformArguments !== "function" || !Array.isArray(jsArgs)) return;
+	try {
+		return command.transformArguments(...stripCommandOptions(jsArgs));
+	} catch {
+		return;
+	}
+}
+function bindNodeRedisConnectChannel() {
+	const channel = tracingChannel(CHANNELS.NODE_REDIS_CONNECT);
+	bindTracingChannelToSpan(channel, (data) => {
+		const options = data.self?.options;
+		return startInactiveSpan({
+			name: "redis-connect",
+			attributes: {
+				[BUGTRACK_KIND]: "client",
+				...nodeRedisAttributes(options),
+				[BUGTRACK_OP]: DB
+			}
+		});
+	});
+}
+function bindNodeRedisBatchChannel(channelName, getOperation) {
+	const channel = tracingChannel(channelName);
+	bindTracingChannelToSpan(channel, (data) => {
+		const commands = data.arguments?.[0];
+		const size = Array.isArray(commands) ? commands.length : void 0;
+		const options = data.self?.options;
+		const operation = getOperation(data);
+		return startInactiveSpan({
+			name: operation,
+			attributes: {
+				[BUGTRACK_KIND]: "client",
+				...nodeRedisAttributes(options),
+				[BUGTRACK_OP]: DB_QUERY,
+				[DB_OPERATION_NAME]: operation,
+				...size && size > 1 ? { [DB_OPERATION_BATCH_SIZE]: size } : {}
+			}
+		});
+	});
+}
+const _redisIntegration = ((options = {}) => {
+	return {
+		name: INTEGRATION_NAME$20,
+		setup(client) {
+			invokeOrchestrionInstrumentation(client, redisModuleNames, instrumentLegacyRedis, [options], { requiresTracingChannelBinding: false });
+			invokeOrchestrionInstrumentation(client, redisModuleNames, instrumentNodeRedis, [options]);
+			invokeOrchestrionInstrumentation(client, ioredisModuleNames, instrumentIoredis, [options]);
+		},
+		setupOnce() {
+			if (!tracingChannel) return;
+			subscribeRedisDiagnosticChannels(tracingChannel, options);
+		}
+	};
+});
+function instrumentLegacyRedis(options) {
+	subscribeLegacyRedisCommand(options);
+}
+function instrumentNodeRedis(options) {
+	bindNodeRedisCommandChannel(CHANNELS.NODE_REDIS_COMMAND, getSendCommandArgs, options);
+	bindNodeRedisCommandChannel(CHANNELS.NODE_REDIS_EXECUTOR, getExecutorArgs, options);
+	bindNodeRedisConnectChannel();
+	bindNodeRedisBatchChannel(CHANNELS.NODE_REDIS_MULTI, () => "MULTI");
+	bindNodeRedisBatchChannel(CHANNELS.NODE_REDIS_PIPELINE, () => "PIPELINE");
+	bindNodeRedisBatchChannel(CHANNELS.NODE_REDIS_BATCH, (data) => data.arguments?.[2] !== void 0 ? "MULTI" : "PIPELINE");
+}
+/**
+* Adds tracing for commands sent with Redis clients (`redis` >=2.6 <6, `ioredis` >=2), including multi/pipeline
+* batches. Set `cachePrefixes` to also record cache hits and misses. `redis` before 5.12 and `ioredis` before 5.11
+* require the BugTrack runtime hook (`--import`) or a BugTrack bundler plugin.
+*
+* @example
+* ```javascript
+* const BugTrack = require('@bugtrack/node');
+*
+* BugTrack.init({
+*  integrations: [BugTrack.redisIntegration()],
+* });
+* ```
+*/
+const redisIntegration = /* @__PURE__ */ defineIntegration(_redisIntegration);
+// src/integrations/kafkajs/semconv.ts
+const MESSAGING_OPERATION_TYPE_VALUE_PROCESS = "process";
+const MESSAGING_OPERATION_TYPE_VALUE_RECEIVE = "receive";
+const MESSAGING_OPERATION_TYPE_VALUE_SEND = "send";
+const MESSAGING_SYSTEM_VALUE_KAFKA = "kafka";
+const ERROR_TYPE_VALUE_OTHER = "_OTHER";
+// src/integrations/kafkajs/spans.ts
+const PRODUCER_ORIGIN = "auto.queue.kafkajs.producer";
+const CONSUMER_ORIGIN = "auto.queue.kafkajs.consumer";
+const TRACE_FLAG_SAMPLED = 1;
+const TRACE_FLAG_NONE = 0;
+/**
+* Reads a header value off a kafkajs message as a string. kafkajs delivers headers as `Buffer`s (or
+* arrays of them), so we normalize to a string before handing them to BugTrack's trace helpers.
+*/
+function getHeaderAsString(headers, key) {
+	const value = headers?.[key];
+	if (value == null) return;
+	return Array.isArray(value) ? value[0]?.toString() : value.toString();
+}
+/**
+* Builds a span link to the producer span carried in the message headers, mirroring the upstream
+* behavior of linking each batch-processed message to its originating producer span.
+*/
+function getLinksFromHeaders(headers) {
+	const bugtrackTrace = getHeaderAsString(headers, "bugtrack-trace");
+	if (!bugtrackTrace) return;
+	const { traceId, parentSpanId, sampled } = propagationContextFromHeaders(bugtrackTrace, getHeaderAsString(headers, "baggage"));
+	if (!parentSpanId) return;
+	return [{ context: {
+		traceId,
+		spanId: parentSpanId,
+		isRemote: true,
+		traceFlags: sampled ? TRACE_FLAG_SAMPLED : TRACE_FLAG_NONE
+	} }];
+}
+/**
+* The Kafka message key is producer-supplied payload data, so `dataCollection.queues` gates it.
+* Everything else on the span (topic, partition, offset) is structural metadata and stays.
+*/
+function collectMessageKey(key, client = getClient()) {
+	if (!key || client?.getDataCollectionOptions().queues === false) return;
+	return String(key);
+}
+/** Starts an inactive consumer (process/receive) span carrying the kafkajs messaging attributes. */
+function startConsumerSpan(options) {
+	return startInactiveSpan(getConsumerSpanOptions(options));
+}
+/** Builds the options of a consumer (process/receive) span carrying the kafkajs messaging attributes. */
+function getConsumerSpanOptions({ topic, message, operationType, links, attributes }) {
+	const operationName = operationType === "receive" ? "poll" : operationType;
+	const isBatchReceive = operationType === MESSAGING_OPERATION_TYPE_VALUE_RECEIVE;
+	const client = getClient();
+	return {
+		name: client && hasSpanStreamingEnabled(client) ? `${operationType} ${topic}` : `${operationName} ${topic}`,
+		links,
+		attributes: {
+			[BUGTRACK_OP]: isBatchReceive ? QUEUE_RECEIVE : QUEUE_PROCESS,
+			[BUGTRACK_KIND]: isBatchReceive ? "client" : "consumer",
+			...attributes,
+			[MESSAGING_SYSTEM]: MESSAGING_SYSTEM_VALUE_KAFKA,
+			[MESSAGING_DESTINATION_NAME]: topic,
+			[MESSAGING_OPERATION_TYPE]: operationType,
+			[MESSAGING_OPERATION_NAME]: operationName,
+			[ATTR_MESSAGING_KAFKA_MESSAGE_KEY]: collectMessageKey(message?.key, client),
+			[ATTR_MESSAGING_KAFKA_MESSAGE_TOMBSTONE]: message?.key && message.value === null ? true : void 0,
+			[ATTR_MESSAGING_KAFKA_OFFSET]: message?.offset,
+			...message ? { [BUGTRACK_ORIGIN]: CONSUMER_ORIGIN } : {}
+		}
+	};
+}
+/** Starts an inactive producer span and propagates its trace into the message headers. */
+function startProducerSpan(topic, message) {
+	const span = startInactiveSpan({
+		name: `send ${topic}`,
+		attributes: {
+			[BUGTRACK_OP]: QUEUE_PUBLISH,
+			[BUGTRACK_KIND]: "producer",
+			[MESSAGING_SYSTEM]: MESSAGING_SYSTEM_VALUE_KAFKA,
+			[MESSAGING_DESTINATION_NAME]: topic,
+			[ATTR_MESSAGING_KAFKA_MESSAGE_KEY]: collectMessageKey(message.key),
+			[ATTR_MESSAGING_KAFKA_MESSAGE_TOMBSTONE]: message.key && message.value === null ? true : void 0,
+			[ATTR_MESSAGING_DESTINATION_PARTITION_ID]: message.partition !== void 0 ? String(message.partition) : void 0,
+			[MESSAGING_OPERATION_NAME]: "send",
+			[MESSAGING_OPERATION_TYPE]: MESSAGING_OPERATION_TYPE_VALUE_SEND,
+			[BUGTRACK_ORIGIN]: PRODUCER_ORIGIN
+		}
+	});
+	message.headers = message.headers ?? {};
+	const traceData = getTraceData({ span });
+	if (traceData["bugtrack-trace"]) message.headers["bugtrack-trace"] = traceData["bugtrack-trace"];
+	if (traceData.baggage) message.headers["baggage"] = traceData.baggage;
+	return span;
+}
+/**
+* Marks all `spans` with the error status and `error.type` derived from a settle-time `reason`,
+* WITHOUT ending them. Mirrors the vendored `endSpansOnPromise` catch block. The producer path (which
+* receives discrete `error`/`asyncEnd` channel events) applies the error on `error` and ends on
+* `asyncEnd`; the consumer path folds this into `endSpansOnPromise`.
+*/
+function applyErrorToSpans(spans, reason) {
+	let errorMessage;
+	let errorType = ERROR_TYPE_VALUE_OTHER;
+	if (typeof reason === "string" || reason === void 0) errorMessage = reason;
+	else if (isObjectLike(reason) && Object.prototype.hasOwnProperty.call(reason, "message")) {
+		errorMessage = reason.message;
+		errorType = reason.constructor.name;
+	}
+	spans.forEach((span) => {
+		span.setAttribute(ERROR_TYPE, errorType);
+		span.setStatus({
+			code: SPAN_STATUS_ERROR,
+			message: errorMessage
+		});
+	});
+}
+/**
+* Resolves once `promise` settles, applying the error status to all `spans` on failure and ending
+* them regardless. Used by the consumer path, which invokes the user callback directly (and so holds a
+* real promise). Verbatim from the vendored `endSpansOnPromise`.
+*/
+function endSpansOnPromise(spans, promise) {
+	return Promise.resolve(promise).catch((reason) => {
+		applyErrorToSpans(spans, reason);
+		throw reason;
+	}).finally(() => {
+		spans.forEach((span) => span.end());
+	});
+}
+// src/integrations/kafkajs/consumer.ts
+const consumerCallbackWrapped = Symbol("bugtrack-kafkajs-consumer-callback-wrapped");
+/** Whether `fn` is a callback this module already wrapped, so callers skip re-wrapping it. */
+function isWrappedConsumerCallback(fn) {
+	return typeof fn === "function" && fn[consumerCallbackWrapped] === true;
+}
+/** Wraps `eachMessage` so each processed message becomes a consumer span parented to the message's producer. */
+function wrapEachMessage(original) {
+	const wrapped = function eachMessage(payload) {
+		const bugtrackTrace = getHeaderAsString(payload.message.headers, "bugtrack-trace");
+		const baggage = getHeaderAsString(payload.message.headers, "baggage");
+		return continueTrace({
+			bugtrackTrace,
+			baggage
+		}, () => startSpan$1(getConsumerSpanOptions({
+			topic: payload.topic,
+			message: payload.message,
+			operationType: MESSAGING_OPERATION_TYPE_VALUE_PROCESS,
+			attributes: { [ATTR_MESSAGING_DESTINATION_PARTITION_ID]: String(payload.partition) }
+		}), (span) => Promise.resolve(original.call(this, payload)).catch((reason) => {
+			applyErrorToSpans([span], reason);
+			throw reason;
+		})));
+	};
+	wrapped[consumerCallbackWrapped] = true;
+	return wrapped;
+}
+/** Wraps `eachBatch` so the batch pull becomes a fresh-root receiving span with a process span per message. */
+function wrapEachBatch(original) {
+	const wrapped = function eachBatch(payload) {
+		const receivingSpan = startNewTrace(() => startConsumerSpan({
+			topic: payload.batch.topic,
+			message: void 0,
+			operationType: MESSAGING_OPERATION_TYPE_VALUE_RECEIVE,
+			attributes: {
+				[MESSAGING_BATCH_MESSAGE_COUNT]: payload.batch.messages.length,
+				[ATTR_MESSAGING_DESTINATION_PARTITION_ID]: String(payload.batch.partition)
+			}
+		}));
+		return withActiveSpan(receivingSpan, () => {
+			const spans = [receivingSpan];
+			payload.batch.messages.forEach((message) => {
+				spans.push(startConsumerSpan({
+					topic: payload.batch.topic,
+					message,
+					operationType: MESSAGING_OPERATION_TYPE_VALUE_PROCESS,
+					links: getLinksFromHeaders(message.headers),
+					attributes: { [ATTR_MESSAGING_DESTINATION_PARTITION_ID]: String(payload.batch.partition) }
+				}));
+			});
+			return endSpansOnPromise(spans, original.call(this, payload));
+		});
+	};
+	wrapped[consumerCallbackWrapped] = true;
+	return wrapped;
+}
+// src/integrations/kafkajs/index.ts
+const INTEGRATION_NAME$19 = "Kafka";
+function subscribeToProducer() {
+	tracingChannel(CHANNELS.KAFKAJS_SEND_BATCH).subscribe({
+		start(ctx) {
+			const spans = [];
+			(ctx.arguments[0]?.topicMessages ?? []).forEach((topicMessage) => {
+				topicMessage.messages.forEach((message) => {
+					spans.push(startProducerSpan(topicMessage.topic, message));
+				});
+			});
+			ctx._bugtrackSpans = spans;
+		},
+		error(ctx) {
+			if (ctx._bugtrackSpans) applyErrorToSpans(ctx._bugtrackSpans, ctx.error);
+		},
+		asyncEnd(ctx) {
+			ctx._bugtrackSpans?.forEach((span) => span.end());
+		}
+	});
+}
+function subscribeToConsumer() {
+	tracingChannel(CHANNELS.KAFKAJS_CONSUMER_RUN).subscribe({ start(ctx) {
+		const config = ctx.arguments[0];
+		if (!config || typeof config !== "object") return;
+		if (typeof config.eachMessage === "function" && !isWrappedConsumerCallback(config.eachMessage)) config.eachMessage = wrapEachMessage(config.eachMessage);
+		if (typeof config.eachBatch === "function" && !isWrappedConsumerCallback(config.eachBatch)) config.eachBatch = wrapEachBatch(config.eachBatch);
+	} });
+}
+const _kafkaIntegration = (() => {
+	return {
+		name: INTEGRATION_NAME$19,
+		setup(client) {
+			invokeOrchestrionInstrumentation(client, kafkajsModuleNames, instrumentKafkajs, [], { requiresTracingChannelBinding: false });
+		}
+	};
+});
+function instrumentKafkajs() {
+	subscribeToProducer();
+	subscribeToConsumer();
+}
+/**
+* Adds tracing for messages produced and consumed with KafkaJS (`kafkajs` >=2 <3). Sends inside a Kafka transaction are
+* traced, but the transaction itself isn't. Requires the BugTrack runtime hook (`--import`) or a BugTrack bundler plugin.
+*/
+const kafkaIntegration = /* @__PURE__ */ defineIntegration(_kafkaIntegration);
+// src/integrations/knex.ts
+const INTEGRATION_NAME$18 = "Knex";
+const ORIGIN$15 = "auto.db.knex";
+const MAX_QUERY_LENGTH = 1021;
+const ATTR_DB_SQL_TABLE$1 = "db.sql.table";
+const DB_SYSTEM_SQLITE = "sqlite";
+const DB_SYSTEM_POSTGRESQL$2 = "postgresql";
+const parentSpanSymbol = Symbol("bugtrack.orchestrion.knex.parent-span");
+const _knexIntegration = (() => {
+	return {
+		name: INTEGRATION_NAME$18,
+		setupOnce() {
+			if (!tracingChannel) return;
+			DEBUG_BUILD && debug.log(`[instrumentation:knex] subscribing to channel "${CHANNELS.KNEX_QUERY}"`);
+			subscribeBuilder(CHANNELS.KNEX_QUERY_BUILDER);
+			subscribeBuilder(CHANNELS.KNEX_SCHEMA_BUILDER);
+			subscribeBuilder(CHANNELS.KNEX_RAW);
+			subscribeQuery$1();
+		}
+	};
+});
+/**
+* Bookkeeping only: stash the span active at builder-creation time onto the returned builder. It is
+* read back as the parent when the query runs (see `subscribeQuery`), because the query often executes
+* in a different async context. A `Client` builder method is synchronous, so its `result` (the builder)
+* is available on the channel's `end`.
+*/
+function subscribeBuilder(channelName) {
+	tracingChannel(channelName).end.subscribe((message) => {
+		const builder = message.result;
+		if (!builder || typeof builder !== "object" || parentSpanSymbol in builder) return;
+		const activeSpan = getActiveSpan();
+		if (!activeSpan) return;
+		Object.defineProperty(builder, parentSpanSymbol, { value: activeSpan });
+	});
+}
+function subscribeQuery$1() {
+	bindTracingChannelToSpan(tracingChannel(CHANNELS.KNEX_QUERY), (data) => {
+		const runner = data.self;
+		const builder = runner?.builder;
+		const parentSpan = builder?.[parentSpanSymbol] ?? getActiveSpan();
+		if (!parentSpan) return;
+		const query = data.arguments[0];
+		const client = runner?.client;
+		const connection = client?.config?.connection;
+		const connectionString = connection?.connectionString;
+		const table = extractTableName(builder);
+		const operation = query?.method;
+		const dbNameSpace = connection?.filename || connection?.database || extractDatabaseFromConnectionString(connectionString);
+		const dbSystem = mapSystem(client?.driverName);
+		const dialect = toSqlDialect(client?.driverName);
+		const attributes = {
+			[BUGTRACK_OP]: DB,
+			[BUGTRACK_KIND]: "client",
+			[BUGTRACK_ORIGIN]: ORIGIN$15,
+			...getSqlQueryAttributes(query?.sql ? truncate(query.sql, MAX_QUERY_LENGTH) : void 0, dialect),
+			"knex.version": data.moduleVersion,
+			[DB_SYSTEM_NAME]: dbSystem,
+			[ATTR_DB_SQL_TABLE$1]: table,
+			[DB_OPERATION_NAME]: operation,
+			[DB_USER]: connection?.user,
+			[DB_NAMESPACE]: dbNameSpace,
+			[SERVER_ADDRESS]: connection?.host ?? extractHostFromConnectionString(connectionString),
+			[SERVER_PORT]: connection?.port ?? extractPortFromConnectionString(connectionString),
+			[NETWORK_TRANSPORT]: connection?.filename === ":memory:" ? "inproc" : void 0
+		};
+		return startInactiveSpan({
+			name: getSqlSpanName(attributes, "knex.query"),
+			parentSpan,
+			attributes
+		});
+	}, { beforeSpanEnd(span, data) {
+		if ("error" in data) {
+			const message = cleanErrorMessage(data);
+			if (message !== void 0) span.setStatus({
+				code: SPAN_STATUS_ERROR,
+				message
+			});
+			return;
+		}
+		const method = data.arguments[0]?.method;
+		if ((method === "select" || method === "pluck") && Array.isArray(data.result)) span.setAttribute(DB_RESPONSE_RETURNED_ROWS, data.result.length);
+	} });
+}
+function cleanErrorMessage(data) {
+	const error = data.error;
+	if (!error || typeof error !== "object" || typeof error.message !== "string") return;
+	const rawMessage = error.message;
+	const query = data.arguments[0];
+	if (!query?.sql) return rawMessage;
+	try {
+		const fullQuery = getFormatter(data.self)(query.sql, query.bindings || []);
+		return rawMessage.replace(`${fullQuery} - `, "");
+	} catch {
+		return rawMessage;
+	}
+}
+function getFormatter(runner) {
+	if (runner) {
+		const client = runner.client;
+		if (client) {
+			if (client._formatQuery) return client._formatQuery.bind(client);
+			else if (client.SqlString) return client.SqlString.format.bind(client.SqlString);
+		}
+		if (runner.builder?.toString) return runner.builder.toString.bind(runner.builder);
+	}
+	return () => "<noop formatter>";
+}
+function mapSystem(driverName) {
+	if (driverName === "sqlite3") return DB_SYSTEM_SQLITE;
+	if (driverName === "pg") return DB_SYSTEM_POSTGRESQL$2;
+	return driverName;
+}
+function extractTableName(builder) {
+	const table = builder?._single?.table;
+	if (table && typeof table === "object") return extractTableName(table);
+	return typeof table === "string" ? table : void 0;
+}
+function extractDatabaseFromConnectionString(connectionString) {
+	if (!connectionString) return;
+	try {
+		return new URL(connectionString).pathname?.replace(/^\//, "") || void 0;
+	} catch {
+		return;
+	}
+}
+function extractHostFromConnectionString(connectionString) {
+	if (!connectionString) return;
+	try {
+		return new URL(connectionString).hostname || void 0;
+	} catch {
+		return;
+	}
+}
+function extractPortFromConnectionString(connectionString) {
+	if (!connectionString) return;
+	try {
+		const port = new URL(connectionString).port;
+		return port ? parseInt(port, 10) : void 0;
+	} catch {
+		return;
+	}
+}
+/**
+* Adds tracing for queries run with Knex (`knex` >=0.10.0 <4). Requires the BugTrack runtime hook (`--import`) or a
+* BugTrack bundler plugin.
+*/
+const knexIntegration = /* @__PURE__ */ defineIntegration(_knexIntegration);
+// src/integrations/openai-compatible.ts
+/**
+* Builds a diagnostics-channel integration for an OpenAI-compatible provider SDK. It subscribes to the
+* `orchestrion:<module>:{chat,embeddings}` channels injected into the SDK's `create` methods, so it
+* requires the BugTrack runtime hook or bundler plugin. Everything below the channel — request/response
+* attributes and streaming — is shared with the openai integration; only the provider name and origin
+* differ.
+*/
+function createOpenAiCompatibleIntegration(provider) {
+	const instrumentedChannels = [{
+		channel: provider.channels.chat,
+		operation: "chat"
+	}, {
+		channel: provider.channels.embeddings,
+		operation: "embeddings"
+	}];
+	function instrument(options) {
+		for (const { channel, operation } of instrumentedChannels) bindTracingChannelToSpan(tracingChannel(channel), (data) => createGenAiSpan$2(data, operation, provider, options), {
+			beforeSpanEnd: (span, data) => {
+				if ("error" in data) markCancelledIfAborted(span, getRequestSignal(data.arguments?.[1]));
+				addResponseAttributes$3(span, data.result, !!data._bugtrackRecordOutputs);
+				data._bugtrackOnSpanEnd?.("error" in data ? { error: data.error } : { response: data.result });
+			},
+			deferSpanEnd: ({ span, data, end }) => wrapApiPromiseResponse(data.result, (response) => {
+				data.result = response;
+				if (!wrapStreamResult$1(span, data)) end();
+			}, end) || wrapStreamResult$1(span, data)
+		});
+	}
+	return ((options = {}) => {
+		return {
+			name: provider.integrationName,
+			setup(client) {
+				invokeOrchestrionInstrumentation(client, provider.moduleNames, instrument, [options]);
+			}
+		};
+	});
+}
+/**
+* Build the span for an instrumented `create` call.
+* Returning `undefined` opts the payload out so no span is opened.
+*/
+function createGenAiSpan$2(data, operation, provider, options) {
+	if (_INTERNAL_shouldSkipAiProviderWrapping(provider.integrationName)) return;
+	const args = data.arguments ?? [];
+	const params = args[0];
+	const call = {
+		operation,
+		request: params
+	};
+	const { recordInputs, recordOutputs } = resolveGenAiCallRecording(options, call);
+	data._bugtrackRecordOutputs = recordOutputs;
+	const attributes = extractRequestAttributes$3(args, operation, recordInputs);
+	attributes[GEN_AI_PROVIDER_NAME] = provider.providerName;
+	attributes[BUGTRACK_ORIGIN] = provider.origin;
+	const model = params?.model || "unknown";
+	const client = getClient();
+	const span = startInactiveSpan({
+		name: model !== "unknown" || !(client && hasSpanStreamingEnabled(client)) ? `${operation} ${model}` : operation,
+		op: getGenAiSpanOp(operation),
+		attributes
+	});
+	if (recordInputs && params) addRequestAttributes(span, params, operation);
+	runGenAiSpanStart(options, span, call);
+	data._bugtrackOnSpanEnd = (result) => runGenAiSpanEnd(options, span, call, result);
+	return span;
+}
+function isAsyncIterable$1(value) {
+	return !!value && typeof value[Symbol.asyncIterator] === "function";
+}
+/**
+* For a streaming `create({ stream: true })` the result is a `Stream` the caller consumes later. We can't
+* swap what `create` returns, but the `Stream` in `data.result` is the same instance the caller holds and
+* we observe it before the caller iterates — so we patch its async iterator in place to run through
+* `instrumentStream`, which accumulates the streamed attributes and ends the span when iteration finishes.
+* Only a streaming call resolves to an async-iterable, so that check alone distinguishes it. Returns `true`
+* to hand span-ending ownership to `instrumentStream`; `false` for non-streaming/errored results, which end
+* via the normal `beforeSpanEnd` path.
+*/
+function wrapStreamResult$1(span, data) {
+	const result = data.result;
+	if (!isAsyncIterable$1(result)) return false;
+	const iterate = result[Symbol.asyncIterator].bind(result);
+	const instrumented = instrumentStream$2({ [Symbol.asyncIterator]: iterate }, span, !!data._bugtrackRecordOutputs, getRequestSignal(data.arguments?.[1]), data._bugtrackOnSpanEnd);
+	result[Symbol.asyncIterator] = () => instrumented;
+	return true;
+}
+// src/integrations/groq.ts
+const GROQ_INTEGRATION_NAME = "Groq";
+/**
+* Adds tracing for chat completions and embeddings made with the Groq SDK (`groq-sdk` >=0.3.0 <2). Requires the BugTrack
+* runtime hook (`--import`) or a BugTrack bundler plugin.
+*/
+const groqIntegration = /* @__PURE__ */ (() => defineIntegration(/* @__PURE__ */ createOpenAiCompatibleIntegration({
+	integrationName: GROQ_INTEGRATION_NAME,
+	providerName: "groq",
+	origin: "auto.ai.groq",
+	moduleNames: groqModuleNames,
+	channels: {
+		chat: CHANNELS.GROQ_CHAT,
+		embeddings: CHANNELS.GROQ_EMBEDDINGS
+	}
+})))();
+// src/integrations/langchain.ts
+const INTEGRATION_NAME$17 = LANGCHAIN_INTEGRATION_NAME;
+const SKIPPED_PROVIDERS = [
+	OPENAI_INTEGRATION_NAME,
+	ANTHROPIC_AI_INTEGRATION_NAME,
+	GOOGLE_GENAI_INTEGRATION_NAME,
+	MISTRAL_INTEGRATION_NAME,
+	GROQ_INTEGRATION_NAME
+];
+function markProvidersSkipped() {
+	_INTERNAL_skipAiProviderWrapping(SKIPPED_PROVIDERS);
+}
+const _langChainIntegration = ((options = {}) => {
+	return {
+		name: INTEGRATION_NAME$17,
+		setup(client) {
+			invokeOrchestrionInstrumentation(client, langchainModuleNames, instrumentChatModels, [options], { requiresTracingChannelBinding: false });
+			invokeOrchestrionInstrumentation(client, langchainModuleNames, instrumentEmbeddings, [options]);
+		}
+	};
+});
+function instrumentChatModels(options) {
+	const bugtrackHandler = createLangChainCallbackHandler(options);
+	const injectHandler = (message) => {
+		const args = message.arguments;
+		if (!Array.isArray(args)) return;
+		let callOptions = args[1];
+		if (!callOptions || typeof callOptions !== "object" || Array.isArray(callOptions)) {
+			callOptions = {};
+			args[1] = callOptions;
+		}
+		callOptions.callbacks = _INTERNAL_mergeLangChainCallbackHandler(callOptions.callbacks ?? getInheritedLangChainCallbacks(), bugtrackHandler);
+		const conversationIdMetadata = getConversationIdMetadataFromConfig(callOptions);
+		if (Object.keys(conversationIdMetadata).length) callOptions.metadata = {
+			...conversationIdMetadata,
+			...callOptions.metadata
+		};
+	};
+	for (const channelName of [CHANNELS.LANGCHAIN_CHAT_MODEL_INVOKE, CHANNELS.LANGCHAIN_CHAT_MODEL_STREAM]) tracingChannel(channelName).start.subscribe((message) => {
+		markProvidersSkipped();
+		injectHandler(message);
+	});
+	tracingChannel(CHANNELS.LANGCHAIN_TYPESAFE_CLASSIFIER_INVOKE).start.subscribe((message) => {
+		injectHandler(message);
+		const { self, arguments: args } = message;
+		recordTypeSafeClassifierState(self, args?.[0]);
+	});
+}
+function instrumentEmbeddings(options) {
+	for (const channelName of langchainEmbeddingsChannels) bindTracingChannelToSpan(tracingChannel(channelName), (data) => createEmbeddingsSpan(data, options), { beforeSpanEnd: (_span, data) => data._bugtrackOnSpanEnd?.("error" in data ? { error: data.error } : { response: data.result }) });
+}
+function createEmbeddingsSpan(data, options) {
+	markProvidersSkipped();
+	const call = {
+		operation: "embeddings",
+		input: (data.arguments ?? [])[0]
+	};
+	const span = startInactiveSpan(_INTERNAL_getLangChainEmbeddingsSpanOptions(data.self, call, options));
+	runGenAiSpanStart(options, span, call);
+	data._bugtrackOnSpanEnd = (result) => runGenAiSpanEnd(options, span, call, result);
+	return span;
+}
+/**
+* Adds tracing for LangChain (`@langchain/core` >=0.1.0 <2) chat models, chains and tools, and for embeddings.
+* Requires the BugTrack runtime hook (`--import`) or a BugTrack bundler plugin.
+*/
+const langChainIntegration = /* @__PURE__ */ defineIntegration(_langChainIntegration);
+// src/integrations/langgraph.ts
+const INTEGRATION_NAME$16 = LANGGRAPH_INTEGRATION_NAME;
+let insideCreateReactAgent = false;
+const _langGraphIntegration = ((options = {}) => {
+	return {
+		name: INTEGRATION_NAME$16,
+		setup(client) {
+			invokeOrchestrionInstrumentation(client, langgraphModuleNames, instrumentLanggraph, [options], { requiresTracingChannelBinding: false });
+		}
+	};
+});
+function instrumentLanggraph(options) {
+	const bugtrackHandler = createLangChainCallbackHandler(getBooleanRecordingOptions(options));
+	tracingChannel(CHANNELS.LANGGRAPH_STATE_GRAPH_COMPILE).end.subscribe((message) => {
+		if (insideCreateReactAgent || isInsideManualLangGraphInstrumentation()) return;
+		const { arguments: args, result } = message;
+		instrumentCompiledGraph(result, getFirstArgObject(args) ?? {}, options, null, bugtrackHandler);
+	});
+	const reactAgentChannel = tracingChannel(CHANNELS.LANGGRAPH_CREATE_REACT_AGENT);
+	reactAgentChannel.start.subscribe((message) => {
+		insideCreateReactAgent = true;
+		try {
+			const { arguments: args } = message;
+			const params = getFirstArgObject(args);
+			if (params && Array.isArray(params.tools) && params.tools.length > 0) wrapToolsWithSpans(params.tools, options, extractAgentNameFromParams(args) ?? void 0);
+		} catch (error) {
+			DEBUG_BUILD && debug.error("[instrumentation:langgraph] failed to wrap createReactAgent tools", error);
+		}
+	});
+	reactAgentChannel.end.subscribe((message) => {
+		insideCreateReactAgent = false;
+		if (isInsideManualLangGraphInstrumentation()) return;
+		const { arguments: args, result } = message;
+		const agentName = extractAgentNameFromParams(args) ?? void 0;
+		instrumentCompiledGraph(result, agentName ? { name: agentName } : {}, options, extractLLMFromParams(args), bugtrackHandler);
+	});
+	reactAgentChannel.error.subscribe(() => {
+		insideCreateReactAgent = false;
+	});
+}
+function getFirstArgObject(args) {
+	const first = (args ?? [])[0];
+	return isObjectLike(first) ? first : void 0;
+}
+/**
+* Adds tracing for LangGraph (`@langchain/langgraph` <2) graphs and agents. Requires the BugTrack runtime hook
+* (`--import`) or a BugTrack bundler plugin.
+*/
+const langGraphIntegration = /* @__PURE__ */ defineIntegration(_langGraphIntegration);
+// src/integrations/flue.ts
+/**
+* The `instrument` we last registered against, so a second `setup()` in the same isolate is a
+* no-op. Cloudflare runs `init()` per request, and with `cacheClient: false` that reaches here
+* every time: in production Flue throws on the repeat, and under `vite dev` it disposes our
+* previous registration instead — ending the turn and tool spans of every in-flight request.
+*
+* Keyed on the binding rather than a bare boolean so a fresh `@flue/runtime` instance (a new
+* isolate reusing this module, a test swapping the marker) still registers.
+*/
+let registeredBinding;
+/**
+* Register the instrumentation with Flue on the user's behalf, when the runtime binding is available.
+*
+* Flue is registered rather than patched, so this needs `@flue/runtime`'s own `instrument()`. In a
+* bundled worker, `@bugtrack/cloudflare/vite` has the package publish it on the global marker.
+* Elsewhere this no-ops and users call `instrument(BugTrack.createFlueInstrumentation())` themselves.
+*/
+const _flueIntegration = ((options = {}) => {
+	return {
+		name: FLUE_INTEGRATION_NAME,
+		setup() {
+			const instrument = (GLOBAL_OBJ.__BUGTRACK_ORCHESTRION__?.providedModules?.[FLUE_MODULE_NAME])?.instrument;
+			if (typeof instrument !== "function") {
+				DEBUG_BUILD && debug.log("[Flue] no provided `@flue/runtime` binding; skipping auto-registration");
+				return;
+			}
+			if (instrument === registeredBinding) {
+				DEBUG_BUILD && debug.log("[Flue] already registered in this isolate; skipping auto-registration");
+				return;
+			}
+			try {
+				instrument(createFlueInstrumentation(options));
+				registeredBinding = instrument;
+			} catch (error) {
+				if (error?.name === "InstrumentationAlreadyInstalledError") {
+					registeredBinding = instrument;
+					DEBUG_BUILD && debug.log("[Flue] already instrumented by the app; skipping auto-registration");
+				} else debug.warn("[Flue] auto-registration failed; Flue spans will not be recorded:", error);
+			}
+		}
+	};
+});
+/**
+* Adds tracing for the turns and tool calls of Flue agents (`@flue/runtime` >=2 <3) in Cloudflare Workers built with
+* `@bugtrack/cloudflare/vite`.
+*
+* Everywhere else this integration does nothing. Instead, call `instrument(BugTrack.createFlueInstrumentation())`, using
+* `instrument` from `@flue/runtime`.
+*/
+const flueIntegration = /* @__PURE__ */ defineIntegration(_flueIntegration);
+// src/ai/pi-ai/usage.ts
+/**
+* Set the token and cost attributes of a pi-ai response. The conventions count cached tokens in
+* `gen_ai.usage.input_tokens` and their cost in `gen_ai.cost.input_tokens`, so both are summed here.
+*
+* `unbilled` is true for a response the provider may not have billed: a failed request, or one the
+* provider parked to answer later. Its counters are all 0, which would read as a real zero-cost
+* call, so nothing is set for it unless it reports tokens.
+*/
+function setPiAiUsageAttributes(span, usage, unbilled) {
+	if (!usage || unbilled && !usage.totalTokens) return;
+	const attributes = {};
+	const set = (key, value) => {
+		if (typeof value === "number") attributes[key] = value;
+	};
+	set(GEN_AI_USAGE_INPUT_TOKENS, sum$1(usage.input, usage.cacheRead, usage.cacheWrite));
+	set(GEN_AI_USAGE_OUTPUT_TOKENS, usage.output);
+	set(GEN_AI_USAGE_TOTAL_TOKENS, usage.totalTokens);
+	set(GEN_AI_USAGE_CACHE_READ_INPUT_TOKENS, usage.cacheRead);
+	set(GEN_AI_USAGE_CACHE_CREATION_INPUT_TOKENS, usage.cacheWrite);
+	set(GEN_AI_USAGE_REASONING_OUTPUT_TOKENS, usage.reasoning);
+	set(GEN_AI_COST_INPUT_TOKENS, sum$1(usage.cost?.input, usage.cost?.cacheRead, usage.cost?.cacheWrite));
+	set(GEN_AI_COST_OUTPUT_TOKENS, usage.cost?.output);
+	set(GEN_AI_COST_TOTAL_TOKENS, usage.cost?.total);
+	set(GEN_AI_COST_CACHE_READ_INPUT_TOKENS, usage.cost?.cacheRead);
+	set(GEN_AI_COST_CACHE_CREATION_INPUT_TOKENS, usage.cost?.cacheWrite);
+	span.setAttributes(attributes);
+}
+function sum$1(...values) {
+	const numbers = values.filter((value) => typeof value === "number");
+	return numbers.length ? numbers.reduce((total, value) => total + value, 0) : void 0;
+}
+// src/ai/pi-ai/chat.ts
+/** The span options of the `gen_ai.chat` span of a pi-ai request. */
+function getPiAiChatSpanOptions(request) {
+	const { model, context, callOptions, streaming, recordInputs } = request;
+	const conversationId = getCurrentScope().getScopeData().conversationId ?? getIsolationScope().getScopeData().conversationId;
+	return {
+		name: model.id ? `chat ${model.id}` : "chat",
+		op: GEN_AI_CHAT,
+		attributes: {
+			[BUGTRACK_ORIGIN]: PI_AI_ORIGIN,
+			[GEN_AI_OPERATION_NAME]: "chat",
+			[GEN_AI_PROVIDER_NAME]: model.provider,
+			[GEN_AI_REQUEST_MODEL]: model.id,
+			[GEN_AI_CONVERSATION_ID]: conversationId,
+			[GEN_AI_RESPONSE_STREAMING]: streaming || void 0,
+			[GEN_AI_REQUEST_TEMPERATURE]: callOptions?.temperature,
+			[GEN_AI_REQUEST_MAX_TOKENS]: callOptions?.maxTokens,
+			[GEN_AI_REQUEST_REASONING_LEVEL]: callOptions?.reasoning,
+			...getServerAttributes(model),
+			...recordInputs && context ? getRequestContentAttributes(context) : {}
+		}
+	};
+}
+/**
+* Record the settled message of a pi-ai request on its span. pi-ai never rejects a request: a
+* provider failure or an abort settles as a message with `stopReason` `error` or `aborted`.
+*/
+function setPiAiResponseAttributes(span, message, recordOutputs) {
+	const { responseModel, model, responseId, stopReason, usage } = message;
+	const finishReason = piAiFinishReason(stopReason);
+	const output = recordOutputs ? piAiAssistantMessageToGenAiMessage(message) : void 0;
+	span.setAttributes({
+		[GEN_AI_RESPONSE_MODEL]: responseModel ?? model,
+		[GEN_AI_RESPONSE_ID]: responseId,
+		[GEN_AI_RESPONSE_FINISH_REASONS]: finishReason ? stringify([finishReason]) : void 0,
+		[GEN_AI_OUTPUT_MESSAGES]: output ? stringify([output], String) : void 0
+	});
+	const failed = stopReason === "error";
+	setPiAiUsageAttributes(span, usage, failed || stopReason === "deferred");
+	if (failed) span.setStatus({
+		code: SPAN_STATUS_ERROR,
+		message: "internal_error"
+	});
+	else if (stopReason === "aborted") span.setStatus({
+		code: SPAN_STATUS_ERROR,
+		message: "cancelled"
+	});
+}
+function getServerAttributes(model) {
+	const url = model.baseUrl ? parseStringToURLObject(model.baseUrl) : void 0;
+	if (!url || isURLObjectRelative(url) || !url.hostname) return {};
+	return {
+		[SERVER_ADDRESS]: url.hostname,
+		[SERVER_PORT]: url.port ? Number(url.port) : void 0
+	};
+}
+function getRequestContentAttributes(context) {
+	const messages = piAiMessagesToGenAiMessages(context.messages);
+	const tools = piAiToolDefinitions(context);
+	return {
+		[GEN_AI_SYSTEM_INSTRUCTIONS]: piAiSystemInstructions(context),
+		[GEN_AI_INPUT_MESSAGES]: messages.length ? stringify(messages) : void 0,
+		[GEN_AI_TOOL_DEFINITIONS]: tools.length ? stringify(tools) : void 0
+	};
+}
+/**
+* Whether an event carries new model output. `start`, empty `*_start`, `*_end` and `done` events do not.
+*/
+function hasOutput$1(event) {
+	const { type, delta } = event ?? {};
+	if (type === "text_delta" || type === "thinking_delta" || type === "toolcall_delta") return !!delta;
+	return type === "toolcall_start";
+}
+/**
+* Records `gen_ai.response.time_to_first_chunk` for a streamed request. The stream has one consumer,
+* so instead of reading it, this wraps `push`, which the provider calls for each event as it decodes
+* it. The wrapper is removed after the first chunk.
+*/
+function observePiAiFirstChunk(span, events) {
+	const push = events?.push;
+	if (!events || typeof push !== "function") return;
+	events.push = function(event) {
+		if (hasOutput$1(event)) {
+			recordTimeToFirstChunk(span);
+			events.push = push;
+		}
+		return push.call(this, event);
+	};
+}
+// src/integrations/pi-ai.ts
+const _piAiIntegration = ((options = {}) => {
+	return {
+		name: PI_AI_INTEGRATION_NAME,
+		setup(client) {
+			invokeOrchestrionInstrumentation(client, piAiModuleNames, instrumentPiAi, [options]);
+		}
+	};
+});
+function instrumentPiAi(options) {
+	const streamChannel = tracingChannel(CHANNELS.PI_AI_STREAM);
+	const completeChannel = tracingChannel(CHANNELS.PI_AI_COMPLETE);
+	const startSpan = (data, streaming) => {
+		if (isInsidePiAiSpan()) return;
+		const [model, context, callOptions] = data.arguments ?? [];
+		const call = {
+			model,
+			context,
+			options: callOptions
+		};
+		const driver = getPiAiDriver();
+		const { recordInputs, recordOutputs } = resolvePiAiRecordingOptions(options, call, driver);
+		data._bugtrackRecordOutputs = recordOutputs;
+		const span = startInactiveSpan(getPiAiChatSpanOptions({
+			model: model ?? {},
+			context,
+			callOptions,
+			streaming,
+			recordInputs
+		}));
+		runGenAiSpanStart(options, span, call);
+		driver?.onSpanStart(span);
+		data._bugtrackOnSpanEnd = (result) => {
+			runGenAiSpanEnd(options, span, call, result);
+			driver?.onSpanEnd(span, result);
+		};
+		return span;
+	};
+	const beforeSpanEnd = (span, data, message) => {
+		if ("error" in data) {
+			data._bugtrackOnSpanEnd?.({ error: data.error });
+			return;
+		}
+		if (message && typeof message === "object") setPiAiResponseAttributes(span, message, !!data._bugtrackRecordOutputs);
+		data._bugtrackOnSpanEnd?.({ response: message });
+	};
+	bindTracingChannelToSpan(streamChannel, (data) => startSpan(data, true), {
+		deferSpanEnd: ({ span, data, end }) => {
+			const events = data.result;
+			const settled = "error" in data || typeof events?.result !== "function" ? void 0 : events.result();
+			if (!isThenable$1(settled)) return false;
+			observePiAiFirstChunk(span, events);
+			settled.then((message) => {
+				data._bugtrackMessage = message;
+				end();
+			}, end);
+			return true;
+		},
+		beforeSpanEnd: (span, data) => beforeSpanEnd(span, data, data._bugtrackMessage)
+	});
+	bindTracingChannelToSpan(completeChannel, (data) => startSpan(data, false), { beforeSpanEnd: (span, data) => beforeSpanEnd(span, data, data.result) });
+}
+/**
+* Traces model requests sent with pi-ai (`@earendil-works/pi-ai` >=0.80.0 <2), whether through `createModels()`, the
+* standalone `stream` and `complete` functions, or an API module such as
+* `@earendil-works/pi-ai/api/anthropic-messages`. This includes the model calls of Flue and pi-durable agents. Requires
+* the BugTrack runtime hook (`--import`) or a BugTrack bundler plugin.
+*
+* @example
+* ```javascript
+* BugTrack.init({
+*   integrations: [BugTrack.piAiIntegration({ recordInputs: true, recordOutputs: true })],
+* });
+* ```
+*/
+const piAiIntegration = /* @__PURE__ */ defineIntegration(_piAiIntegration);
+// src/ai/pi-durable/constants.ts
+const PI_DURABLE_INTEGRATION_NAME = "PiDurable";
+const PI_DURABLE_ORIGIN = "auto.ai.pi_durable";
+/** Task kinds of the pi-durable built-in tasks. */
+const PI_TASK = {
+	GENERATION: "pi.generation",
+	TOOL: "pi.tool",
+	COMPACTION: "pi.compaction"
+};
+/** Kind of the built-in document that holds a conversation's provider session id. */
+const PI_PROVIDER_DOC_KIND = "pi.provider";
+/**
+* Cap on open run spans. A run span is removed when the run settles, but a run the process never
+* sees settle (a crash, or a settlement the scheduler writes outside a task phase) would otherwise
+* stay in the map for the lifetime of the process.
+*/
+const MAX_TRACKED_PI_RUNS = 1e3;
+// src/ai/pi-durable/telemetry.ts
+const SUBMIT_SPAN = "pi.durable.submit";
+const CONVERSATION_ID = "bugtrack-conversation-id";
+const SUBAGENT = "bugtrack-subagent";
+const INFERRED_CONVERSATION_ID = "inferredConversationId";
+const carriers = /* @__PURE__ */ new WeakMap();
+const propagation = {
+	inject: (context) => carriers.get(context),
+	extract: (carrier) => createSpan(carrier)
+};
+/**
+* A pi-telemetry adapter that records nothing. It only carries the BugTrack trace of the code that
+* submits an input, the conversation id the app set there, and whether the input is for a subagent, to
+* the task phases that run it: pi-durable stores what `inject()` returns with the submission and its
+* tasks, and gives it back to `extract()` when a phase starts, also after a restart.
+*/
+function createPiDurableTelemetry(isSubagent) {
+	return createSpan(void 0, isSubagent);
+}
+/** The trace that `context`, the context of a task phase, carries from the submission of its input. */
+function getTraceCarrier(context) {
+	const telemetry = context?.telemetry;
+	return telemetry ? carriers.get(telemetry) : void 0;
+}
+/** The id that the app set with `BugTrack.setConversationId()` in the code that submitted the input. */
+function getAppConversationId(carrier) {
+	return carrier?.[CONVERSATION_ID];
+}
+/** Whether the input was submitted to a conversation that a tool call created. */
+function isSubagentInput(carrier) {
+	return !!carrier?.[SUBAGENT];
+}
+/**
+* Set the conversation id of a phase on its current scope. An input that a tool submits there does not
+* take this id over: an id of the app is on the isolation scope, where the tool can also set another
+* one, and an id of pi-durable belongs to one conversation only.
+*/
+function setInferredConversationId(scope, conversationId) {
+	scope.setConversationId(conversationId);
+	scope.setSDKProcessingMetadata({ [INFERRED_CONVERSATION_ID]: conversationId });
+}
+function readAppConversationId(scope) {
+	const { conversationId, sdkProcessingMetadata } = scope.getScopeData();
+	return conversationId === sdkProcessingMetadata[INFERRED_CONVERSATION_ID] ? void 0 : conversationId;
+}
+function createSpan(carrier, isSubagent) {
+	const span = {
+		propagation,
+		startSpan: async (options, callback) => callback(createSpan(carrier ?? (options.name === SUBMIT_SPAN ? captureCarrier(!!isSubagent?.(options.attributes?.["conversation.id"])) : void 0))),
+		addLink: () => {},
+		addEvent: () => {},
+		setAttributes: () => {},
+		setStatus: () => {}
+	};
+	if (carrier) carriers.set(span, carrier);
+	return span;
+}
+function captureCarrier(isSubagent) {
+	const span = getActiveSpan();
+	const { "bugtrack-trace": bugtrackTrace, baggage } = span ? getTraceData({ span }) : {};
+	const conversationId = readAppConversationId(getCurrentScope()) ?? readAppConversationId(getIsolationScope());
+	return bugtrackTrace || conversationId || isSubagent ? {
+		...bugtrackTrace ? { "bugtrack-trace": bugtrackTrace } : {},
+		...bugtrackTrace && baggage ? { baggage } : {},
+		...conversationId ? { [CONVERSATION_ID]: conversationId } : {},
+		...isSubagent ? { [SUBAGENT]: "true" } : {}
+	} : void 0;
+}
+// src/ai/pi-durable/utils.ts
+/** Read a member with `this` bound to the original, so getters and methods that use `this` keep working. */
+function bound(target, property) {
+	const value = Reflect.get(target, property, target);
+	return typeof value === "function" ? value.bind(target) : value;
+}
+// src/ai/pi-durable/runs.ts
+const PROVIDER_DOC = { definition: {
+	kind: PI_PROVIDER_DOC_KIND,
+	version: 1,
+	scope: "conversation",
+	history: "latest",
+	fork: "initial"
+} };
+const CANCELLED_REASONS = /* @__PURE__ */ new Set(["aborted", "reset"]);
+function createRuns(agentName) {
+	return {
+		harnessId: uuid4(),
+		agentName,
+		active: /* @__PURE__ */ new Map(),
+		appConversationIds: new LRUMap(MAX_TRACKED_PI_RUNS),
+		owners: new LRUMap(MAX_TRACKED_PI_RUNS),
+		toolCalls: /* @__PURE__ */ new Map()
+	};
+}
+function toBugTrackConversationId(runs, conversationId) {
+	const run = runs.active.get(conversationId);
+	return run?.appConversationId ?? run?.sessionId ?? `${runs.harnessId}:${String(conversationId)}`;
+}
+/**
+* Read the provider session id of the conversation, or `undefined` when pi-durable keeps none.
+*
+* pi-durable 1.0.2 and later keep a UUIDv7 per conversation in the `pi.provider` document, stored with
+* the conversation. Unlike the harness prefix, it stays the same when a Harness opens the storage
+* again, for example after a Durable Object restarts, and it is unique across storages.
+*/
+async function readProviderSessionId(runtime, context) {
+	try {
+		const provider = await runtime.snapshot?.(PROVIDER_DOC, runtime.conversationId, context);
+		return typeof provider?.sessionId === "string" && provider.sessionId ? provider.sessionId : void 0;
+	} catch (error) {
+		DEBUG_BUILD && debug.warn("[pi-durable] failed to read the provider session id", error);
+		return;
+	}
+}
+/**
+* Start a run of `conversationId`: a child of the tool call that owns the conversation, a
+* continuation of the trace in `carrier`, or a new trace.
+*/
+function startRun(conversationId, runs, carrier) {
+	if (runs.active.size >= 1e3) {
+		const oldest = runs.active.keys().next().value;
+		runs.active.get(oldest)?.span.end();
+		runs.active.delete(oldest);
+	}
+	const owner = runs.owners.get(conversationId);
+	const isSubagent = owner !== void 0 || isSubagentInput(carrier);
+	if (isSubagent) runs.owners.set(conversationId, null);
+	const ownerSpan = derefWeakRef(owner?.span);
+	const parentSpan = ownerSpan && getRootSpan(ownerSpan).isRecording() ? ownerSpan : void 0;
+	const appConversationId = getAppConversationId(carrier);
+	const isolationScope = getDefaultIsolationScope().clone().setConversationId(appConversationId);
+	const agentName = isSubagent ? void 0 : runs.agentName;
+	const startRunSpan = () => startInactiveSpan({
+		name: agentName ? `invoke_agent ${agentName}` : "invoke_agent",
+		op: GEN_AI_INVOKE_AGENT,
+		...parentSpan ? { parentSpan } : {},
+		attributes: {
+			[BUGTRACK_ORIGIN]: PI_DURABLE_ORIGIN,
+			[GEN_AI_OPERATION_NAME]: "invoke_agent",
+			...agentName ? { [GEN_AI_AGENT_NAME]: agentName } : {},
+			[GEN_AI_CONVERSATION_ID]: appConversationId ?? toBugTrackConversationId(runs, conversationId)
+		}
+	});
+	const run = {
+		conversationId,
+		span: withCleanScopes(isolationScope, () => {
+			if (parentSpan) return startRunSpan();
+			const incoming = owner ?? (carrier?.["bugtrack-trace"] ? {
+				bugtrackTrace: carrier["bugtrack-trace"],
+				baggage: carrier.baggage
+			} : void 0);
+			return incoming ? continueTrace({
+				bugtrackTrace: incoming.bugtrackTrace,
+				baggage: incoming.baggage
+			}, startRunSpan) : startNewTrace(startRunSpan);
+		}),
+		isolationScope,
+		appConversationId
+	};
+	runs.active.set(conversationId, run);
+	if (appConversationId) runs.appConversationIds.set(conversationId, appConversationId);
+	else runs.appConversationIds.remove(conversationId);
+	DEBUG_BUILD && debug.log(`[pi-durable] run of conversation ${String(conversationId)} started`);
+	return run;
+}
+function endRun(run, runs, status) {
+	if (runs.active.get(run.conversationId) !== run) return;
+	runs.active.delete(run.conversationId);
+	DEBUG_BUILD && debug.log(`[pi-durable] run of conversation ${String(run.conversationId)} ended`, status ?? "ok");
+	if (status) run.span.setStatus(status);
+	run.span.end();
+}
+/**
+* Watch the generation task's commits for the end of its run.
+*
+* pi-durable keeps run control in the conversation's `pi.live` document: `run` names the task that
+* owns the run and the run's inputs, it moves to the next generation after every tool round, and it
+* is removed, in the same commit that settles the inputs, when the run ends. Every commit that moves
+* or ends a run edits `pi.live` through `tx.doc()`, so reading that draft after the commit's change
+* function returns shows whether the run survived the commit.
+*/
+function observeRunControl(runtime, run, runs) {
+	const commit = runtime.commit.bind(runtime);
+	runtime.commit = (change, context, ...rest) => {
+		let ended = false;
+		let settlement;
+		const observedChange = async (tx, current) => {
+			ended = false;
+			settlement = void 0;
+			let live;
+			const result = await change(new Proxy(tx, { get(target, property) {
+				const value = bound(target, property);
+				if (typeof value !== "function") return value;
+				if (property === "doc") return (token, id, ...rest) => {
+					const draft = value(token, id, ...rest);
+					if (token?.definition?.kind === "pi.live" && id === run.conversationId) live = Promise.resolve(draft);
+					return draft;
+				};
+				if (property === "settleSubmission") return (id, submissionSettlement, ...rest) => {
+					if (run.firstInput === void 0 || id === run.firstInput) settlement = submissionSettlement;
+					return value(id, submissionSettlement, ...rest);
+				};
+				return value;
+			} }), current);
+			const draft = await live;
+			if (draft) {
+				const firstInput = draft.run?.inputs?.[0];
+				if (firstInput === void 0) ended = true;
+				else if (run.firstInput === void 0) run.firstInput = firstInput;
+				else if (firstInput !== run.firstInput) ended = true;
+			}
+			run.pendingEnd = ended ? { status: toRunStatus(settlement) } : void 0;
+			return result;
+		};
+		return commit(observedChange, context, ...rest).then(() => {
+			if (ended) endRun(run, runs, toRunStatus(settlement));
+		}, (error) => {
+			run.pendingEnd = void 0;
+			throw error;
+		});
+	};
+	return () => {
+		runtime.commit = commit;
+	};
+}
+function toRunStatus(settlement) {
+	if (settlement?.status !== "unanswered") return;
+	const reason = settlement.reason ?? "internal_error";
+	return {
+		code: SPAN_STATUS_ERROR,
+		message: CANCELLED_REASONS.has(reason) ? "cancelled" : reason
+	};
+}
+// src/ai/pi-durable/tools.ts
+/**
+* The tools pi-durable's `createBashTool`, `createReadTool`, `createEditTool` and `createWriteTool`
+* factories return. They throw to report expected failures to the model, such as a command that
+* times out, so their throws are not captured. Filled by the integration from the factories'
+* channels, which also covers the tools an app registers in an extension of its own.
+*/
+const BUILT_IN_TOOLS = /* @__PURE__ */ new WeakSet();
+function markBuiltInTool(tool) {
+	if (isObjectLike(tool)) BUILT_IN_TOOLS.add(tool);
+}
+/**
+* Prepare the runtime of a `pi.tool` phase. The tool task resolves the called tool from its agent,
+* so the runtime hands out traced tools, and it collects the result entries the phase commits.
+* The returned function ends the phase's tool spans with the result the model receives, which
+* pi-durable builds after `execute()` returns: from `api.output()`, through `afterTool` hooks and
+* output limits.
+*/
+function instrumentToolPhase(runtime, runs, wrapTool, isNested) {
+	const results = /* @__PURE__ */ new Map();
+	runs.toolCalls.set(runtime.taskId, []);
+	const agent = runtime.agent.bind(runtime);
+	const commit = runtime.commit.bind(runtime);
+	runtime.agent = (context) => agent(context).then((resolved) => resolved?.tools ? {
+		...resolved,
+		tools: resolved.tools.map(wrapTool),
+		...resolved.callable ? { callable: resolved.callable.map(wrapTool) } : {}
+	} : resolved);
+	runtime.commit = (change, context, ...rest) => {
+		let committed = [];
+		const observedChange = (tx, current) => {
+			committed = [];
+			return change(observeToolResultEntries(tx, committed), current);
+		};
+		return commit(observedChange, context, ...rest).then(() => {
+			for (const message of committed) results.set(message.toolCallId, message);
+		});
+	};
+	return () => {
+		runtime.agent = agent;
+		runtime.commit = commit;
+		for (const call of runs.toolCalls.get(runtime.taskId) ?? []) {
+			const committed = call.callId !== void 0 ? results.get(call.callId) : void 0;
+			finishToolCall(call, isNested ? call.returned : committed);
+		}
+		runs.toolCalls.delete(runtime.taskId);
+	};
+}
+/** Wrap a tool so each call gets a `gen_ai.execute_tool` span. */
+function instrumentTool(tool, runs, options) {
+	const execute = (args, api, context) => {
+		const toolCall = {
+			operation: "execute_tool",
+			tool,
+			args,
+			api,
+			context
+		};
+		const { recordInputs, recordOutputs } = resolveGenAiCallRecording(options, toolCall);
+		const phaseCalls = runs.toolCalls.get(api?.taskId);
+		const calls = phaseCalls?.some((call) => call.callId !== void 0 && call.callId === api?.callId) ? void 0 : phaseCalls;
+		return startSpanManual({
+			name: `execute_tool ${tool.name}`,
+			op: GEN_AI_EXECUTE_TOOL,
+			attributes: {
+				[BUGTRACK_ORIGIN]: PI_DURABLE_ORIGIN,
+				[GEN_AI_OPERATION_NAME]: "execute_tool",
+				[GEN_AI_TOOL_NAME]: tool.name,
+				[GEN_AI_TOOL_DESCRIPTION]: tool.description,
+				[GEN_AI_TOOL_CALL_ID_ATTRIBUTE]: api?.callId,
+				...api?.conversationId !== void 0 ? { [GEN_AI_CONVERSATION_ID]: toBugTrackConversationId(runs, api.conversationId) } : {},
+				...recordInputs && args !== void 0 ? { [GEN_AI_TOOL_CALL_ARGUMENTS]: stringify(args) } : {}
+			}
+		}, async (span) => {
+			const call = {
+				span,
+				callId: api?.callId,
+				recordOutputs
+			};
+			calls?.push(call);
+			runGenAiSpanStart(options, span, toolCall);
+			try {
+				const result = await tool.execute(args, trackOwnedConversations(api, span, runs), context);
+				call.endTimestamp = timestampInSeconds();
+				call.onSpanEnd = () => runGenAiSpanEnd(options, span, toolCall, { response: result });
+				call.returned = {
+					content: result?.output ?? result?.content,
+					isError: result?.isError
+				};
+				if (!calls) finishToolCall(call, call.returned);
+				return result;
+			} catch (error) {
+				call.endTimestamp = timestampInSeconds();
+				call.failed = true;
+				call.onSpanEnd = () => runGenAiSpanEnd(options, span, toolCall, { error });
+				if (context?.abortSignal?.aborted) span.setStatus({
+					code: SPAN_STATUS_ERROR,
+					message: "cancelled"
+				});
+				else {
+					span.setAttribute(ERROR_TYPE, isError(error) && error.name ? error.name : "tool_error");
+					span.setStatus({
+						code: SPAN_STATUS_ERROR,
+						message: "internal_error"
+					});
+					if (!BUILT_IN_TOOLS.has(tool)) captureException(error, { mechanism: {
+						handled: false,
+						type: PI_DURABLE_ORIGIN
+					} });
+				}
+				if (!calls) {
+					call.onSpanEnd();
+					span.end(call.endTimestamp);
+				}
+				throw error;
+			}
+		});
+	};
+	return new Proxy(Object.create(tool), { get(_target, property) {
+		return property === "execute" ? execute : bound(tool, property);
+	} });
+}
+function finishToolCall(call, message) {
+	if (message) {
+		const result = call.recordOutputs ? piAiContentToString(message.content) : void 0;
+		if (result !== void 0) call.span.setAttribute(GEN_AI_TOOL_CALL_RESULT, result);
+		if (message.isError && !call.failed) {
+			call.span.setAttribute(ERROR_TYPE, "tool_error");
+			call.span.setStatus({
+				code: SPAN_STATUS_ERROR,
+				message: "internal_error"
+			});
+		}
+	}
+	call.onSpanEnd?.();
+	call.span.end(call.endTimestamp);
+}
+function observeToolResultEntries(tx, committed) {
+	return new Proxy(tx, { get(target, property) {
+		const value = bound(target, property);
+		if (property !== "appendEntry" || typeof value !== "function") return value;
+		return (token, conversationId, draft, ...rest) => {
+			const message = token?.kind === "pi.tool-result" ? draft?.model?.[0] : void 0;
+			if (isObjectLike(message)) committed.push(message);
+			return value(token, conversationId, draft, ...rest);
+		};
+	} });
+}
+/**
+* Record the conversations a tool call creates for itself, the subagent pattern: `api.commit()` with
+* `tx.createConversation()` or `tx.forkConversation()` and `ownership: { kind: 'task', taskId: api.taskId }`.
+*/
+function trackOwnedConversations(api, span, runs) {
+	if (typeof api?.commit !== "function") return api;
+	const commit = api.commit.bind(api);
+	const trackCreatedConversations = (tx) => new Proxy(tx, { get(target, property) {
+		const value = bound(target, property);
+		if (property !== "createConversation" && property !== "forkConversation" || typeof value !== "function") return value;
+		return async (...args) => {
+			const record = await value(...args);
+			if ((args.find((arg) => isObjectLike(arg) && isObjectLike(arg.ownership))?.ownership)?.kind === "task" && record?.id !== void 0) runs.owners.set(record.id, {
+				span: makeWeakRef(span),
+				bugtrackTrace: spanToTraceHeader(span),
+				baggage: spanToBaggageHeader(span)
+			});
+			return record;
+		};
+	} });
+	return new Proxy(api, { get(target, property) {
+		if (property !== "commit") return bound(target, property);
+		return (change, context) => commit((tx) => change(trackCreatedConversations(tx)), context);
+	} });
+}
+// src/ai/pi-durable/index.ts
+const INSTRUMENTED = Symbol.for("bugtrack.pi-durable.instrumented");
+const RUNS = Symbol.for("bugtrack.pi-durable.runs");
+/**
+* Return pi-durable `HarnessOptions` whose task phases and tool calls are traced. The caller's
+* `registry` object is wrapped, never modified. The result has the caller's options as prototype:
+* pi-durable reads `settings`, `env` and `conversationCreated` at every use, so they stay live,
+* getters included.
+*
+* Spans:
+* - `gen_ai.invoke_agent` for each run, or a child of the tool call that created the conversation
+*   for a subagent. With pi-durable 1.4.0 and later, a run continues the trace of the span that was
+*   active when its input was submitted, also in another process or after a restart. A run with no
+*   such span starts a new trace;
+* - `gen_ai.chat` for each model request, under its run, from `piAiIntegration`;
+* - `gen_ai.execute_tool` for each tool call, under its run.
+*
+* The scheduler starts task phases from whichever async context last woke it, often an unrelated
+* request. Every phase therefore runs in its run's own scopes and trace, never in the ones it
+* inherits.
+*
+* An input also carries the conversation id that the app set with `BugTrack.setConversationId()` where
+* it submitted the input. Its run uses that id instead of the session id of pi-durable.
+*
+* An app that passes its own `telemetry` keeps it. Its runs start new traces and do not get the
+* conversation id of the app.
+*
+* pi-durable has no agent name. `agentName` is the name a framework on top of it, such as `PiHarness`
+* of Cloudflare's Agents SDK, gives the agent of the conversations that no tool call created.
+*/
+function instrumentPiDurableHarnessOptions(harnessOptions, options = {}, agentName) {
+	if (!harnessOptions || harnessOptions[INSTRUMENTED]) return harnessOptions;
+	const runs = createRuns(agentName);
+	const own = (value) => ({
+		value,
+		enumerable: true,
+		configurable: true,
+		writable: true
+	});
+	const instrumented = Object.create(harnessOptions, {
+		...harnessOptions.registry ? { registry: own(instrumentRegistry(harnessOptions.registry, options, runs)) } : {},
+		onReport: own((error) => {
+			captureException(error, { mechanism: {
+				handled: !!harnessOptions.onReport,
+				type: PI_DURABLE_ORIGIN
+			} });
+			harnessOptions.onReport?.(error);
+		}),
+		...harnessOptions.telemetry ? {} : { telemetry: own(createPiDurableTelemetry((id) => runs.owners.get(id) !== void 0)) }
+	});
+	addNonEnumerableProperty(instrumented, INSTRUMENTED, true);
+	addNonEnumerableProperty(instrumented, RUNS, runs);
+	return instrumented;
+}
+/**
+* End the open runs and tool calls of `harness` when it closes. Closing stops the scheduler without
+* settling the inputs in flight, so nothing else would end their spans, and the maps that track
+* them would keep the spans for the lifetime of the process. A run whose ending commit is still in
+* flight ends with that commit's status.
+*/
+function endRunsOnClose(harnessOptions, harness) {
+	const runs = harnessOptions[RUNS];
+	const closable = harness;
+	if (!runs || typeof closable?.subscribeClose !== "function") return;
+	closable.subscribeClose(() => {
+		for (const run of runs.active.values()) endRun(run, runs, run.pendingEnd ? run.pendingEnd.status : {
+			code: SPAN_STATUS_ERROR,
+			message: "cancelled"
+		});
+		for (const calls of runs.toolCalls.values()) for (const call of calls) {
+			if (call.endTimestamp === void 0) call.span.setStatus({
+				code: SPAN_STATUS_ERROR,
+				message: "cancelled"
+			});
+			call.onSpanEnd?.();
+			call.span.end(call.endTimestamp);
+		}
+		runs.toolCalls.clear();
+		runs.owners.clear();
+	});
+}
+function instrumentRegistry(registry, options, runs) {
+	const snapshots = /* @__PURE__ */ new WeakMap();
+	const tasks = /* @__PURE__ */ new WeakMap();
+	const tools = /* @__PURE__ */ new WeakMap();
+	const wrapTool = (tool) => {
+		let wrapped = tools.get(tool);
+		if (!wrapped) {
+			wrapped = instrumentTool(tool, runs, options);
+			tools.set(tool, wrapped);
+		}
+		return wrapped;
+	};
+	const wrapTask = (task) => {
+		if (!task?.definition?.phases) return task;
+		let wrapped = tasks.get(task);
+		if (!wrapped) {
+			const { definition } = task;
+			const wrapPhase = (phase, receiver, isAbort = false) => (taskRecord, runtime, context) => runPhase(definition.name, taskRecord, () => phase.call(receiver, taskRecord, runtime, context), runtime, context, runs, wrapTool, isAbort, options);
+			const phases = {};
+			for (const [name, phase] of Object.entries(definition.phases)) phases[name] = typeof phase === "function" ? wrapPhase(phase, definition.phases) : phase;
+			wrapped = {
+				...task,
+				definition: {
+					...definition,
+					phases,
+					...typeof definition.abort === "function" ? { abort: wrapPhase(definition.abort, definition, true) } : {}
+				}
+			};
+			tasks.set(task, wrapped);
+		}
+		return wrapped;
+	};
+	const wrapSnapshot = (snapshot) => {
+		let wrapped = snapshots.get(snapshot);
+		if (!wrapped) {
+			wrapped = new Proxy(snapshot, { get(target, property) {
+				if (property === "task") return (name) => wrapTask(target.task(name));
+				if (property === "tasks") return () => target.tasks().map((task) => wrapTask(task));
+				return bound(target, property);
+			} });
+			snapshots.set(snapshot, wrapped);
+		}
+		return wrapped;
+	};
+	return new Proxy(registry, { get(target, property) {
+		if (property === "snapshot") return () => wrapSnapshot(target.snapshot());
+		return bound(target, property);
+	} });
+}
+function runPhase(kind, task, phase, runtime, context, runs, wrapTool, isAbort, options) {
+	const { conversationId } = runtime;
+	const isRunWork = kind === PI_TASK.GENERATION || kind === PI_TASK.TOOL;
+	const run = isRunWork || kind === PI_TASK.COMPACTION ? runs.active.get(conversationId) ?? (isRunWork && !isAbort ? startRun(conversationId, runs, getTraceCarrier(context)) : void 0) : void 0;
+	const input = kind === PI_TASK.TOOL ? task?.input : void 0;
+	const callerSpan = input?.kind === "nested" ? runs.toolCalls.get(input.parent)?.find((call) => call.callId === input.parentCallId)?.span : void 0;
+	let finishPhase;
+	if (run && kind === PI_TASK.GENERATION) finishPhase = observeRunControl(runtime, run, runs);
+	else if (kind === PI_TASK.TOOL) finishPhase = instrumentToolPhase(runtime, runs, wrapTool, input?.kind === "nested");
+	const appConversationId = run ? run.appConversationId : getAppConversationId(getTraceCarrier(context)) ?? runs.appConversationIds.get(conversationId);
+	const runInScope = async (scope) => {
+		let bugtrackConversationId = appConversationId ?? run?.sessionId;
+		if (!bugtrackConversationId) {
+			bugtrackConversationId = await readProviderSessionId(runtime, context);
+			if (run && bugtrackConversationId) {
+				run.sessionId = bugtrackConversationId;
+				run.span.setAttribute(GEN_AI_CONVERSATION_ID, bugtrackConversationId);
+			}
+		}
+		setInferredConversationId(scope, bugtrackConversationId ?? toBugTrackConversationId(runs, conversationId));
+		setPiAiDriverOptions(scope, options, {
+			operation: "chat",
+			runtime,
+			context
+		});
+		try {
+			return await phase();
+		} catch (error) {
+			if (!runtime.signal?.aborted) {
+				captureException(error, { mechanism: {
+					handled: false,
+					type: PI_DURABLE_ORIGIN
+				} });
+				if (run && kind === PI_TASK.GENERATION) endRun(run, runs, {
+					code: SPAN_STATUS_ERROR,
+					message: "internal_error"
+				});
+			}
+			throw error;
+		} finally {
+			finishPhase?.();
+		}
+	};
+	if (!run) return withCleanScopes(getDefaultIsolationScope().clone().setConversationId(appConversationId), () => startNewTrace(() => runInScope(getCurrentScope())));
+	return withCleanScopes(run.isolationScope, () => withActiveSpan(callerSpan ?? run.span, runInScope));
+}
+// src/integrations/pi-durable.ts
+const _piDurableIntegration = ((options = {}) => {
+	return {
+		name: PI_DURABLE_INTEGRATION_NAME,
+		setup(client) {
+			invokeOrchestrionInstrumentation(client, piDurableModuleNames, instrumentPiDurable, [options], { requiresTracingChannelBinding: false });
+		}
+	};
+});
+function instrumentPiDurable(options) {
+	const harnessOpen = tracingChannel(CHANNELS.PI_DURABLE_HARNESS_OPEN);
+	const cloudflareAgentNames = /* @__PURE__ */ new WeakMap();
+	tracingChannel(CHANNELS.CLOUDFLARE_PI_HARNESS).start.subscribe((message) => {
+		const args = message.arguments;
+		const piHarnessOptions = args?.[0];
+		if (!args || !isObjectLike(piHarnessOptions)) return;
+		const { agentName, harness } = piHarnessOptions;
+		if (typeof agentName === "string" && typeof harness === "function") args[0] = {
+			...piHarnessOptions,
+			harness: (setup) => {
+				if (isObjectLike(setup) && isObjectLike(setup.storage)) cloudflareAgentNames.set(setup.storage, agentName);
+				return harness.call(piHarnessOptions, setup);
+			}
+		};
+	});
+	harnessOpen.start.subscribe((message) => {
+		const args = message.arguments;
+		try {
+			if (args && isObjectLike(args[1])) {
+				const agentName = isObjectLike(args[0]) ? cloudflareAgentNames.get(args[0]) : void 0;
+				args[1] = instrumentPiDurableHarnessOptions(args[1], options, agentName);
+			}
+		} catch (error) {
+			DEBUG_BUILD && debug.error("[instrumentation:pi-durable] failed to instrument Harness options", error);
+		}
+	});
+	harnessOpen.asyncEnd.subscribe((message) => {
+		const { arguments: args, result } = message;
+		try {
+			if (args && isObjectLike(args[1])) endRunsOnClose(args[1], result);
+		} catch (error) {
+			DEBUG_BUILD && debug.error("[instrumentation:pi-durable] failed to observe Harness close", error);
+		}
+	});
+	tracingChannel(CHANNELS.PI_DURABLE_CODING_TOOL).end.subscribe((message) => markBuiltInTool(message.result));
+}
+/**
+* Adds tracing for pi-durable (`@earendil-works/pi-durable` >=1 <2, experimental API) agent runs and their tool calls.
+* Model calls are traced by `piAiIntegration`. Requires the BugTrack runtime hook (`--import`) or a BugTrack bundler
+* plugin.
+*
+* To group runs into a conversation of your own, call `BugTrack.setConversationId()` before you submit an input
+* (`@earendil-works/pi-durable` >=1.4 <2). Agents that run on the `PiHarness` of Cloudflare's Agents SDK
+* (`agents` >=0.35 <1) get the `agentName` you give it.
+*
+* @example
+* ```ts
+* BugTrack.setConversationId(ticketKey);
+* await conversation.submit({ type: 'input', content: 'Review the fix.' }, context);
+* ```
+*/
+const piDurableIntegration = /* @__PURE__ */ defineIntegration(_piDurableIntegration);
+// src/ai/tanstack-ai/wrap.ts
+const wrappedTools = /* @__PURE__ */ new WeakSet();
+/**
+* Makes the `execute_tool` span of a tool call active while the tool runs. TanStack looks the tools up
+* by name, and it gives the tool run a context with the ID of the tool call.
+*/
+function wrapTool(tool, getToolSpan) {
+	const execute = tool.execute;
+	if (typeof execute !== "function" || wrappedTools.has(tool)) return tool;
+	const wrapped = {
+		...tool,
+		execute(args, context) {
+			const span = context?.toolCallId ? getToolSpan(context.toolCallId) : void 0;
+			const run = () => execute.call(tool, args, context);
+			return span ? withActiveSpan(span, run) : run();
+		}
+	};
+	wrappedTools.add(wrapped);
+	return wrapped;
+}
+/**
+* Makes the `chat` span of the current model call active while the adapter talks to the provider.
+* `chatStream` does its work when the stream is read, so each read runs with the span active.
+*/
+function wrapAdapter(adapter, getChatSpan) {
+	return new Proxy(adapter, { get(target, prop) {
+		const value = Reflect.get(target, prop);
+		if (typeof value !== "function") return value;
+		if (prop === "chatStream" || prop === "structuredOutputStream") return (...args) => {
+			const span = getChatSpan();
+			const stream = value.apply(target, args);
+			return span ? bindAsyncIterable(stream, span) : stream;
+		};
+		if (prop === "structuredOutput") return (...args) => {
+			const span = getChatSpan();
+			return span ? withActiveSpan(span, () => value.apply(target, args)) : value.apply(target, args);
+		};
+		return value.bind(target);
+	} });
+}
+function bindAsyncIterable(iterable, span) {
+	return { [Symbol.asyncIterator]() {
+		const iterator = withActiveSpan(span, () => iterable[Symbol.asyncIterator]());
+		return {
+			next: () => withActiveSpan(span, () => iterator.next()),
+			return: (value) => withActiveSpan(span, () => iterator.return?.(value) ?? Promise.resolve({
+				done: true,
+				value: void 0
+			}))
+		};
+	} };
+}
+// src/ai/tanstack-ai/utils.ts
+/**
+* `ctx.provider` is the adapter name, which for some adapters also names the API (for example
+* `openrouter-responses`). The call metadata has the provider of the adapter, but only after the
+* first model call started.
+*/
+function getProviderName(ctx) {
+	return ctx.callMetadata?.source?.provider ?? ctx.provider;
+}
+function getInputAttributes(messages, systemPrompts) {
+	return {
+		[GEN_AI_INPUT_MESSAGES]: stringify(messages.map(toGenAiMessage)),
+		[GEN_AI_SYSTEM_INSTRUCTIONS]: systemPrompts.length ? stringify(systemPrompts.map((prompt) => ({
+			type: "text",
+			content: typeof prompt === "string" ? prompt : prompt.content
+		}))) : void 0
+	};
+}
+/**
+* TanStack AI has no common option for temperature, top p or max tokens. Each adapter takes them in
+* `modelOptions` and passes them to the provider with the provider's key name (snake_case or camelCase,
+* and `max_tokens` or `max_output_tokens`). So we take the first of the known keys that has a value.
+*/
+function getRequestAttributes(modelOptions = {}) {
+	const pick = (...keys) => {
+		for (const key of keys) {
+			const value = modelOptions[key];
+			if (typeof value === "number") return value;
+		}
+	};
+	return {
+		[GEN_AI_REQUEST_TEMPERATURE]: pick("temperature"),
+		[GEN_AI_REQUEST_TOP_P]: pick("top_p", "topP"),
+		[GEN_AI_REQUEST_MAX_TOKENS]: pick("max_tokens", "maxTokens", "max_output_tokens", "maxOutputTokens")
+	};
+}
+function getUsageAttributes$1(usage) {
+	const attributes = getTokenUsageAttributes(usage.promptTokens, usage.completionTokens, usage.promptTokensDetails?.cacheWriteTokens, usage.promptTokensDetails?.cachedTokens, usage.totalTokens);
+	if (typeof usage.completionTokensDetails?.reasoningTokens === "number") attributes[GEN_AI_USAGE_REASONING_OUTPUT_TOKENS] = usage.completionTokensDetails.reasoningTokens;
+	return attributes;
+}
+function toGenAiMessage(message) {
+	const parts = [];
+	const { content } = message;
+	if (message.role === "tool") parts.push({
+		type: "tool_call_response",
+		id: message.toolCallId,
+		result: content
+	});
+	else if (typeof content === "string") parts.push({
+		type: "text",
+		content
+	});
+	else if (Array.isArray(content)) parts.push(...content.map(toGenAiPart));
+	for (const toolCall of message.toolCalls ?? []) parts.push({
+		type: "tool_call",
+		id: toolCall.id,
+		name: toolCall.function?.name,
+		arguments: toolCall.function?.arguments
+	});
+	return {
+		role: message.role,
+		parts
+	};
+}
+/**
+* A TanStack content part as a gen_ai message part. A media part keeps its kind and MIME type, and the URL or file
+* handle that points to it, but never its bytes.
+*/
+function toGenAiPart(part) {
+	if (part.type === "text") return {
+		type: "text",
+		content: part.content
+	};
+	const source = isObjectLike(part.source) ? part.source : {};
+	const value = typeof source.value === "string" ? source.value : void 0;
+	const media = {
+		modality: part.type,
+		mime_type: source.mimeType
+	};
+	if (source.type === "file") return {
+		type: "file",
+		...media,
+		file_id: value
+	};
+	if (source.type === "url" && !value?.startsWith("data:")) return {
+		type: "uri",
+		...media,
+		uri: value
+	};
+	return {
+		type: "blob",
+		...media,
+		mime_type: source.mimeType ?? /^data:([^;,]+)/.exec(value ?? "")?.[1]
+	};
+}
+/** The error of a `RUN_ERROR` chunk. */
+function getRunError(chunk) {
+	return chunk.error ?? {
+		message: chunk.message,
+		code: chunk.code
+	};
+}
+// src/ai/tanstack-ai/index.ts
+/**
+* Instruments one `chat()` call and returns the options to call it with. Call it when `chat()` is
+* called: the parent of the `invoke_agent` span is the span that is active then, and the recording
+* options are decided then.
+*
+* A middleware cannot make its spans active. So the adapter and the tools are wrapped, to make the
+* `chat` span active during the model call and the `execute_tool` span active during the tool run.
+* Provider integrations then skip the model call, and the spans of a tool nest below its span.
+*/
+function instrumentTanstackAIChatCall(options, call) {
+	const middleware = createMiddleware(options, call);
+	return {
+		...call,
+		adapter: isObjectLike(call.adapter) ? wrapAdapter(call.adapter, () => middleware.chatSpan) : call.adapter,
+		middleware: [...call.middleware ?? [], middleware.hooks]
+	};
+}
+function createMiddleware(options, call) {
+	const parentSpan = getActiveSpan() ?? null;
+	const { recordInputs, recordOutputs } = resolveGenAiCallRecording(options, call);
+	const streaming = call.outputSchema ? call.stream === true : call.stream !== false;
+	let agentSpan;
+	let chatSpan;
+	let outputText = "";
+	let outputToolCalls = [];
+	const toolCallNames = /* @__PURE__ */ new Map();
+	const toolSpans = /* @__PURE__ */ new Map();
+	const startSpan = (spanOptions) => {
+		const span = startInactiveSpan(spanOptions);
+		runGenAiSpanStart(options, span, call);
+		return span;
+	};
+	const endSpan = (span, status, error) => {
+		if (status) span.setStatus(status);
+		runGenAiSpanEnd(options, span, call, status ? { error } : {});
+		span.end();
+	};
+	const endChatSpan = (status, error) => {
+		if (chatSpan) {
+			endSpan(chatSpan, status, error);
+			chatSpan = void 0;
+		}
+	};
+	const endRun = (status, error) => {
+		if (!agentSpan) return;
+		for (const span of toolSpans.values()) endSpan(span, status, error);
+		toolSpans.clear();
+		endChatSpan(status, error);
+		endSpan(agentSpan, status, error);
+		agentSpan = void 0;
+	};
+	const startChatSpan = (ctx, config) => {
+		outputText = "";
+		outputToolCalls = [];
+		toolCallNames.clear();
+		return startSpan({
+			name: `chat ${ctx.model}`,
+			op: getGenAiSpanOp("chat"),
+			parentSpan: agentSpan,
+			attributes: {
+				[BUGTRACK_ORIGIN]: TANSTACK_AI_ORIGIN,
+				[GEN_AI_OPERATION_NAME]: "chat",
+				[GEN_AI_PROVIDER_NAME]: getProviderName(ctx),
+				[GEN_AI_REQUEST_MODEL]: ctx.model,
+				[GEN_AI_CONVERSATION_ID]: ctx.threadId,
+				[GEN_AI_RESPONSE_STREAMING]: streaming,
+				...getRequestAttributes(config.modelOptions),
+				...recordInputs && config.tools.length && ctx.phase !== "structuredOutput" ? { [GEN_AI_TOOL_DEFINITIONS]: stringify(config.tools.map(({ name, description, inputSchema }) => ({
+					name,
+					description,
+					inputSchema
+				}))) } : {},
+				...recordInputs ? getInputAttributes(config.providerMessages ?? config.messages, config.systemPrompts) : {}
+			}
+		});
+	};
+	return {
+		hooks: {
+			name: "bugtrack",
+			[TANSTACK_AI_MIDDLEWARE_BRAND]: true,
+			onConfig(ctx, config) {
+				const tools = config.tools.map((tool) => wrapTool(tool, (toolCallId) => toolSpans.get(toolCallId)));
+				const result = tools.some((tool, index) => tool !== config.tools[index]) ? { tools } : void 0;
+				if (ctx.phase === "init" && !agentSpan) {
+					const agentName = ctx.subagentName;
+					agentSpan = startSpan({
+						name: agentName ? `invoke_agent ${agentName}` : "invoke_agent",
+						op: getGenAiSpanOp("invoke_agent"),
+						parentSpan,
+						attributes: {
+							[BUGTRACK_ORIGIN]: TANSTACK_AI_ORIGIN,
+							[GEN_AI_OPERATION_NAME]: "invoke_agent",
+							[GEN_AI_PROVIDER_NAME]: getProviderName(ctx),
+							[GEN_AI_REQUEST_MODEL]: ctx.model,
+							[GEN_AI_CONVERSATION_ID]: ctx.threadId,
+							[GEN_AI_RESPONSE_STREAMING]: streaming,
+							[GEN_AI_AGENT_NAME]: agentName,
+							...recordInputs ? getInputAttributes(config.messages, config.systemPrompts) : {}
+						}
+					});
+				}
+				if (!agentSpan || ctx.phase !== "beforeModel" && ctx.phase !== "structuredOutput") return result;
+				endChatSpan({
+					code: SPAN_STATUS_ERROR,
+					message: "internal_error"
+				});
+				chatSpan = startChatSpan(ctx, config);
+				return result;
+			},
+			onChunk(ctx, chunk) {
+				if (!agentSpan) return;
+				if (chunk.type === "RUN_FINISHED" || chunk.type === "RUN_ERROR") {
+					const provider = getProviderName(ctx);
+					chatSpan?.setAttribute(GEN_AI_PROVIDER_NAME, provider);
+					agentSpan.setAttribute(GEN_AI_PROVIDER_NAME, provider);
+				}
+				if (chunk.type === "RUN_ERROR") {
+					endRun(getErrorStatus(ctx.signal), getRunError(chunk));
+					return;
+				}
+				if (chunk.type === "RUN_FINISHED" && chunk.outcome?.type === "interrupt") {
+					endRun();
+					return;
+				}
+				if (!chatSpan) return;
+				if (streaming && OUTPUT_CHUNK_TYPES.has(chunk.type)) recordTimeToFirstChunk(chatSpan);
+				if (chunk.type === "TEXT_MESSAGE_CONTENT" && recordOutputs && chunk.delta) outputText += chunk.delta;
+				else if (chunk.type === "TOOL_CALL_START" && chunk.toolCallId && chunk.toolCallName) toolCallNames.set(chunk.toolCallId, chunk.toolCallName);
+				else if (chunk.type === "TOOL_CALL_END" && recordOutputs && chunk.toolCallId) outputToolCalls.push({
+					id: chunk.toolCallId,
+					name: toolCallNames.get(chunk.toolCallId),
+					arguments: chunk.input ?? {}
+				});
+				else if (chunk.type === "RUN_FINISHED") {
+					const responseModel = chunk.model ?? ctx.callMetadata?.model;
+					const responseId = chunk.responseId ?? ctx.callMetadata?.responseId;
+					const finishReason = chunk.finishReason ?? void 0;
+					if (finishReason) chatSpan.setAttribute(GEN_AI_RESPONSE_FINISH_REASONS, stringify([finishReason]));
+					for (const span of [chatSpan, agentSpan]) {
+						if (responseModel) span.setAttribute(GEN_AI_RESPONSE_MODEL, responseModel);
+						if (responseId) span.setAttribute(GEN_AI_RESPONSE_ID, responseId);
+						if (recordOutputs) setOutputMessagesAttribute(span, {
+							responseText: outputText,
+							toolCalls: outputToolCalls
+						});
+					}
+				}
+			},
+			onInterruptBoundary(ctx) {
+				if (ctx.phase === "afterModel") endChatSpan();
+			},
+			onUsage(_ctx, usage) {
+				chatSpan?.setAttributes(getUsageAttributes$1(usage));
+			},
+			onGuardToolCall(ctx, { toolName, toolCallId, args, tool }) {
+				if (!agentSpan || tool && typeof tool.execute !== "function") return;
+				toolSpans.set(toolCallId, startSpan({
+					name: `execute_tool ${toolName}`,
+					op: getGenAiSpanOp("execute_tool"),
+					parentSpan: agentSpan,
+					attributes: {
+						[BUGTRACK_ORIGIN]: TANSTACK_AI_ORIGIN,
+						[GEN_AI_OPERATION_NAME]: "execute_tool",
+						[GEN_AI_TOOL_NAME]: toolName,
+						[GEN_AI_TOOL_CALL_ID_ATTRIBUTE]: toolCallId,
+						[GEN_AI_CONVERSATION_ID]: ctx.threadId,
+						[GEN_AI_TOOL_DESCRIPTION]: tool?.description,
+						...recordInputs ? { [GEN_AI_TOOL_CALL_ARGUMENTS]: stringify(args) } : {}
+					}
+				}));
+			},
+			onAfterToolCall(ctx, { toolCallId, ok, result, error }) {
+				const span = toolSpans.get(toolCallId);
+				if (!span) return;
+				toolSpans.delete(toolCallId);
+				if (recordOutputs && ok && result !== void 0) span.setAttribute(GEN_AI_TOOL_CALL_RESULT, typeof result === "string" ? result : stringify(result));
+				if (ok) {
+					endSpan(span);
+					return;
+				}
+				const status = getErrorStatus(ctx.signal);
+				if (status.message === "internal_error") withActiveSpan(span, () => {
+					captureException(error, { mechanism: {
+						type: TANSTACK_AI_ORIGIN,
+						handled: false
+					} });
+				});
+				endSpan(span, status, error);
+			},
+			onFinish() {
+				endRun();
+			},
+			onAbort() {
+				endRun({
+					code: SPAN_STATUS_ERROR,
+					message: "cancelled"
+				});
+			},
+			onError(ctx, { error }) {
+				endRun(getErrorStatus(ctx.signal), error);
+			}
+		},
+		get chatSpan() {
+			return chatSpan;
+		}
+	};
+}
+// src/ai/tanstack-ai/activities.ts
+/**
+* Starts the span of an activity call, such as `embed()`, `decide()` or `generateImage()`. `call` is the
+* options object of the call. The span covers the whole call, and the channel makes it active, so the
+* provider integrations skip the request that the adapter sends. Returns the span and the function that
+* ends it.
+*/
+function startTanstackAIActivitySpan(options, activity, call) {
+	const { recordInputs, recordOutputs } = resolveGenAiCallRecording(options, call);
+	const adapter = isObjectLike(call.adapter) ? call.adapter : {};
+	const operation = activity === "embed" ? "embeddings" : activity === "decide" ? "decide" : "generate_content";
+	const span = startInactiveSpan({
+		name: `${operation} ${adapter.model}`,
+		op: getGenAiSpanOp(operation),
+		attributes: {
+			[BUGTRACK_ORIGIN]: TANSTACK_AI_ORIGIN,
+			[GEN_AI_OPERATION_NAME]: operation,
+			[GEN_AI_PROVIDER_NAME]: adapter.name,
+			[GEN_AI_REQUEST_MODEL]: adapter.model,
+			...getRequestAttributes(call.modelOptions),
+			...recordInputs && (activity === "embed" ? { [GEN_AI_EMBEDDINGS_INPUT]: stringify([call.input].flat().map(toEmbeddingInput)) } : { [GEN_AI_INPUT_MESSAGES]: activity === "decide" ? getEvaluationInputMessages({
+				state: call.state,
+				questions: call.questions
+			}) : stringify([{
+				role: "user",
+				parts: getInputParts(activity, call)
+			}]) })
+		}
+	});
+	runGenAiSpanStart(options, span, call);
+	return [span, (result) => {
+		const { response } = result;
+		if ("error" in result) markCancelledIfAborted(span, call.abortSignal);
+		else if (isObjectLike(response)) {
+			const { meta, ...answers } = response;
+			const info = isObjectLike(meta) ? meta : response;
+			span.setAttributes({
+				[GEN_AI_RESPONSE_MODEL]: info.model,
+				[GEN_AI_RESPONSE_ID]: info.id,
+				...isObjectLike(info.usage) && getUsageAttributes$1(info.usage),
+				...recordOutputs && activity !== "embed" && { [GEN_AI_OUTPUT_MESSAGES]: activity === "decide" ? getEvaluationOutputMessages(mapObjectValues(answers, toWireAnswer)) : stringify([{
+					role: "assistant",
+					parts: getOutputParts(activity, response)
+				}]) }
+			});
+		}
+		runGenAiSpanEnd(options, span, call, result);
+	}];
+}
+/**
+* `decide()` changes the answers of the model into its own shape (`boolean`, and `value` and `probability`
+* of the nearest option). The `gen_ai.output.messages` schema has the answers of the model, so we change
+* them back.
+*/
+function toWireAnswer(answer) {
+	const { type, value, probability, ...rest } = answer;
+	return type === "boolean" ? {
+		type: "noul",
+		noul: probability
+	} : {
+		type,
+		...type === "choice" && { choice: value },
+		...rest
+	};
+}
+function toEmbeddingInput(item) {
+	return Array.isArray(item) ? item.map(toEmbeddingInput) : isObjectLike(item) ? toGenAiPart(item) : item;
+}
+function getInputParts(activity, call) {
+	if (activity === "transcription") {
+		const audio = call.audio;
+		const isUrl = typeof audio === "string" && /^(https?|data):/.test(audio);
+		const mimeType = isObjectLike(audio) && typeof audio.type === "string" && audio.type ? audio.type : void 0;
+		return [toGenAiPart({
+			type: "audio",
+			source: isUrl ? {
+				type: "url",
+				value: audio
+			} : {
+				type: "data",
+				mimeType
+			}
+		}), ...typeof call.prompt === "string" ? [{
+			type: "text",
+			content: call.prompt
+		}] : []];
+	}
+	const prompt = activity === "speech" && Array.isArray(call.turns) ? call.turns.map((turn) => isObjectLike(turn) ? turn.text : turn).join("\n") : activity === "summarize" || activity === "speech" ? call.text : call.prompt;
+	return Array.isArray(prompt) ? prompt.filter(isObjectLike).map(toGenAiPart) : [{
+		type: "text",
+		content: prompt
+	}];
+}
+function getOutputParts(activity, response) {
+	switch (activity) {
+		case "summarize": return [{
+			type: "text",
+			content: response.summary
+		}];
+		case "transcription": return [{
+			type: "text",
+			content: response.text
+		}];
+		case "image": return Array.isArray(response.images) ? response.images.map((image) => toMediaPart("image", image)) : [];
+		case "speech": return [toMediaPart("audio", { contentType: response.contentType })];
+		default: return [toMediaPart("audio", response.audio)];
+	}
+}
+function toMediaPart(modality, media) {
+	const { url, contentType } = isObjectLike(media) ? media : {};
+	return toGenAiPart({
+		type: modality,
+		source: typeof url === "string" ? {
+			type: "url",
+			value: url,
+			mimeType: contentType
+		} : {
+			type: "data",
+			mimeType: contentType
+		}
+	});
+}
+/** Whether a `summarize()` call reads `summarizeStream` of its adapter, in place of calling `runSummarize`. */
+function isNativeSummarizeStream(call) {
+	return !!call.stream && isObjectLike(call.adapter) && typeof call.adapter.summarizeStream === "function";
+}
+/**
+* Returns a copy of a `summarize({ stream: true })` call whose adapter makes `span` active while
+* `summarizeStream` runs, so the provider integrations skip its request. `onResult` gets the result chunk
+* of the stream. `end` runs when the stream fails or ends.
+*/
+function wrapSummarizeStreamCall(call, span, onResult, end) {
+	const adapter = new Proxy(call.adapter, { get(target, prop) {
+		const value = Reflect.get(target, prop);
+		if (typeof value !== "function") return value;
+		if (prop !== "summarizeStream") return value.bind(target);
+		return (...args) => {
+			let stream;
+			try {
+				stream = withActiveSpan(span, () => value.apply(target, args));
+			} catch (error) {
+				end(error);
+				throw error;
+			}
+			return readSummarizeStream(stream, span, onResult, end);
+		};
+	} });
+	return {
+		...call,
+		adapter
+	};
+}
+function readSummarizeStream(stream, span, onResult, end) {
+	let failure;
+	return traceStream(bindAsyncIterable(stream, span), (chunk) => {
+		if (!isObjectLike(chunk)) return;
+		if (OUTPUT_CHUNK_TYPES.has(chunk.type)) recordTimeToFirstChunk(span);
+		else if (chunk.type === "CUSTOM" && chunk.name === "generation:result") onResult(chunk.value);
+		else if (chunk.type === "RUN_ERROR") failure = new Error(typeof chunk.message === "string" ? chunk.message : "Summarization failed");
+	}, (result) => end("error" in result ? result.error : failure));
+}
+// src/integrations/tanstack-ai.ts
+const ACTIVITY_CHANNELS = /* @__PURE__ */ (() => [
+	{
+		channel: CHANNELS.TANSTACK_AI_EMBED,
+		activity: "embed"
+	},
+	{
+		channel: CHANNELS.TANSTACK_AI_DECIDE,
+		activity: "decide"
+	},
+	{
+		channel: CHANNELS.TANSTACK_AI_SUMMARIZE,
+		activity: "summarize"
+	},
+	{
+		channel: CHANNELS.TANSTACK_AI_GENERATE_IMAGE,
+		activity: "image"
+	},
+	{
+		channel: CHANNELS.TANSTACK_AI_GENERATE_SPEECH,
+		activity: "speech"
+	},
+	{
+		channel: CHANNELS.TANSTACK_AI_GENERATE_TRANSCRIPTION,
+		activity: "transcription"
+	},
+	{
+		channel: CHANNELS.TANSTACK_AI_GENERATE_AUDIO,
+		activity: "audio"
+	}
+])();
+const _tanstackAIIntegration = ((options = {}) => {
+	return {
+		name: TANSTACK_AI_INTEGRATION_NAME,
+		setup(client) {
+			invokeOrchestrionInstrumentation(client, tanstackAiModuleNames, instrumentTanstackAI, [options], { requiresTracingChannelBinding: false });
+			invokeOrchestrionInstrumentation(client, tanstackAiModuleNames, instrumentTanstackAIActivities, [options]);
+		}
+	};
+});
+let warnedOtelMiddleware = false;
+function instrumentTanstackAI(options) {
+	tracingChannel(CHANNELS.TANSTACK_AI_CHAT).start.subscribe((message) => {
+		safeChannelCallback(() => {
+			const data = message;
+			const call = data.arguments[0];
+			if (!isObjectLike(call)) return;
+			const existing = call.middleware;
+			if (existing !== void 0 && !Array.isArray(existing)) return;
+			if (existing?.some((entry) => isObjectLike(entry) && entry[TANSTACK_AI_MIDDLEWARE_BRAND])) return;
+			if (existing?.some((entry) => isObjectLike(entry) && entry.name === "otel")) warnOtelMiddleware();
+			data.arguments[0] = instrumentTanstackAIChatCall(options, call);
+		});
+	});
+}
+function instrumentTanstackAIActivities(options) {
+	for (const { channel, activity } of ACTIVITY_CHANNELS) bindTracingChannelToSpan(tracingChannel(channel), (data) => {
+		const call = data.arguments[0];
+		if (!isObjectLike(call)) return;
+		const [span, endSpan] = startTanstackAIActivitySpan(options, activity, call);
+		data._bugtrackEndSpan = endSpan;
+		return span;
+	}, { beforeSpanEnd: endActivitySpan });
+	bindTracingChannelToSpan(tracingChannel(CHANNELS.TANSTACK_AI_SUMMARIZE_STREAM), (data) => {
+		const call = data.arguments[0];
+		if (!isObjectLike(call) || !isNativeSummarizeStream(call)) return;
+		const [span, endSpan] = startTanstackAIActivitySpan(options, "summarize", call);
+		span.setAttribute(GEN_AI_RESPONSE_STREAMING, true);
+		data._bugtrackEndSpan = endSpan;
+		data.arguments[0] = wrapSummarizeStreamCall(call, span, (result) => {
+			data.result = result;
+		}, (error) => data._bugtrackEnd?.(error));
+		return span;
+	}, {
+		deferSpanEnd: ({ data, end }) => {
+			data._bugtrackEnd = end;
+			return true;
+		},
+		beforeSpanEnd: endActivitySpan
+	});
+}
+function endActivitySpan(_span, data) {
+	data._bugtrackEndSpan?.("error" in data ? { error: data.error } : { response: data.result });
+}
+function warnOtelMiddleware() {
+	if (warnedOtelMiddleware) return;
+	warnedOtelMiddleware = true;
+	consoleSandbox(() => {
+		console.warn("[BugTrack] `tanstackAIIntegration` is active and a `chat()` call also uses TanStack's otelMiddleware, so each run is recorded twice. Remove otelMiddleware to avoid duplicate spans.");
+	});
+}
+/**
+* Adds tracing for TanStack AI (`@tanstack/ai` >=1 <2): chats with their model calls and tool runs, embeddings, and
+* generations. The provider integrations (OpenAI, Anthropic, …) don't trace these model calls twice. Requires the
+* BugTrack runtime hook (`--import`) or a BugTrack bundler plugin.
+*
+* @example
+* ```javascript
+* BugTrack.init({
+*   integrations: [BugTrack.tanstackAIIntegration({ recordInputs: true, recordOutputs: true })],
+* });
+* ```
+*/
+const tanstackAIIntegration = /* @__PURE__ */ defineIntegration(_tanstackAIIntegration);
+// src/integrations/mcp-server.ts
+const INTEGRATION_NAME$15 = "McpServer";
+const _mcpServerIntegration = (() => {
+	return {
+		name: INTEGRATION_NAME$15,
+		setup(client) {
+			invokeOrchestrionInstrumentation(client, mcpServerModuleNames, subscribe$1, [], { requiresTracingChannelBinding: false });
+		}
+	};
+});
+function subscribe$1() {
+	for (const channel of [CHANNELS.MCP_SERVER_V2_CONSTRUCTOR, CHANNELS.MCP_SERVER_V1_CONSTRUCTOR]) tracingChannel(channel).end.subscribe((message) => {
+		safeChannelCallback(() => {
+			const { self } = message;
+			if (self) wrapMcpServerWithBugTrack(self);
+		});
+	});
+}
+/**
+* Adds tracing for MCP servers built with the MCP SDK (`@modelcontextprotocol/sdk` >=1.9.0 <2,
+* `@modelcontextprotocol/server` >=2 <3), without wrapping them in `wrapMcpServerWithBugTrack`. Requires the BugTrack
+* runtime hook (`--import`) or a BugTrack bundler plugin.
+*/
+const mcpServerIntegration = /* @__PURE__ */ defineIntegration(_mcpServerIntegration);
+// src/utils/tunnelServer.ts
+const tunnelServers = /* @__PURE__ */ new WeakSet();
+/**
+* Wraps a Node server's `emit` once, so requests to the tunnel `serveTunnelIntegration` serves are answered before
+* any of the app's `request` listeners run. A listener for the `http.server.request.start` diagnostics channel, which
+* Node publishes right before it emits each request, so even the first request is answered. Only without core's HTTP
+* server instrumentation, whose own `emit` wrapper answers them otherwise.
+*
+* It never throws, since Node rethrows a channel listener's error as an uncaught exception.
+*/
+function instrumentTunnelServer(message) {
+	try {
+		const server = message?.server;
+		if (!server || tunnelServers.has(server) || httpServerHandlesTunnel()) return;
+		tunnelServers.add(server);
+		const originalEmit = server.emit;
+		server.emit = function(event, ...data) {
+			const [request, response] = data;
+			if (event === "request" && handleServedNodeTunnelRequest(request, response)) return true;
+			return originalEmit.call(this, event, ...data);
+		};
+	} catch (error) {
+		DEBUG_BUILD && debug.error("BugTrack tunnel: failed to instrument a server", error);
+	}
+}
+// src/integrations/serveTunnel.ts
+let isSubscribed = false;
+/**
+* Lets every `node:http` server answer managed tunnel requests before the app sees them, whatever framework runs on
+* it. Nothing is answered unless the tunnel is on, through `serveTunnelIntegration` or a framework SDK.
+*/
+function instrumentTunnelServers() {
+	if (isSubscribed) return;
+	isSubscribed = true;
+	setNodeTunnelHandler(handleServedNodeTunnelRequest);
+	subscribe(HTTP_ON_SERVER_REQUEST, instrumentTunnelServer);
+}
+/**
+* Makes a `serveTunnelIntegration` that, unless `intercept` is off, also runs `instrumentRuntimeServers` to answer
+* tunnel requests on the runtime's own servers, like `Bun.serve` or `Deno.serve`.
+*/
+function makeServeTunnelIntegration(instrumentRuntimeServers) {
+	return defineIntegration((options = {}) => {
+		return {
+			...serveTunnelIntegration(options),
+			setupOnce() {
+				if (options.intercept !== false) {
+					instrumentTunnelServers();
+					instrumentRuntimeServers?.();
+				}
+			}
+		};
+	});
+}
+// src/utils/module.ts
+/** normalizes Windows paths */
+function normalizeWindowsPath(path) {
+	return path.replace(/^[A-Z]:/, "").replace(/\\/g, "/");
+}
+/** Creates a function that gets the module name from a filename */
+function createGetModuleFromFilename(basePath = process.argv[1] ? dirname(process.argv[1]) : process.cwd(), isWindows = sep === "\\") {
+	const normalizedBase = isWindows ? normalizeWindowsPath(basePath) : basePath;
+	return (filename) => {
+		if (!filename) return;
+		const normalizedFilename = isWindows ? normalizeWindowsPath(filename) : filename;
+		let { dir, base: file, ext } = posix.parse(normalizedFilename);
+		if (ext === ".js" || ext === ".mjs" || ext === ".cjs") file = file.slice(0, ext.length * -1);
+		const decodedFile = decodeURIComponent(file);
+		if (!dir) dir = ".";
+		const n = dir.lastIndexOf("/node_modules");
+		if (n > -1) return `${dir.slice(n + 14).replace(/\//g, ".")}:${decodedFile}`;
+		if (dir.startsWith(normalizedBase)) {
+			const moduleName = dir.slice(normalizedBase.length + 1).replace(/\//g, ".");
+			return moduleName ? `${moduleName}:${decodedFile}` : decodedFile;
+		}
+		return decodedFile;
+	};
+}
+// src/integrations/lru-memoizer.ts
+const INTEGRATION_NAME$14 = "LruMemoizer";
+const _lruMemoizerIntegration = (() => {
+	return {
+		name: INTEGRATION_NAME$14,
+		setup(client) {
+			invokeOrchestrionInstrumentation(client, lruMemoizerModuleNames, instrumentLruMemoizer, []);
+		}
+	};
+});
+function instrumentLruMemoizer() {
+	bindTracingChannelToSpan(tracingChannel(CHANNELS.LRU_MEMOIZER_LOAD), () => void 0);
+}
+/**
+* Keeps the right BugTrack context in callbacks of memoized functions (`lru-memoizer` >=2.1.0 <4), so errors and spans
+* are linked to the request that caused them. Requires the BugTrack runtime hook (`--import`) or a BugTrack bundler plugin.
+*/
+const lruMemoizerIntegration = /* @__PURE__ */ defineIntegration(_lruMemoizerIntegration);
+// src/integrations/mongodb/mongodb-span.ts
+const DB_SYSTEM_VALUE_MONGODB = "mongodb";
+/**
+* Replaces every leaf value in the command object with '?', keeping keys
+* and Mongo operators. hides PII and improves grouping. Reproduced from
+* the OTel instrumentation.
+*/
+function serializeDbStatement(commandObj) {
+	return JSON.stringify(scrubStatement(commandObj));
+}
+function scrubStatement(value) {
+	if (Array.isArray(value)) return value.map((element) => scrubStatement(element));
+	if (isCommandObj(value)) {
+		const scrubbed = {};
+		for (const key of Object.keys(value)) scrubbed[key] = scrubStatement(value[key]);
+		return scrubbed;
+	}
+	return "?";
+}
+function isCommandObj(value) {
+	return isObjectLike(value) && !isBuffer(value);
+}
+function isBuffer(value) {
+	return typeof Buffer !== "undefined" && Buffer.isBuffer(value);
+}
+/**
+* Build span attributes for a mongodb v4+ command from the connection
+* context, namespace and command.
+*/
+function getV4SpanAttributes(connectionCtx, ns, command, operation, origin) {
+	let host;
+	let port;
+	if (connectionCtx) {
+		const hostParts = typeof connectionCtx.address === "string" ? connectionCtx.address.split(":") : "";
+		if (hostParts.length === 2) {
+			host = hostParts[0];
+			port = hostParts[1];
+		}
+	}
+	let commandObj;
+	if (command?.documents?.[0]) commandObj = command.documents[0];
+	else if (command?.cursors) commandObj = command.cursors;
+	else commandObj = command;
+	return getSpanAttributes(ns.db, ns.collection, host, port, commandObj, operation, origin);
+}
+/**
+* Shared attribute builder used by both the v3 topology path and the v4+
+* connection path.
+*/
+function getSpanAttributes(dbName, dbCollection, host, port, commandObj, operation, origin) {
+	const attributes = {
+		[BUGTRACK_ORIGIN]: origin,
+		[DB_SYSTEM_NAME]: DB_SYSTEM_VALUE_MONGODB,
+		[DB_NAMESPACE]: dbName,
+		[DB_COLLECTION_NAME]: dbCollection,
+		[DB_OPERATION_NAME]: operation,
+		[DB_CONNECTION_STRING]: `mongodb://${host}:${port}/${dbName}`
+	};
+	if (host && port) {
+		attributes[SERVER_ADDRESS] = host;
+		const portNumber = parseInt(port, 10);
+		if (!isNaN(portNumber)) attributes[SERVER_PORT] = portNumber;
+	}
+	if (commandObj && getActiveSpan()?.isRecording()) try {
+		attributes[DB_QUERY_TEXT] = serializeDbStatement(commandObj);
+	} catch {}
+	return attributes;
+}
+/**
+* Determine the operation name for a mongodb v3 `command` from the command
+* document, mirroring the vendored instrumentation. Returns `undefined` for
+* commands it doesn't classify (e.g. `endSessions`).
+*/
+function getV3CommandOperation(command) {
+	if (command.createIndexes !== void 0) return "createIndexes";
+	else if (command.findandmodify !== void 0) return "findAndModify";
+	else if (command.ismaster !== void 0) return "isMaster";
+	else if (command.count !== void 0) return "count";
+	else if (command.aggregate !== void 0) return "aggregate";
+}
+/**
+* Build span attributes for a mongodb v3 operation from the topology,
+* namespace string and command.
+*/
+function getV3SpanAttributes(ns, topology, command, operation, origin) {
+	let host;
+	let port;
+	if (topology?.s) {
+		host = topology.s.options?.host ?? topology.s.host;
+		port = (topology.s.options?.port ?? topology.s.port)?.toString();
+		if (host == null || port == null) {
+			const address = topology.description?.address;
+			if (address) {
+				const segments = address.split(":");
+				host = segments[0];
+				port = segments[1];
+			}
+		}
+	}
+	const [dbName, dbCollection] = ns.toString().split(".");
+	const commandObj = command?.query ?? command?.q ?? command;
+	return getSpanAttributes(dbName, dbCollection, host, port, commandObj, operation, origin);
+}
+/**
+* Start a mongodb client span on the stable conventions.
+*
+* The `db` op is set explicitly rather than relying on `inferDbSpanData`,
+* to support platforms that lack it (ie, Deno).
+*/
+function startMongoSpan(attributes) {
+	const operation = attributes[DB_OPERATION_NAME];
+	const target = attributes[DB_COLLECTION_NAME] || attributes[DB_NAMESPACE];
+	const client = getClient();
+	const name = client && hasSpanStreamingEnabled(client) ? operation && target ? `${operation} ${target}` : target || DB_SYSTEM_VALUE_MONGODB : attributes[DB_QUERY_TEXT] || `mongodb.${attributes[DB_OPERATION_NAME] || "command"}`;
+	return startInactiveSpan({
+		name,
+		onlyIfParent: true,
+		attributes: {
+			[BUGTRACK_OP]: DB,
+			[BUGTRACK_KIND]: "client",
+			...attributes
+		}
+	});
+}
+// src/integrations/mongodb/index.ts
+const INTEGRATION_NAME$13 = "Mongo";
+const ORIGIN$14 = "auto.db.mongo";
+const V3_DEDICATED_COMMANDS = /* @__PURE__ */ new Set([
+	"insert",
+	"update",
+	"delete",
+	"find",
+	"getMore",
+	"killCursors"
+]);
+const _mongoIntegration = (() => {
+	return {
+		name: INTEGRATION_NAME$13,
+		setup(client) {
+			invokeOrchestrionInstrumentation(client, mongodbModuleNames, instrumentMongodb, []);
+		}
+	};
+});
+function instrumentMongodb() {
+	subscribeV4Command();
+	subscribeV4Checkout();
+	subscribeV3Wireprotocol();
+}
+/**
+* `Connection.prototype.command` (mongodb >=4.0) one span per command.
+* Handles both the >=6.4 promise form and the >=4.0 <6.4 callback form
+* (both publish to this channel).
+*/
+function subscribeV4Command() {
+	bindTracingChannelToSpan(tracingChannel(CHANNELS.MONGODB_COMMAND), (data) => {
+		const args = data.arguments ?? [];
+		const ns = args[0];
+		const cmd = args[1];
+		if (!ns || !cmd || typeof cmd !== "object" || cmd.ismaster || cmd.hello) return;
+		const operation = Object.keys(cmd)[0];
+		return startMongoSpan(getV4SpanAttributes(data.self, ns, cmd, operation, ORIGIN$14));
+	});
+}
+/**
+* `ConnectionPool.prototype.checkOut` (mongodb 4.0 - 6.3, callback form).
+* Creates no span (`getSpan` returns `undefined`) but the binding re-runs
+* the checkout callback under the caller's captured context, so the pooled
+* `command()` invoked inside it re-inherits the active span.
+*/
+function subscribeV4Checkout() {
+	bindTracingChannelToSpan(tracingChannel(CHANNELS.MONGODB_CHECKOUT), () => void 0);
+}
+/**
+* mongodb >=3.3 <4 had no unified `command`; each operation is a separate
+* `lib/core/wireprotocol` function with its own argument layout, so each
+* channel extracts topology/namespace/command/op differently before building
+* the span.
+*/
+function subscribeV3Wireprotocol() {
+	for (const operation of [
+		"insert",
+		"update",
+		"remove"
+	]) bindV3(operation === "insert" ? CHANNELS.MONGODB_V3_INSERT : operation === "update" ? CHANNELS.MONGODB_V3_UPDATE : CHANNELS.MONGODB_V3_REMOVE, (args) => ({
+		topology: args[0],
+		ns: args[1],
+		command: args[2]?.[0],
+		operation
+	}));
+	bindV3(CHANNELS.MONGODB_V3_COMMAND, (args) => {
+		const command = args[2];
+		const type = command ? Object.keys(command)[0] : void 0;
+		if (type && V3_DEDICATED_COMMANDS.has(type)) return;
+		return {
+			topology: args[0],
+			ns: args[1],
+			command,
+			operation: command ? getV3CommandOperation(command) : void 0
+		};
+	});
+	bindV3(CHANNELS.MONGODB_V3_QUERY, (args) => ({
+		topology: args[0],
+		ns: args[1],
+		command: args[2],
+		operation: "find"
+	}));
+	bindV3(CHANNELS.MONGODB_V3_GET_MORE, (args) => ({
+		topology: args[0],
+		ns: args[1],
+		command: args[2]?.cmd,
+		operation: "getMore"
+	}));
+}
+function bindV3(channelName, extract) {
+	bindTracingChannelToSpan(tracingChannel(channelName), (data) => {
+		const args = data.arguments;
+		if (!args) return;
+		const info = extract(args);
+		if (!info || typeof info.ns !== "string") return;
+		return startMongoSpan(getV3SpanAttributes(info.ns, info.topology, info.command, info.operation, ORIGIN$14));
+	});
+}
+/**
+* Adds tracing for operations run with the `mongodb` driver (>=3.3.0 <9). Query values are scrubbed. Requires the
+* BugTrack runtime hook (`--import`) or a BugTrack bundler plugin.
+*/
+const mongoIntegration = /* @__PURE__ */ defineIntegration(_mongoIntegration);
+// src/integrations/mongoose/mongoose-dc-subscriber.ts
+const MONGOOSE_DC_CHANNEL_QUERY = "mongoose:query";
+const MONGOOSE_DC_CHANNEL_AGGREGATE = "mongoose:aggregate";
+const MONGOOSE_DC_CHANNEL_MODEL_SAVE = "mongoose:model:save";
+const MONGOOSE_DC_CHANNEL_MODEL_INSERT_MANY = "mongoose:model:insertMany";
+const MONGOOSE_DC_CHANNEL_MODEL_BULK_WRITE = "mongoose:model:bulkWrite";
+const MONGOOSE_DC_CHANNEL_CURSOR_NEXT = "mongoose:cursor:next";
+const ORIGIN$13 = "auto.db.mongoose.native_channel";
+const DB_SYSTEM_NAME_VALUE_MONGODB$1 = "mongodb";
+const MAX_REDACTION_DEPTH = 10;
+let subscribed$1 = false;
+/**
+* Subscribe BugTrack span handlers to mongoose's diagnostics-channel events
+* (`mongoose:query`, `:aggregate`, `:model:save`, `:model:insertMany`,
+* `:model:bulkWrite`, `:cursor:next`), published by mongoose >= 9.7.0.
+*
+* On older mongoose versions the channels are never published to, so the
+* subscribers are inert — there is no double-instrumentation against the
+* IITM-based vendored patcher, which is gated to `< 9.7.0`.
+*
+* Idempotent: subsequent calls are a no-op.
+*/
+function subscribeMongooseDiagnosticChannels(tracingChannel) {
+	if (subscribed$1) return;
+	subscribed$1 = true;
+	try {
+		setupChannel(tracingChannel, MONGOOSE_DC_CHANNEL_QUERY);
+		setupChannel(tracingChannel, MONGOOSE_DC_CHANNEL_AGGREGATE);
+		setupChannel(tracingChannel, MONGOOSE_DC_CHANNEL_MODEL_SAVE);
+		setupChannel(tracingChannel, MONGOOSE_DC_CHANNEL_MODEL_INSERT_MANY);
+		setupChannel(tracingChannel, MONGOOSE_DC_CHANNEL_MODEL_BULK_WRITE);
+		setupChannel(tracingChannel, MONGOOSE_DC_CHANNEL_CURSOR_NEXT);
+	} catch {
+		DEBUG_BUILD && debug.log("Mongoose node:diagnostics_channel subscription failed.");
+	}
+}
+function setupChannel(tracingChannel, channelName) {
+	bindTracingChannelToSpan(tracingChannel(channelName), (data) => {
+		const collection = data.collection;
+		const queryText = redactMongoQuery(data.args?.pipeline ?? data.args?.filter);
+		const batchSize = getBatchSize(data);
+		const client = getClient();
+		const target = collection || data.database;
+		const name = client && hasSpanStreamingEnabled(client) ? target ? `${data.operation} ${target}` : DB_SYSTEM_NAME_VALUE_MONGODB$1 : collection ? `mongoose.${collection}.${data.operation}` : `mongoose.${data.operation}`;
+		return startInactiveSpan({
+			name,
+			attributes: {
+				[BUGTRACK_ORIGIN]: ORIGIN$13,
+				[BUGTRACK_OP]: DB,
+				[DB_SYSTEM_NAME]: DB_SYSTEM_NAME_VALUE_MONGODB$1,
+				[DB_OPERATION_NAME]: data.operation,
+				[DB_COLLECTION_NAME]: collection ?? void 0,
+				[DB_NAMESPACE]: data.database ?? void 0,
+				[DB_QUERY_TEXT]: queryText ?? void 0,
+				[DB_OPERATION_BATCH_SIZE]: batchSize ?? void 0,
+				[SERVER_ADDRESS]: data.serverAddress ?? void 0,
+				[SERVER_PORT]: data.serverPort ?? void 0
+			}
+		});
+	});
+}
+/**
+* `db.operation.batch.size` is only meaningful for genuine batch operations.
+* Mongoose's cursor `batchSize` is a fetch-tuning option, not a batch operation
+* size, so it is intentionally excluded here.
+*/
+function getBatchSize(data) {
+	const args = data.args;
+	const batch = data.operation === "insertMany" ? args?.docs : data.operation === "bulkWrite" ? args?.ops : void 0;
+	return Array.isArray(batch) && batch.length > 1 ? batch.length : void 0;
+}
+/**
+* Serialize a mongoose filter/pipeline into `db.query.text` while stripping every
+* value: keys and Mongo operators (`$gt`, `$in`, …) are preserved, leaf values
+* become `'?'`. Mongoose does not sanitize its channel payload, so this prevents
+* raw user data (potential PII) from leaving the process. Returns `undefined`
+* (rather than throwing) on anything it cannot serialize.
+*/
+function redactMongoQuery(value) {
+	if (value == null) return;
+	try {
+		const redacted = redactValue(value, 0);
+		const text = JSON.stringify(redacted);
+		return text == null || text === "{}" || text === "[]" ? void 0 : text;
+	} catch {
+		return;
+	}
+}
+function redactValue(value, depth) {
+	if (depth > MAX_REDACTION_DEPTH) return "?";
+	if (Array.isArray(value)) return value.map((item) => redactValue(item, depth + 1));
+	if (isObjectLike(value)) {
+		const out = {};
+		for (const key of Object.keys(value)) out[key] = redactValue(value[key], depth + 1);
+		return out;
+	}
+	return "?";
+}
+// src/integrations/mongoose/mongoose-legacy-span.ts
+const DB_SYSTEM_NAME_VALUE_MONGODB = "mongodb";
+/**
+* Start a mongoose client span reproducing the vendored
+* `@opentelemetry/instrumentation-mongoose` span shape, on the stable
+* conventions. `db.system.name` deliberately deviates from what the OTel
+* instrumentation emitted: mongoose is an ODM, the database system is mongodb.
+*
+* Shared by the vendored OTel/IITM instrumentation (`@bugtrack/node`) and the
+* orchestrion channel subscriber so the two emit an identical span shape,
+* differing only by `origin`.
+*/
+function startMongooseLegacySpan({ collection, modelName, operation, origin, parentSpan }) {
+	const collectionName = collection?.name;
+	const namespace = collection?.conn?.name;
+	const attributes = {
+		[BUGTRACK_OP]: DB,
+		[BUGTRACK_KIND]: "client",
+		[DB_COLLECTION_NAME]: collectionName,
+		[DB_NAMESPACE]: namespace,
+		[DB_USER]: collection?.conn?.user,
+		[SERVER_ADDRESS]: collection?.conn?.host,
+		[SERVER_PORT]: collection?.conn?.port,
+		[DB_OPERATION_NAME]: operation,
+		[DB_SYSTEM_NAME]: DB_SYSTEM_NAME_VALUE_MONGODB,
+		[BUGTRACK_ORIGIN]: origin
+	};
+	const client = getClient();
+	const target = collectionName || namespace;
+	const name = client && hasSpanStreamingEnabled(client) ? target ? `${operation} ${target}` : DB_SYSTEM_NAME_VALUE_MONGODB : `mongoose.${modelName}.${operation}`;
+	return startInactiveSpan({
+		name,
+		attributes,
+		parentSpan
+	});
+}
+// src/integrations/mongoose/index.ts
+const INTEGRATION_NAME$12 = "Mongoose";
+const ORIGIN$12 = "auto.db.mongoose";
+const STORED_PARENT_SPAN = /* @__PURE__ */ new WeakMap();
+let orchestrionSubscribed = false;
+const _mongooseIntegration = (() => {
+	return {
+		name: INTEGRATION_NAME$12,
+		setupOnce() {
+			if (!tracingChannel) return;
+			subscribeMongooseDiagnosticChannels(tracingChannel);
+		},
+		setup(client) {
+			invokeOrchestrionInstrumentation(client, mongooseModuleNames, subscribeOrchestrionMongooseChannels, []);
+		}
+	};
+});
+function subscribeOrchestrionMongooseChannels() {
+	if (orchestrionSubscribed) return;
+	orchestrionSubscribed = true;
+	for (const channelName of MONGOOSE_CONTEXT_CAPTURE_CHANNELS) channel(channelName).subscribe({ start(message) {
+		stashParentSpan(message.self);
+	} });
+	channel(CHANNELS.MONGOOSE_MODEL_AGGREGATE).subscribe({ end(message) {
+		const result = message.result;
+		if (result && typeof result === "object") stashParentSpan(result);
+	} });
+	bindExecSpan(CHANNELS.MONGOOSE_QUERY_EXEC, (self) => {
+		const query = self;
+		return startSpan(query.mongooseCollection, query.model?.modelName, query.op ?? "exec", STORED_PARENT_SPAN.get(self));
+	});
+	bindExecSpan(CHANNELS.MONGOOSE_AGGREGATE_EXEC, (self) => {
+		const model = self._model;
+		return startSpan(model?.collection, model?.modelName, "aggregate", STORED_PARENT_SPAN.get(self));
+	});
+	bindExecSpan(CHANNELS.MONGOOSE_MODEL_SAVE, (self) => {
+		const ctor = self.constructor;
+		return startSpan(ctor.collection, ctor.modelName, "save");
+	});
+	bindExecSpan(CHANNELS.MONGOOSE_MODEL_REMOVE, (self) => {
+		const ctor = self.constructor;
+		return startSpan(ctor.collection, ctor.modelName, "remove");
+	});
+	bindExecSpan(CHANNELS.MONGOOSE_MODEL_INSERT_MANY, (self) => {
+		const model = self;
+		return startSpan(model.collection, model.modelName, "insertMany");
+	});
+	bindExecSpan(CHANNELS.MONGOOSE_MODEL_BULK_WRITE, (self) => {
+		const model = self;
+		return startSpan(model.collection, model.modelName, "bulkWrite");
+	});
+}
+function startSpan(collection, modelName, operation, parentSpan) {
+	return startMongooseLegacySpan({
+		collection,
+		modelName,
+		operation,
+		origin: ORIGIN$12,
+		parentSpan
+	});
+}
+function channel(channelName) {
+	return tracingChannel(channelName);
+}
+function bindExecSpan(channelName, getSpan) {
+	bindTracingChannelToSpan(tracingChannel(channelName), (data) => {
+		const self = data.self;
+		if (!self) return;
+		return getSpan(self);
+	});
+}
+function stashParentSpan(self) {
+	const active = getActiveSpan();
+	if (self && active) STORED_PARENT_SPAN.set(self, active);
+}
+/**
+* Adds tracing for Mongoose (>=5.9.7) model and query operations. Versions before 9.7 require the BugTrack runtime
+* hook (`--import`) or a BugTrack bundler plugin.
+*/
+const mongooseIntegration = /* @__PURE__ */ defineIntegration(_mongooseIntegration);
+// src/integrations/mistral.ts
+const INTEGRATION_NAME$11 = MISTRAL_INTEGRATION_NAME;
+const INSTRUMENTED_CHANNELS$1 = /* @__PURE__ */ (() => [
+	{
+		channel: CHANNELS.MISTRAL_CHAT,
+		operation: "chat",
+		streaming: false
+	},
+	{
+		channel: CHANNELS.MISTRAL_CHAT_STREAM,
+		operation: "chat",
+		streaming: true
+	},
+	{
+		channel: CHANNELS.MISTRAL_EMBEDDINGS,
+		operation: "embeddings",
+		streaming: false
+	},
+	{
+		channel: CHANNELS.MISTRAL_AGENTS,
+		operation: "invoke_agent",
+		streaming: false
+	},
+	{
+		channel: CHANNELS.MISTRAL_AGENTS_STREAM,
+		operation: "invoke_agent",
+		streaming: true
+	}
+])();
+const _mistralAIIntegration = ((options = {}) => {
+	return {
+		name: INTEGRATION_NAME$11,
+		setup(client) {
+			invokeOrchestrionInstrumentation(client, mistralModuleNames, instrumentMistral, [options]);
+		}
+	};
+});
+function instrumentMistral(options) {
+	for (const { channel, operation, streaming } of INSTRUMENTED_CHANNELS$1) bindTracingChannelToSpan(tracingChannel(channel), (data) => createGenAiSpan$1(data, operation, streaming, options), {
+		beforeSpanEnd: (span, data) => {
+			if ("error" in data) markCancelledIfAborted(span, getMistralRequestSignal(data.arguments?.[1]));
+			addResponseAttributes$4(span, data.result, !!data._bugtrackRecordOutputs);
+			data._bugtrackOnSpanEnd?.("error" in data ? { error: data.error } : { response: data.result });
+		},
+		deferSpanEnd: ({ span, data }) => streaming && instrumentEventStream(data.result, span, !!data._bugtrackRecordOutputs, getMistralRequestSignal(data.arguments?.[1]), data._bugtrackOnSpanEnd)
+	});
+}
+/**
+* Build the span for an instrumented Mistral call.
+* Returning `undefined` opts the payload out so no span is opened.
+*/
+function createGenAiSpan$1(data, operation, streaming, options) {
+	if (shouldSkipAiProviderSpan(INTEGRATION_NAME$11)) return;
+	const args = data.arguments ?? [];
+	const params = args[0];
+	const call = {
+		operation,
+		request: params
+	};
+	const { recordInputs, recordOutputs } = resolveGenAiCallRecording(options, call);
+	data._bugtrackRecordOutputs = recordOutputs;
+	const attributes = extractRequestAttributes$4(args, operation, recordInputs, streaming);
+	attributes[BUGTRACK_ORIGIN] = MISTRAL_ORIGIN;
+	const span = startInactiveSpan({
+		name: getSpanName$2(operation, attributes),
+		op: getGenAiSpanOp(operation),
+		attributes
+	});
+	if (recordInputs && params) addRequestAttributes$1(span, params, operation);
+	runGenAiSpanStart(options, span, call);
+	data._bugtrackOnSpanEnd = (result) => runGenAiSpanEnd(options, span, call, result);
+	return span;
+}
+/**
+* Adds tracing for calls made with the Mistral AI SDK (`@mistralai/mistralai` >=2 <5). Requires the BugTrack runtime hook
+* (`--import`) or a BugTrack bundler plugin.
+*/
+const mistralAIIntegration = /* @__PURE__ */ defineIntegration(_mistralAIIntegration);
+// src/ai/openrouter/constants.ts
+const OPENROUTER_INTEGRATION_NAME = "OpenRouter";
+const OPENROUTER_PROVIDER_NAME = "openrouter";
+const OPENROUTER_ORIGIN = "auto.ai.openrouter";
+// src/ai/openrouter/utils.ts
+/**
+* Reads the request body from the first argument of `chat.send`. The SDK nests the body under `chatRequest`, next to
+* the request headers.
+*/
+function getChatRequest(args) {
+	const request = args?.[0];
+	return isObjectLike(request) && isObjectLike(request.chatRequest) ? request.chatRequest : void 0;
+}
+/**
+* Reads the caller's signal from the SDK's request options. The SDK spreads `options` over `options.fetchOptions`, so
+* a top-level `signal` wins.
+*/
+function getOpenRouterRequestSignal(requestOptions) {
+	const options = requestOptions;
+	return options?.signal ?? options?.fetchOptions?.signal;
+}
+/** Builds the span name. A request without a model leaves it out, as OpenRouter then picks the account default. */
+function getSpanName(operationName, attributes) {
+	const model = attributes[GEN_AI_REQUEST_MODEL];
+	return typeof model === "string" ? `${operationName} ${model}` : operationName;
+}
+/** Request attributes known when the span starts. Request fields are camelCase, as the SDK takes them. */
+function extractRequestAttributes(request, operationName, recordInputs) {
+	const attributes = {
+		[GEN_AI_PROVIDER_NAME]: OPENROUTER_PROVIDER_NAME,
+		[GEN_AI_OPERATION_NAME]: operationName,
+		[BUGTRACK_ORIGIN]: OPENROUTER_ORIGIN,
+		[GEN_AI_REQUEST_STREAM_ATTRIBUTE]: request?.stream === true
+	};
+	if (!request) return attributes;
+	if (typeof request.model === "string") attributes[GEN_AI_REQUEST_MODEL] = request.model;
+	if (typeof request.temperature === "number") attributes[GEN_AI_REQUEST_TEMPERATURE] = request.temperature;
+	if (typeof request.topP === "number") attributes[GEN_AI_REQUEST_TOP_P] = request.topP;
+	if (typeof request.topK === "number") attributes[GEN_AI_REQUEST_TOP_K] = request.topK;
+	const maxTokens = request.maxCompletionTokens ?? request.maxTokens;
+	if (typeof maxTokens === "number") attributes[GEN_AI_REQUEST_MAX_TOKENS] = maxTokens;
+	if (typeof request.frequencyPenalty === "number") attributes[GEN_AI_REQUEST_FREQUENCY_PENALTY] = request.frequencyPenalty;
+	if (typeof request.presencePenalty === "number") attributes[GEN_AI_REQUEST_PRESENCE_PENALTY] = request.presencePenalty;
+	if (typeof request.seed === "number") attributes[GEN_AI_REQUEST_SEED] = request.seed;
+	if (recordInputs) {
+		if (Array.isArray(request.tools) && request.tools.length > 0) attributes[GEN_AI_TOOL_DEFINITIONS] = stringify(request.tools);
+		if (Array.isArray(request.messages) && request.messages.length > 0) {
+			const { systemInstructions, filteredMessages } = extractSystemInstructions(request.messages);
+			if (systemInstructions) attributes[GEN_AI_SYSTEM_INSTRUCTIONS] = systemInstructions;
+			attributes[GEN_AI_INPUT_MESSAGES] = stringify(filteredMessages);
+		}
+	}
+	return attributes;
+}
+/** Records a chat completion as the SDK returns it, with camelCase fields. */
+function addResponseAttributes(span, result, recordOutputs) {
+	if (!isObjectLike(result)) return;
+	const attrs = {};
+	if (typeof result.id === "string") attrs[GEN_AI_RESPONSE_ID] = result.id;
+	if (typeof result.model === "string") attrs[GEN_AI_RESPONSE_MODEL] = result.model;
+	if (isObjectLike(result.usage)) Object.assign(attrs, getUsageAttributes(result.usage));
+	const choices = Array.isArray(result.choices) ? result.choices.filter(isObjectLike) : [];
+	const finishReasons = choices.map((choice) => choice.finishReason).filter((reason) => typeof reason === "string");
+	if (finishReasons.length > 0) attrs[GEN_AI_RESPONSE_FINISH_REASONS] = JSON.stringify(finishReasons);
+	span.setAttributes(attrs);
+	if (recordOutputs) setOutputMessagesAttribute(span, choices.map(toOutputMessage));
+}
+function toOutputMessage(choice) {
+	const message = isObjectLike(choice.message) ? choice.message : void 0;
+	return {
+		responseText: contentToString(message?.content),
+		parts: isObjectLike(message?.audio) ? [{
+			type: "blob",
+			modality: "audio"
+		}] : void 0,
+		toolCalls: Array.isArray(message?.toolCalls) ? message.toolCalls : void 0
+	};
+}
+function getUsageAttributes(usage) {
+	const promptDetails = isObjectLike(usage.promptTokensDetails) ? usage.promptTokensDetails : {};
+	const completionDetails = isObjectLike(usage.completionTokensDetails) ? usage.completionTokensDetails : {};
+	const attrs = getTokenUsageAttributes(asNumber$1(usage.promptTokens), asNumber$1(usage.completionTokens), asNumber$1(promptDetails.cacheWriteTokens), asNumber$1(promptDetails.cachedTokens), asNumber$1(usage.totalTokens));
+	const reasoningTokens = asNumber$1(completionDetails.reasoningTokens);
+	if (reasoningTokens !== void 0) attrs[GEN_AI_USAGE_REASONING_OUTPUT_TOKENS] = reasoningTokens;
+	const cost = getTotalCost(usage);
+	if (cost !== void 0) attrs[GEN_AI_COST_TOTAL_TOKENS] = cost;
+	return attrs;
+}
+/**
+* The USD cost of the call. With a provider key of the user's own (BYOK), `cost` is only the OpenRouter fee and the
+* provider bills the inference itself, reported as `costDetails.upstreamInferenceCost`.
+*/
+function getTotalCost(usage) {
+	const cost = asNumber$1(usage.cost);
+	if (cost === void 0 || usage.isByok !== true) return cost;
+	return cost + ((isObjectLike(usage.costDetails) ? asNumber$1(usage.costDetails.upstreamInferenceCost) : void 0) ?? 0);
+}
+function asNumber$1(value) {
+	return typeof value === "number" && Number.isFinite(value) ? value : void 0;
+}
+// src/ai/openrouter/streaming.ts
+function processToolCalls(toolCalls, choice) {
+	for (const toolCall of toolCalls) {
+		if (!isObjectLike(toolCall) || !isObjectLike(toolCall.function)) continue;
+		const fn = toolCall.function;
+		const name = typeof fn.name === "string" ? fn.name : void 0;
+		const args = typeof fn.arguments === "string" ? fn.arguments : "";
+		const key = getToolCallKey(toolCall, name, {
+			calls: choice.toolCalls,
+			keyByIndex: choice.keyByIndex,
+			lastKey: choice.lastToolCallKey
+		});
+		choice.lastToolCallKey = key;
+		const existing = choice.toolCalls.get(key);
+		if (existing) existing.function.arguments += args;
+		else choice.toolCalls.set(key, {
+			id: typeof toolCall.id === "string" ? toolCall.id : void 0,
+			type: typeof toolCall.type === "string" ? toolCall.type : void 0,
+			function: {
+				name,
+				arguments: args
+			}
+		});
+	}
+}
+function processChunk(chunk, state, recordOutputs, span) {
+	state.id ?? (state.id = chunk.id);
+	state.model ?? (state.model = chunk.model);
+	if (isObjectLike(chunk.usage)) state.usage = chunk.usage;
+	if (isObjectLike(chunk.error)) state.error = chunk.error;
+	for (const delta of Array.isArray(chunk.choices) ? chunk.choices : []) {
+		if (!isObjectLike(delta)) continue;
+		const index = typeof delta.index === "number" ? delta.index : 0;
+		let choice = state.choices.get(index);
+		if (!choice) {
+			choice = {
+				content: "",
+				audio: false,
+				toolCalls: /* @__PURE__ */ new Map(),
+				keyByIndex: /* @__PURE__ */ new Map()
+			};
+			state.choices.set(index, choice);
+		}
+		const message = isObjectLike(delta.delta) ? delta.delta : {};
+		const content = typeof message.content === "string" ? message.content : "";
+		const toolCalls = Array.isArray(message.toolCalls) ? message.toolCalls : [];
+		const reasoningDetails = Array.isArray(message.reasoningDetails) ? message.reasoningDetails : [];
+		const audio = isObjectLike(message.audio) ? message.audio : void 0;
+		if (content || toolCalls.length || message.reasoning || message.refusal || reasoningDetails.some((detail) => isObjectLike(detail) && (detail.type !== "reasoning.text" || detail.text)) || audio?.data || audio?.transcript) recordTimeToFirstChunk(span);
+		if (recordOutputs) {
+			var _choice;
+			choice.content += content;
+			(_choice = choice).audio || (_choice.audio = !!audio);
+			processToolCalls(toolCalls, choice);
+		}
+		if (typeof delta.finishReason === "string") choice.finishReason = delta.finishReason;
+	}
+}
+/** The accumulated stream in the shape of a chat completion, so it is recorded like one. */
+function toChatResult(state) {
+	return {
+		id: state.id,
+		model: state.model,
+		usage: state.usage,
+		choices: [...state.choices.entries()].sort(([a], [b]) => a - b).map(([, choice]) => ({
+			finishReason: choice.finishReason,
+			message: {
+				content: choice.content || void 0,
+				audio: choice.audio ? {} : void 0,
+				toolCalls: choice.toolCalls.size ? [...choice.toolCalls.values()] : void 0
+			}
+		}))
+	};
+}
+/**
+* Instruments a streamed chat completion in place: records the response as the stream is read and ends `span`
+* when it finishes. OpenRouter reports an error that happens mid-stream as a chunk with an `error`, not as a
+* failed read, so that chunk fails the span too.
+*
+* Returns `false` for a value that is not a stream, leaving it untouched.
+*/
+function instrumentChatStream(stream, span, recordOutputs, abortSignal, onEnd) {
+	const state = { choices: /* @__PURE__ */ new Map() };
+	return traceEventStream(stream, (chunk) => isObjectLike(chunk) && processChunk(chunk, state, recordOutputs, span), (result) => {
+		span.setAttribute(GEN_AI_RESPONSE_STREAMING, true);
+		addResponseAttributes(span, toChatResult(state), recordOutputs);
+		const { error } = state;
+		if ("error" in result) span.setStatus(getErrorStatus(abortSignal));
+		else if (error) {
+			const status = typeof error.code === "number" ? getSpanStatusFromHttpCode(error.code) : void 0;
+			span.setStatus(status?.code === SPAN_STATUS_ERROR ? status : getErrorStatus(void 0));
+		}
+		onEnd("error" in result ? result : error ? { error } : {});
+		span.end();
+	});
+}
+// src/integrations/openrouter.ts
+const INTEGRATION_NAME$10 = OPENROUTER_INTEGRATION_NAME;
+const _openRouterIntegration = ((options = {}) => {
+	return {
+		name: INTEGRATION_NAME$10,
+		setup(client) {
+			invokeOrchestrionInstrumentation(client, openRouterModuleNames, instrumentOpenRouter, [options]);
+		}
+	};
+});
+function instrumentOpenRouter(options) {
+	bindTracingChannelToSpan(tracingChannel(CHANNELS.OPENROUTER_CHAT), (data) => createChatSpan(data, options), {
+		beforeSpanEnd: (span, data) => {
+			if ("error" in data) markCancelledIfAborted(span, getOpenRouterRequestSignal(data.arguments?.[1]));
+			addResponseAttributes(span, data.result, !!data._bugtrackRecordOutputs);
+			data._bugtrackOnSpanEnd?.("error" in data ? { error: data.error } : { response: data.result });
+		},
+		deferSpanEnd: ({ span, data }) => getChatRequest(data.arguments)?.stream === true && instrumentChatStream(data.result, span, !!data._bugtrackRecordOutputs, getOpenRouterRequestSignal(data.arguments?.[1]), (result) => data._bugtrackOnSpanEnd?.(result))
+	});
+}
+/** Returning `undefined` opts the call out, so no span is opened. */
+function createChatSpan(data, options) {
+	const request = getChatRequest(data.arguments);
+	if (shouldSkipAiProviderSpan(INTEGRATION_NAME$10)) return;
+	const operation = "chat";
+	const call = {
+		operation,
+		request
+	};
+	const { recordInputs, recordOutputs } = resolveGenAiCallRecording(options, call);
+	data._bugtrackRecordOutputs = recordOutputs;
+	const attributes = extractRequestAttributes(request, operation, recordInputs);
+	const span = startInactiveSpan({
+		name: getSpanName(operation, attributes),
+		op: getGenAiSpanOp(operation),
+		attributes
+	});
+	runGenAiSpanStart(options, span, call);
+	data._bugtrackOnSpanEnd = (result) => runGenAiSpanEnd(options, span, call, result);
+	return span;
+}
+/**
+* Adds tracing for chat completions made with the OpenRouter SDK (`@openrouter/sdk` >=0.11.2 <2). Requires the BugTrack
+* runtime hook (`--import`) or a BugTrack bundler plugin.
+*/
+const openRouterIntegration = /* @__PURE__ */ defineIntegration(_openRouterIntegration);
+// src/integrations/together-ai.ts
+/**
+* Adds tracing for chat completions and embeddings made with the `together-ai` SDK (>=0.6.0 <2). Requires the BugTrack
+* runtime hook (`--import`) or a BugTrack bundler plugin.
+*/
+const togetherAIIntegration = /* @__PURE__ */ (() => defineIntegration(/* @__PURE__ */ createOpenAiCompatibleIntegration({
+	integrationName: "TogetherAI",
+	providerName: "together_ai",
+	origin: "auto.ai.together_ai",
+	moduleNames: togetherAiModuleNames,
+	channels: {
+		chat: CHANNELS.TOGETHER_CHAT,
+		embeddings: CHANNELS.TOGETHER_EMBEDDINGS
+	}
+})))();
+// src/integrations/typesafe.ts
+const _typesafeIntegration = ((options = {}) => {
+	return {
+		name: TYPESAFE_INTEGRATION_NAME,
+		setup(client) {
+			invokeOrchestrionInstrumentation(client, typesafeModuleNames, instrumentTypeSafe, [options]);
+		}
+	};
+});
+function instrumentTypeSafe(options) {
+	bindTracingChannelToSpan(tracingChannel(CHANNELS.TYPESAFE_SYSTEM_ONE), (data) => {
+		const request = data.arguments?.[0];
+		const call = { request };
+		const { recordInputs, recordOutputs } = resolveGenAiCallRecording(options, call);
+		data._bugtrackRecordOutputs = recordOutputs;
+		const span = startDecideSpan(request, data.self, recordInputs);
+		runGenAiSpanStart(options, span, call);
+		data._bugtrackOnSpanEnd = (result) => runGenAiSpanEnd(options, span, call, result);
+		return span;
+	}, {
+		beforeSpanEnd: (span, data) => {
+			if ("error" in data) data._bugtrackOnSpanEnd?.({ error: data.error });
+			else {
+				addResponseAttributes$5(span, data.result, !!data._bugtrackRecordOutputs);
+				data._bugtrackOnSpanEnd?.({ response: data.result });
+			}
+		},
+		deferSpanEnd: ({ data, end }) => onSystemOneResponse(data.result, (body) => {
+			data.result = body;
+			end();
+		}, (error) => end(error))
+	});
+}
+/**
+* Adds tracing for calls made with the TypeSafe SDK (`@typesafe-ai/sdk` >=0.5.0 <1). Requires the BugTrack runtime
+* hook (`--import`) or a BugTrack bundler plugin.
+*/
+const typesafeIntegration = /* @__PURE__ */ defineIntegration(_typesafeIntegration);
+// src/integrations/mysql.ts
+const INTEGRATION_NAME$9 = "Mysql";
+const DB_SYSTEM_NAME_VALUE_MYSQL$1 = "mysql";
+const _mysqlIntegration = (() => {
+	return {
+		name: INTEGRATION_NAME$9,
+		setup(client) {
+			invokeOrchestrionInstrumentation(client, mysqlModuleNames, instrumentMysql, []);
+		}
+	};
+});
+function instrumentMysql() {
+	bindTracingChannelToSpan(tracingChannel(CHANNELS.MYSQL_QUERY), (data) => {
+		const sql = extractSql$2(data.arguments[0]);
+		const { host, port, database, user } = getConnectionConfig(data.self);
+		const portNumber = typeof port === "string" ? parseInt(port, 10) : port;
+		const portIsNumber = typeof portNumber === "number" && !isNaN(portNumber);
+		data._bugtrackCallerScope = getCurrentScope();
+		const attributes = {
+			[BUGTRACK_OP]: DB,
+			[BUGTRACK_KIND]: "client",
+			[DB_SYSTEM_NAME]: DB_SYSTEM_NAME_VALUE_MYSQL$1,
+			[BUGTRACK_ORIGIN]: "auto.db.mysql",
+			[DB_CONNECTION_STRING]: getJDBCString(host, portIsNumber ? portNumber : void 0, database),
+			[DB_NAMESPACE]: database,
+			[DB_USER]: user,
+			...getSqlQueryAttributes(sql, "mysql"),
+			[SERVER_ADDRESS]: host,
+			[SERVER_PORT]: portIsNumber ? portNumber : void 0
+		};
+		return startInactiveSpan({
+			name: getSqlSpanName(attributes, "mysql.query"),
+			attributes
+		});
+	}, {
+		beforeSpanEnd(span, data) {
+			if ("error" in data) return;
+			const result = data.result;
+			setMysqlReturnedRows(span, isObjectLike(result) && hasOnMethod$1(result) ? getCollectedResults(result) : result);
+		},
+		deferSpanEnd({ data, end }) {
+			const result = data.result;
+			if (!result || typeof result !== "object" || !hasOnMethod$1(result)) return false;
+			const callerScope = data._bugtrackCallerScope;
+			if (callerScope) bindScopeToEmitter(result, callerScope);
+			result.on("error", (err) => end(err));
+			result.on("end", () => end());
+			return true;
+		}
+	});
+}
+function getCollectedResults(query) {
+	const results = query._results;
+	if (!Array.isArray(results)) return;
+	return results.length > 1 ? results : results[0];
+}
+function hasOnMethod$1(obj) {
+	return "on" in obj && typeof obj.on === "function";
+}
+function extractSql$2(firstArg) {
+	if (typeof firstArg === "string") return firstArg;
+	if (isObjectLike(firstArg) && "sql" in firstArg) {
+		const sql = firstArg.sql;
+		return typeof sql === "string" ? sql : void 0;
+	}
+}
+function getConnectionConfig(connection) {
+	const config = connection?.config?.connectionConfig ?? connection?.config ?? {};
+	return {
+		host: config.host,
+		port: config.port,
+		database: config.database,
+		user: config.user
+	};
+}
+function getJDBCString(host, port, database) {
+	let s = `jdbc:mysql://${host || "localhost"}`;
+	if (typeof port === "number") s += `:${port}`;
+	if (database) s += `/${database}`;
+	return s;
+}
+/**
+* Adds tracing for queries made with MySQL (`mysql` >=2 <3). Requires the BugTrack runtime hook (`--import`) or a BugTrack
+* bundler plugin.
+*/
+const mysqlIntegration = /* @__PURE__ */ defineIntegration(_mysqlIntegration);
+// src/integrations/mysql2/mysql2-dc-subscriber.ts
+/**
+* Shared by the orchestrion and native query channels. Both settle through the query callback, whose
+* result is the rows or the write's `ResultSetHeader`. The streamed form settles with no result.
+*/
+function getMysql2QueryLifecycle(getSql) {
+	return { beforeSpanEnd(span, data) {
+		if (!("error" in data)) setMysqlReturnedRows(span, data.result, getSql(data));
+	} };
+}
+const MYSQL2_DC_CHANNEL_QUERY = "mysql2:query";
+const MYSQL2_DC_CHANNEL_EXECUTE = "mysql2:execute";
+const MYSQL2_DC_CHANNEL_CONNECT = "mysql2:connect";
+const MYSQL2_DC_CHANNEL_POOL_CONNECT = "mysql2:pool:connect";
+const ORIGIN$11 = "auto.db.mysql2.native_channel";
+const DB_SYSTEM_NAME_VALUE_MYSQL = "mysql";
+/**
+* Subscribe BugTrack span handlers to mysql2's diagnostics-channel events
+* (`mysql2:query`, `:execute`, `:connect`, `:pool:connect`), published by
+* mysql2 >= 3.20.0.
+*
+* On older mysql2 versions the channels are never published to, so the
+* subscribers are inert — there is no double-instrumentation against the
+* vendored OTel patcher, which is gated to `< 3.20.0`.
+*/
+function subscribeMysql2DiagnosticChannels(tracingChannel) {
+	setupQueryChannel(tracingChannel, MYSQL2_DC_CHANNEL_QUERY);
+	setupQueryChannel(tracingChannel, MYSQL2_DC_CHANNEL_EXECUTE);
+	setupConnectChannel(tracingChannel, MYSQL2_DC_CHANNEL_CONNECT, "mysql2.connect");
+	setupConnectChannel(tracingChannel, MYSQL2_DC_CHANNEL_POOL_CONNECT, "mysql2.pool.connect");
+}
+function setupQueryChannel(tracingChannel, channelName) {
+	bindTracingChannelToSpan(tracingChannel(channelName), (data) => {
+		const attributes = {
+			[BUGTRACK_ORIGIN]: ORIGIN$11,
+			[BUGTRACK_OP]: DB,
+			[DB_SYSTEM_NAME]: DB_SYSTEM_NAME_VALUE_MYSQL,
+			...getSqlQueryAttributes(data.query, "mysql"),
+			[DB_NAMESPACE]: data.database || void 0,
+			[SERVER_ADDRESS]: data.serverAddress,
+			[SERVER_PORT]: data.serverPort
+		};
+		return startInactiveSpan({
+			name: getSqlSpanName(attributes, "mysql2.query"),
+			attributes,
+			onlyIfParent: true
+		});
+	}, getMysql2QueryLifecycle((data) => data.query));
+}
+function setupConnectChannel(tracingChannel, channelName, spanName) {
+	bindTracingChannelToSpan(tracingChannel(channelName), (data) => {
+		return startInactiveSpan({
+			name: spanName,
+			onlyIfParent: true,
+			attributes: {
+				[BUGTRACK_ORIGIN]: ORIGIN$11,
+				[BUGTRACK_OP]: DB,
+				[DB_SYSTEM_NAME]: DB_SYSTEM_NAME_VALUE_MYSQL,
+				[DB_NAMESPACE]: data.database || void 0,
+				[SERVER_ADDRESS]: data.serverAddress,
+				[SERVER_PORT]: data.serverPort
+			}
+		});
+	});
+}
+// src/integrations/mysql2/index.ts
+const INTEGRATION_NAME$8 = "Mysql2";
+const ORIGIN$10 = "auto.db.mysql2";
+const DB_SYSTEM_VALUE_MYSQL = "mysql";
+/**
+* Diagnostics-channel-based mysql2 integration.
+*
+* Subscribes to:
+*   - the `orchestrion:mysql2:query`/`:execute` channels the code transform
+*     injects into mysql2's `query`/`execute` (mysql2 `< 3.20.0`), and
+*   - mysql2's native `node:diagnostics_channel` tracing channels
+*     (mysql2 `>= 3.20.0`), which the transform intentionally leaves alone.
+*
+* The two version ranges never overlap, so no query is double-counted. Requires the BugTrack
+* runtime hook or bundler plugin to be active.
+*/
+function instrumentMysql2Orchestrion() {
+	subscribeQueryChannel(CHANNELS.MYSQL2_QUERY);
+	subscribeQueryChannel(CHANNELS.MYSQL2_EXECUTE);
+}
+function subscribeQueryChannel(channelName) {
+	bindTracingChannelToSpan(tracingChannel(channelName), (data) => {
+		const statement = getQueryText$1(data.arguments);
+		const attributes = {
+			[BUGTRACK_KIND]: "client",
+			[BUGTRACK_ORIGIN]: ORIGIN$10,
+			[BUGTRACK_OP]: DB,
+			[DB_SYSTEM_NAME]: DB_SYSTEM_VALUE_MYSQL,
+			...getSqlQueryAttributes(statement, "mysql"),
+			...getConnectionAttributes$2(data.self?.config)
+		};
+		return startInactiveSpan({
+			name: getSqlSpanName(attributes, "mysql2.query"),
+			attributes,
+			onlyIfParent: true
+		});
+	}, getMysql2QueryLifecycle((data) => getQueryText$1(data.arguments)));
+}
+/**
+* Render the `db.query.text` from the wrapped call's first argument.
+*/
+function getQueryText$1(args) {
+	return extractSql$1(args[0]);
+}
+function extractSql$1(firstArg) {
+	if (typeof firstArg === "string") return firstArg;
+	if (isObjectLike(firstArg) && "sql" in firstArg) {
+		const sql = firstArg.sql;
+		return typeof sql === "string" ? sql : void 0;
+	}
+}
+function getConnectionAttributes$2(config) {
+	const { host, port, database, user } = config?.connectionConfig ?? config ?? {};
+	const portNumber = typeof port === "string" ? parseInt(port, 10) : port;
+	const portIsNumber = typeof portNumber === "number" && !isNaN(portNumber);
+	return {
+		[DB_NAMESPACE]: database || void 0,
+		[DB_USER]: user || void 0,
+		[SERVER_ADDRESS]: host || void 0,
+		[SERVER_PORT]: portIsNumber ? portNumber : void 0
+	};
+}
+const _mysql2Integration = (() => {
+	return {
+		name: INTEGRATION_NAME$8,
+		setupOnce() {
+			if (!tracingChannel) return;
+			subscribeMysql2DiagnosticChannels(tracingChannel);
+		},
+		setup(client) {
+			invokeOrchestrionInstrumentation(client, mysql2ModuleNames, instrumentMysql2Orchestrion, []);
+		}
+	};
+});
+/**
+* Adds tracing for queries made with MySQL2 (`mysql2` >=1.4.2). Versions before 3.20 require the BugTrack runtime hook
+* (`--import`) or a BugTrack bundler plugin, and on those versions queries run with the streaming form
+* (`connection.query(sql).on('result', …)`) aren't traced.
+*/
+const mysql2Integration = /* @__PURE__ */ defineIntegration(_mysql2Integration);
+// src/integrations/pino.ts
+const BUGTRACK_TRACK_SYMBOL = Symbol("bugtrack-track-pino-logger");
+/**
+* Gets a custom Pino key from a logger instance by searching for the symbol.
+* Pino uses non-global symbols like Symbol('pino.messageKey'): https://github.com/pinojs/pino/blob/8a816c0b1f72de5ae9181f3bb402109b66f7d812/lib/symbols.js
+*/
+function getPinoKey(logger, symbolName, defaultKey) {
+	const symbols = Object.getOwnPropertySymbols(logger);
+	const symbolString = `Symbol(${symbolName})`;
+	for (const sym of symbols) if (sym.toString() === symbolString) {
+		const value = logger[sym];
+		return typeof value === "string" ? value : defaultKey;
+	}
+	return defaultKey;
+}
+const DEFAULT_OPTIONS = {
+	autoInstrument: true,
+	error: {
+		levels: [],
+		handled: true
+	},
+	log: { levels: [
+		"trace",
+		"debug",
+		"info",
+		"warn",
+		"error",
+		"fatal"
+	] }
+};
+function stripIgnoredFields(result) {
+	const { level, time, pid, hostname, ...rest } = result;
+	return rest;
+}
+/**
+* Integration for Pino logging library.
+* Captures Pino logs as BugTrack logs and optionally captures some log levels as events.
+*
+* By default, all Pino loggers will be captured. To ignore a specific logger, use `pinoIntegration.untrackLogger(logger)`.
+*
+* If you disable automatic instrumentation with `autoInstrument: false`, you can mark specific loggers to be tracked with `pinoIntegration.trackLogger(logger)`.
+*
+* Requires Pino >=v8.0.0
+*/
+const pinoIntegration = /* @__PURE__ */ Object.assign(/* @__PURE__ */ defineIntegration((userOptions = {}) => {
+	const options = {
+		autoInstrument: userOptions.autoInstrument !== false,
+		error: {
+			...DEFAULT_OPTIONS.error,
+			...userOptions.error
+		},
+		log: {
+			...DEFAULT_OPTIONS.log,
+			...userOptions.log
+		}
+	};
+	function shouldTrackLogger(logger) {
+		const override = logger[BUGTRACK_TRACK_SYMBOL];
+		return override === "track" || override !== "ignore" && options.autoInstrument;
+	}
+	return {
+		name: "Pino",
+		setup: () => {
+			function onPinoStart(self, args, result) {
+				if (!shouldTrackLogger(self)) return;
+				const resultObj = stripIgnoredFields(result);
+				const [captureObj, message, levelNumber] = args;
+				const level = self?.levels?.labels?.[levelNumber] || "info";
+				const messageKey = getPinoKey(self, "pino.messageKey", "msg");
+				const logMessage = message || resultObj?.[messageKey] || "";
+				if (options.log.levels.includes(level)) {
+					const attributes = {
+						...resultObj,
+						[BUGTRACK_ORIGIN]: "auto.log.pino",
+						"pino.logger.level": levelNumber
+					};
+					captureLogEvent({
+						level,
+						message: logMessage,
+						attributes
+					});
+				}
+				if (options.error.levels.includes(level)) {
+					const errorKey = getPinoKey(self, "pino.errorKey", "err");
+					const pinoContext = {};
+					for (const [key, value] of Object.entries(resultObj)) if (key !== errorKey && key !== messageKey) pinoContext[key] = value;
+					if (logMessage) pinoContext[messageKey] = logMessage;
+					const captureContext = {
+						level: severityLevelFromString(level),
+						contexts: { pino: pinoContext }
+					};
+					const error = captureObj[errorKey];
+					const syntheticException = error ? void 0 : new Error(logMessage);
+					withScope((scope) => {
+						scope.addEventProcessor((event) => {
+							event.logger = "pino";
+							addExceptionMechanism(event, {
+								handled: options.error.handled,
+								type: "auto.log.pino"
+							});
+							return event;
+						});
+						if (error) {
+							captureException(error, captureContext);
+							return;
+						}
+						scope.captureMessage(logMessage, captureContext.level, {
+							captureContext,
+							syntheticException
+						});
+					});
+				}
+			}
+			tracingChannel("pino_asJson").end.subscribe((data) => {
+				const { instance, arguments: args, result } = data;
+				onPinoStart(instance, args, JSON.parse(result));
+			});
+		}
+	};
+}), {
+	trackLogger(logger) {
+		if (isObjectLike(logger) && "levels" in logger) logger[BUGTRACK_TRACK_SYMBOL] = "track";
+	},
+	untrackLogger(logger) {
+		if (isObjectLike(logger) && "levels" in logger) logger[BUGTRACK_TRACK_SYMBOL] = "ignore";
+	}
+});
+// src/integrations/winston.ts
+const DEFAULT_CAPTURED_LEVELS = [
+	"trace",
+	"debug",
+	"info",
+	"warn",
+	"error",
+	"fatal"
+];
+const LEVEL_SYMBOL = Symbol.for("level");
+const MESSAGE_SYMBOL = Symbol.for("message");
+const SPLAT_SYMBOL = Symbol.for("splat");
+/**
+* Creates a new BugTrack Winston transport that fowards logs to BugTrack.
+*
+* Supports Winston 3.x.x.
+*
+* @param TransportClass - The Winston transport class to extend.
+* @returns The extended transport class.
+*
+* @example
+* ```ts
+* const winston = require('winston');
+* const Transport = require('winston-transport');
+*
+* const BugTrackWinstonTransport = BugTrack.createBugTrackWinstonTransport(Transport);
+*
+* const logger = winston.createLogger({
+*   transports: [new BugTrackWinstonTransport()],
+* });
+* ```
+*/
+function createBugTrackWinstonTransport(TransportClass, bugtrackWinstonOptions) {
+	class BugTrackWinstonTransport extends TransportClass {
+		constructor(options) {
+			super(options);
+			this._levels = new Set(bugtrackWinstonOptions?.levels ?? DEFAULT_CAPTURED_LEVELS);
+		}
+		/**
+		* Forwards a winston log to the BugTrack SDK.
+		*/
+		log(info, callback) {
+			try {
+				setImmediate(() => {
+					this.emit("logged", info);
+				});
+				if (!isObjectLike(info)) return;
+				const levelFromSymbol = info[LEVEL_SYMBOL];
+				const { level, message, timestamp, ...attributes } = info;
+				attributes[LEVEL_SYMBOL] = void 0;
+				attributes[MESSAGE_SYMBOL] = void 0;
+				attributes[SPLAT_SYMBOL] = void 0;
+				const customLevel = bugtrackWinstonOptions?.customLevelMap?.[levelFromSymbol];
+				const winstonLogLevel = WINSTON_LEVEL_TO_LOG_SEVERITY_LEVEL_MAP[levelFromSymbol];
+				const logSeverityLevel = customLevel ?? winstonLogLevel ?? "info";
+				if (this._levels.has(logSeverityLevel)) captureLogEvent({
+					level: logSeverityLevel,
+					message,
+					attributes: {
+						...attributes,
+						[BUGTRACK_ORIGIN]: "auto.log.winston"
+					}
+				});
+				else if (!customLevel && !winstonLogLevel) DEBUG_BUILD && debug.log(`Winston log level ${levelFromSymbol} is not captured by BugTrack. Please add ${levelFromSymbol} to the "customLevelMap" option of the BugTrack Winston transport.`);
+			} catch {}
+			if (callback) callback();
+		}
+	}
+	return BugTrackWinstonTransport;
+}
+const WINSTON_LEVEL_TO_LOG_SEVERITY_LEVEL_MAP = {
+	silly: "trace",
+	debug: "debug",
+	verbose: "debug",
+	http: "debug",
+	info: "info",
+	notice: "info",
+	warn: "warn",
+	warning: "warn",
+	error: "error",
+	emerg: "fatal",
+	alert: "fatal",
+	crit: "fatal"
+};
+// src/integrations/openai.ts
+const INTEGRATION_NAME$7 = "OpenAI";
+const ORIGIN$9 = "auto.ai.openai";
+const INSTRUMENTED_CHANNELS = /* @__PURE__ */ (() => [
+	{
+		channel: CHANNELS.OPENAI_CHAT,
+		operation: "chat"
+	},
+	{
+		channel: CHANNELS.OPENAI_EMBEDDINGS,
+		operation: "embeddings"
+	},
+	{
+		channel: CHANNELS.OPENAI_DECIDE,
+		operation: "decide"
+	}
+])();
+const _openAIIntegration = ((options = {}) => {
+	return {
+		name: INTEGRATION_NAME$7,
+		setup(client) {
+			invokeOrchestrionInstrumentation(client, openaiModuleNames, instrumentOpenai, [options]);
+		}
+	};
+});
+function instrumentOpenai(options) {
+	for (const { channel, operation } of INSTRUMENTED_CHANNELS) bindTracingChannelToSpan(tracingChannel(channel), (data) => createGenAiSpan(data, operation, options), {
+		beforeSpanEnd: (span, data) => {
+			if ("error" in data) markCancelledIfAborted(span, getRequestSignal(data.arguments?.[1]));
+			addResponseAttributes$3(span, data.result, !!data._bugtrackRecordOutputs, operation);
+			data._bugtrackOnSpanEnd?.("error" in data ? { error: data.error } : { response: data.result });
+		},
+		deferSpanEnd: ({ span, data, end }) => wrapApiPromiseResponse(data.result, (response) => {
+			data.result = response;
+			if (!wrapStreamResult(span, data)) end();
+		}, end) || wrapStreamResult(span, data)
+	});
+}
+/**
+* Build the span for an instrumented `create` call.
+* Returning `undefined` opts the payload out so no span is opened.
+*/
+function createGenAiSpan(data, operation, options) {
+	if (shouldSkipAiProviderSpan(INTEGRATION_NAME$7)) return;
+	const args = data.arguments ?? [];
+	const params = args[0];
+	const call = {
+		operation,
+		request: params
+	};
+	const { recordInputs, recordOutputs } = resolveGenAiCallRecording(options, call);
+	data._bugtrackRecordOutputs = recordOutputs;
+	const attributes = extractRequestAttributes$3(args, operation, recordInputs);
+	attributes[BUGTRACK_ORIGIN] = ORIGIN$9;
+	const model = params?.model || "unknown";
+	const client = getClient();
+	const span = startInactiveSpan({
+		name: model !== "unknown" || !(client && hasSpanStreamingEnabled(client)) ? `${operation} ${model}` : operation,
+		op: getGenAiSpanOp(operation),
+		attributes
+	});
+	if (recordInputs && params) addRequestAttributes(span, params, operation);
+	runGenAiSpanStart(options, span, call);
+	data._bugtrackOnSpanEnd = (result) => runGenAiSpanEnd(options, span, call, result);
+	return span;
+}
+function isAsyncIterable(value) {
+	return !!value && typeof value[Symbol.asyncIterator] === "function";
+}
+/**
+* For a streaming `create({ stream: true })` the result is a `Stream` the caller consumes later. We can't
+* swap what `create` returns, but the `Stream` in `data.result` is the same instance the caller holds and
+* we observe it before the caller iterates — so we patch its async iterator in place to run through
+* `instrumentStream`, which accumulates the streamed attributes and ends the span when iteration finishes.
+* Only a streaming call resolves to an async-iterable, so that check alone distinguishes it. Returns `true`
+* to hand span-ending ownership to `instrumentStream`; `false` for non-streaming/errored results, which end
+* via the normal `beforeSpanEnd` path.
+*/
+function wrapStreamResult(span, data) {
+	const result = data.result;
+	if (!isAsyncIterable(result)) return false;
+	const iterate = result[Symbol.asyncIterator].bind(result);
+	const instrumented = instrumentStream$2({ [Symbol.asyncIterator]: iterate }, span, !!data._bugtrackRecordOutputs, getRequestSignal(data.arguments?.[1]), data._bugtrackOnSpanEnd);
+	result[Symbol.asyncIterator] = () => instrumented;
+	return true;
+}
+/**
+* Adds tracing for calls made with the OpenAI SDK (`openai` >=4 <8), including chat completions, responses and
+* embeddings. Requires the BugTrack runtime hook (`--import`) or a BugTrack bundler plugin.
+*/
+const openAIIntegration = /* @__PURE__ */ defineIntegration(_openAIIntegration);
+// src/integrations/pg.ts
+const INTEGRATION_NAME$6 = "Postgres";
+const ORIGIN$8 = "auto.db.postgres";
+const ATTR_PG_PLAN = "db.postgresql.plan";
+const ATTR_PG_IDLE_TIMEOUT = "db.postgresql.idle.timeout.millis";
+const ATTR_PG_MAX_CLIENT = "db.postgresql.max.client";
+const DB_SYSTEM_POSTGRESQL$1 = "postgresql";
+const SPAN_QUERY_FALLBACK = "pg.query";
+const SPAN_CONNECT = "pg.connect";
+const SPAN_POOL_CONNECT = "pg-pool.connect";
+const _postgresIntegration = ((options = {}) => {
+	return {
+		name: INTEGRATION_NAME$6,
+		setup(client) {
+			invokeOrchestrionInstrumentation(client, pgModuleNames, instrumentPostgres, [options]);
+		}
+	};
+});
+function instrumentPostgres(options) {
+	bindPgQueryChannel(CHANNELS.PG_QUERY, {
+		origin: ORIGIN$8,
+		connectionString: true
+	});
+	if (!options.ignoreConnectSpans) {
+		subscribeQueryLikeChannel(CHANNELS.PG_CONNECT, connectSpanOptions);
+		subscribeQueryLikeChannel(CHANNELS.PGPOOL_CONNECT, poolConnectSpanOptions);
+	}
+}
+/**
+* Query spans for a channel carrying `pg` `Client.prototype.query` calls, from `pg` itself or from
+* a copy bundled into another driver (`@neondatabase/serverless`). Only this call can return a
+* streamable `Submittable` result, so it's the only one that defers span-ending to the emitter.
+*/
+function bindPgQueryChannel(channelName, options) {
+	subscribeQueryLikeChannel(channelName, (ctx) => querySpanOptions(ctx, options), { isQuery: true });
+}
+/**
+* Subscribe to a pg tracing-channel and manage a span across its lifecycle.
+* Shared by the query/connect/pool-connect channels. They differ only in how
+* the span's name + attributes are built (`getSpanOptions`), and whether the
+* result is a query result that can be a streamable emitter and carries a row
+* count (`isQuery`).
+*/
+function subscribeQueryLikeChannel(channelName, getSpanOptions, { isQuery = false } = {}) {
+	bindTracingChannelToSpan(tracingChannel(channelName), (data) => {
+		data._bugtrackCallerScope = getCurrentScope();
+		const spanOptions = getSpanOptions(data);
+		return startInactiveSpan({
+			...spanOptions,
+			onlyIfParent: true,
+			attributes: {
+				...spanOptions.attributes,
+				[BUGTRACK_KIND]: "client"
+			}
+		});
+	}, isQuery ? {
+		beforeSpanEnd(span, data) {
+			if ("error" in data || isObjectLike(data.result) && hasOnMethod(data.result)) return;
+			setReturnedRows(span, data.result);
+		},
+		deferSpanEnd({ span, data, end }) {
+			const result = data.result;
+			if (!result || typeof result !== "object" || !hasOnMethod(result)) return false;
+			const callerScope = data._bugtrackCallerScope;
+			if (callerScope) bindScopeToEmitter(result, callerScope);
+			result.on("error", (err) => end(err));
+			result.on("end", (endResult) => {
+				if (!hasReadMethod(result)) setReturnedRows(span, endResult);
+				end();
+			});
+			return true;
+		}
+	} : void 0);
+}
+function querySpanOptions(ctx, { origin, connectionString }) {
+	const params = ctx.self?.connectionParameters ?? {};
+	const queryConfig = extractQueryConfig(ctx.arguments);
+	const attributes = {
+		[BUGTRACK_OP]: DB,
+		...connectionString ? getPgConnectionAttributes(params) : getConnectionAttributes$1(params),
+		[BUGTRACK_ORIGIN]: origin,
+		...getSqlQueryAttributes(queryConfig?.text),
+		[ATTR_PG_PLAN]: typeof queryConfig?.name === "string" ? queryConfig.name : void 0
+	};
+	return {
+		name: getSqlSpanName(attributes, SPAN_QUERY_FALLBACK),
+		attributes
+	};
+}
+function connectSpanOptions(ctx) {
+	const params = ctx.self?.connectionParameters ?? {};
+	return {
+		name: SPAN_CONNECT,
+		attributes: {
+			[BUGTRACK_OP]: DB,
+			...getPgConnectionAttributes(params)
+		}
+	};
+}
+function poolConnectSpanOptions(ctx) {
+	const opts = ctx.self?.options ?? {};
+	return {
+		name: SPAN_POOL_CONNECT,
+		attributes: {
+			[BUGTRACK_OP]: DB,
+			...getPoolConnectionAttributes(opts)
+		}
+	};
+}
+function hasOnMethod(obj) {
+	return "on" in obj && typeof obj.on === "function";
+}
+function hasReadMethod(obj) {
+	return "read" in obj && typeof obj.read === "function";
+}
+function extractQueryConfig(args) {
+	const arg0 = args[0];
+	if (typeof arg0 === "string") return { text: arg0 };
+	if (isObjectLike(arg0) && typeof arg0.text === "string") {
+		const obj = arg0;
+		return {
+			text: obj.text,
+			name: obj.name
+		};
+	}
+}
+/** The `db.*`/`server.*` attributes for a pg-style set of connection parameters. */
+function getConnectionAttributes$1(params) {
+	return {
+		[DB_SYSTEM_NAME]: DB_SYSTEM_POSTGRESQL$1,
+		[DB_NAMESPACE]: params.database,
+		[DB_USER]: params.user,
+		[SERVER_ADDRESS]: params.host,
+		[SERVER_PORT]: Number.isInteger(params.port) ? params.port : void 0
+	};
+}
+function getPgConnectionAttributes(params) {
+	return {
+		...getConnectionAttributes$1(params),
+		[DB_CONNECTION_STRING]: getConnectionString(params)
+	};
+}
+function getPoolConnectionAttributes(opts) {
+	let url;
+	try {
+		url = opts.connectionString ? new URL(opts.connectionString) : void 0;
+	} catch {
+		url = void 0;
+	}
+	const database = url?.pathname.slice(1) || opts.database;
+	const host = url?.hostname || opts.host;
+	const port = Number(url?.port) || (Number.isInteger(opts.port) ? opts.port : void 0);
+	const user = url?.username || opts.user;
+	return {
+		[DB_SYSTEM_NAME]: DB_SYSTEM_POSTGRESQL$1,
+		[DB_CONNECTION_STRING]: getConnectionString(opts),
+		[ATTR_PG_IDLE_TIMEOUT]: opts.idleTimeoutMillis,
+		[ATTR_PG_MAX_CLIENT]: opts.max,
+		[DB_NAMESPACE]: database,
+		[SERVER_PORT]: port,
+		[SERVER_ADDRESS]: host || void 0,
+		[DB_USER]: user || void 0
+	};
+}
+function getConnectionString(params) {
+	if (params.connectionString) try {
+		const url = new URL(params.connectionString);
+		url.username = "";
+		url.password = "";
+		return url.toString();
+	} catch {
+		return "postgresql://localhost:5432/";
+	}
+	return `postgresql://${params.host || "localhost"}:${params.port || 5432}/${params.database || ""}`;
+}
+/**
+* Adds tracing for queries made with node-postgres (`pg` >=8.0.3 <9), including connections from `pg-pool`. Requires
+* the BugTrack runtime hook (`--import`) or a BugTrack bundler plugin.
+*/
+const postgresIntegration = /* @__PURE__ */ defineIntegration(_postgresIntegration);
+// src/integrations/postgresjs/postgresjs-dc-subscriber.ts
+/**
+* Tracing channel published by `postgres` >= 4.0.0 for every query (see postgres `src/diagnostics.js`).
+*/
+const POSTGRESJS_DC_CHANNEL_QUERY = "postgres:query";
+const ORIGIN$7 = "auto.db.postgresjs";
+const DB_SYSTEM_NAME_POSTGRES$1 = "postgres";
+/**
+* Subscribe BugTrack span handlers to the `postgres:query` tracing channel published natively by
+* `postgres` >= 4.0.0. Older versions never publish it, and the orchestrion transform is gated to
+* `< 4`, so no query gets two spans.
+*/
+function subscribePostgresJsDiagnosticChannels(tracingChannel, options = {}) {
+	const { requireParentSpan, requestHook } = options;
+	bindTracingChannelToSpan(tracingChannel(POSTGRESJS_DC_CHANNEL_QUERY), (data) => {
+		if (_isPostgresJsWrapperSpan(getActiveSpan())) return;
+		const queryAttributes = getSqlQueryAttributes(data.query ?? void 0);
+		const sanitizedSqlQuery = queryAttributes[DB_QUERY_TEXT] ?? "";
+		const connectionContext = getPostgresJsConnectionContext(data);
+		const attributes = {
+			[BUGTRACK_OP]: DB,
+			[BUGTRACK_KIND]: "client",
+			[BUGTRACK_ORIGIN]: ORIGIN$7,
+			[DB_SYSTEM_NAME]: DB_SYSTEM_NAME_POSTGRES$1,
+			...queryAttributes,
+			..._getConnectionAttributes(connectionContext)
+		};
+		const span = startInactiveSpan({
+			name: getSqlSpanName(attributes, "postgresjs.query"),
+			onlyIfParent: requireParentSpan !== false,
+			attributes
+		});
+		if (requestHook) callRequestHook(requestHook, span, sanitizedSqlQuery, connectionContext);
+		return span;
+	}, { beforeSpanEnd(span, data) {
+		span.setAttributes(getPostgresJsQueryEndAttributes(data));
+	} });
+}
+/**
+* Maps a `postgres:query` context to a {@link PostgresConnectionContext}. At `start` only the
+* database is known; `host`/`port` are filled in once the query is sent.
+*
+* @internal Exported for testing only
+*/
+function getPostgresJsConnectionContext(data) {
+	return {
+		ATTR_DB_NAMESPACE: data.database || void 0,
+		ATTR_SERVER_ADDRESS: data.host || void 0,
+		ATTR_SERVER_PORT: typeof data.port === "number" ? String(data.port) : void 0
+	};
+}
+/**
+* Attributes only known once the query settled: the connection it ran on, the server-reported
+* command and, on failure, the Postgres error code.
+*
+* @internal Exported for testing only
+*/
+function getPostgresJsQueryEndAttributes(data) {
+	const attributes = _getConnectionAttributes(getPostgresJsConnectionContext(data));
+	if (data.command) attributes[DB_OPERATION_NAME] = data.command;
+	if ("error" in data) {
+		const code = isObjectLike(data.error) && "code" in data.error ? data.error.code : void 0;
+		attributes[DB_RESPONSE_STATUS_CODE] = typeof code === "string" && code ? code : "unknown";
+	}
+	return attributes;
+}
+function callRequestHook(requestHook, span, sanitizedSqlQuery, connectionContext) {
+	try {
+		requestHook(span, sanitizedSqlQuery, connectionContext);
+	} catch (e) {
+		span.setAttribute("bugtrack.hook.error", "requestHook failed");
+		DEBUG_BUILD && debug.error("[instrumentation:postgresjs] error in requestHook:", e);
+	}
+}
+// src/integrations/postgresjs/index.ts
+const INTEGRATION_NAME$5 = "PostgresJs";
+const ORIGIN$6 = "auto.db.postgresjs";
+const DB_SYSTEM_NAME_POSTGRES = "postgres";
+const NOOP$3 = () => {};
+const QUERY_FROM_INSTRUMENTED_SQL = Symbol.for("bugtrack.query.from.instrumented.sql");
+const QUERY_SPAN = Symbol("bugtrackPostgresJsSpan");
+const SPAN_ENDED = Symbol("bugtrackPostgresJsSpanEnded");
+const connectionContexts = /* @__PURE__ */ new WeakMap();
+const endpointRegistry = [];
+function registerEndpoint(context) {
+	if (!endpointRegistry.some((e) => e.ATTR_SERVER_ADDRESS === context.ATTR_SERVER_ADDRESS && e.ATTR_SERVER_PORT === context.ATTR_SERVER_PORT && e.ATTR_DB_NAMESPACE === context.ATTR_DB_NAMESPACE)) endpointRegistry.push(context);
+}
+/** The single known endpoint, or `undefined` when zero or multiple are known. */
+function resolveSingleEndpoint() {
+	return endpointRegistry.length === 1 ? endpointRegistry[0] : void 0;
+}
+/**
+* Record a connection from the `connection` channel `end` (`result` is the
+* connection object, `arguments[0]` the parsed options), keying its resolved
+* context by the connection object and tracking its endpoint.
+*/
+function recordConnectionFromChannel(message) {
+	const connection = message.result;
+	const options = message.arguments?.[0];
+	if (!connection || typeof connection !== "object" || !options) return;
+	const context = _buildConnectionContext(options);
+	connectionContexts.set(connection, context);
+	registerEndpoint(context);
+}
+/**
+* Backfill connection attributes onto a query's span from a channel whose `self`
+* is the connection object and `arguments[0]` the query. Shared by the `execute`
+* and `connect` channels; both carry that shape and both resolve the context via
+* the `connectionContexts` WeakMap.
+*/
+function attachConnectionAttributesFromChannel(message) {
+	const connection = message.self;
+	const query = message.arguments?.[0];
+	if (!connection || !query) return;
+	const span = query[QUERY_SPAN];
+	const context = connectionContexts.get(connection);
+	if (span && context) span.setAttributes(_getConnectionAttributes(context));
+}
+const _postgresJsIntegration = ((options = {}) => {
+	return {
+		name: INTEGRATION_NAME$5,
+		setupOnce() {
+			if (!tracingChannel) return;
+			subscribePostgresJsDiagnosticChannels(tracingChannel, options);
+		},
+		setup(client) {
+			invokeOrchestrionInstrumentation(client, postgresJsModuleNames, instrumentPostgresJs, [options]);
+		}
+	};
+});
+function instrumentPostgresJs(options) {
+	const { requireParentSpan, requestHook } = options;
+	tracingChannel(CHANNELS.POSTGRESJS_CONNECTION).subscribe({
+		start: NOOP$3,
+		asyncStart: NOOP$3,
+		asyncEnd: NOOP$3,
+		error: NOOP$3,
+		end: recordConnectionFromChannel
+	});
+	tracingChannel(CHANNELS.POSTGRESJS_EXECUTE).subscribe({
+		end: NOOP$3,
+		asyncStart: NOOP$3,
+		asyncEnd: NOOP$3,
+		error: NOOP$3,
+		start: attachConnectionAttributesFromChannel
+	});
+	tracingChannel(CHANNELS.POSTGRESJS_CONNECT).subscribe({
+		end: NOOP$3,
+		asyncStart: NOOP$3,
+		asyncEnd: NOOP$3,
+		error: NOOP$3,
+		start: attachConnectionAttributesFromChannel
+	});
+	bindTracingChannelToSpan(tracingChannel(CHANNELS.POSTGRESJS_HANDLE), (data) => {
+		const query = data.self;
+		if (!query) return;
+		if (query.executed === true || query[QUERY_FROM_INSTRUMENTED_SQL]) return;
+		const queryAttributes = getSqlQueryAttributes(_reconstructQuery(query.strings));
+		const context = resolveSingleEndpoint();
+		const attributes = {
+			[BUGTRACK_OP]: DB,
+			[BUGTRACK_KIND]: "client",
+			[BUGTRACK_ORIGIN]: ORIGIN$6,
+			[DB_SYSTEM_NAME]: DB_SYSTEM_NAME_POSTGRES,
+			...queryAttributes,
+			...context && _getConnectionAttributes(context)
+		};
+		const span = startInactiveSpan({
+			name: getSqlSpanName(attributes, "postgresjs.query"),
+			onlyIfParent: requireParentSpan !== false,
+			attributes
+		});
+		query[QUERY_SPAN] = span;
+		if (requestHook) try {
+			requestHook(span, queryAttributes[DB_QUERY_TEXT] ?? "", context);
+		} catch (e) {
+			span.setAttribute("bugtrack.hook.error", "requestHook failed");
+			DEBUG_BUILD && debug.error("[instrumentation:postgresjs] error in requestHook:", e);
+		}
+		_wrapQuerySettlement(query, span, queryAttributes[DB_OPERATION_NAME], () => {
+			data[SPAN_ENDED] = true;
+		});
+		return span;
+	}, { deferSpanEnd({ data }) {
+		return !!data[SPAN_ENDED] || !("error" in data);
+	} });
+}
+/**
+* Adds tracing for queries made with postgres.js (`postgres` >=3.0.0). Version 3 requires the BugTrack runtime hook
+* (`--import`) or a BugTrack bundler plugin.
+*/
+const postgresJsIntegration = /* @__PURE__ */ defineIntegration(_postgresJsIntegration);
+// src/integrations/neon.ts
+const INTEGRATION_NAME$4 = "Neon";
+const ORIGIN$5 = "auto.db.neon";
+const DB_SYSTEM_POSTGRESQL = "postgresql";
+const DEFAULT_PORT = 5432;
+const NOOP$2 = () => {};
+const httpQuerySpans = /* @__PURE__ */ new WeakSet();
+const _neonIntegration = (() => {
+	return {
+		name: INTEGRATION_NAME$4,
+		setup(client) {
+			invokeOrchestrionInstrumentation(client, neonModuleNames, instrumentNeon, []);
+		}
+	};
+});
+function instrumentNeon() {
+	bindPgQueryChannel(CHANNELS.NEON_QUERY, { origin: ORIGIN$5 });
+	bindTracingChannelToSpan(tracingChannel(CHANNELS.NEON_HTTP_QUERY), (data) => {
+		const span = startInactiveSpan(httpQuerySpanOptions(data.arguments));
+		httpQuerySpans.add(span);
+		return span;
+	}, { beforeSpanEnd(span, data) {
+		if ("error" in data) return;
+		const { result } = data;
+		const isBatch = Array.isArray(data.arguments[0]);
+		setReturnedRows(span, isBatch && Array.isArray(result) ? result.map(toPgResult) : toPgResult(result));
+	} });
+	tracingChannel(CHANNELS.NEON_RESOLVE_CONNECTION).subscribe({
+		start: NOOP$2,
+		end: NOOP$2,
+		asyncStart: NOOP$2,
+		error: NOOP$2,
+		asyncEnd(data) {
+			const span = getActiveSpan();
+			const url = data.result?.resolvedURL;
+			if (!span || !httpQuerySpans.has(span) || !url) return;
+			span.setAttributes(getConnectionAttributes$1({
+				host: url.hostname,
+				port: Number(url.port) || DEFAULT_PORT,
+				database: url.pathname.slice(1),
+				user: url.username || void 0
+			}));
+		}
+	});
+}
+function httpQuerySpanOptions(args) {
+	const queryData = args[0];
+	const batchSize = Array.isArray(queryData) ? queryData.length : void 0;
+	const statements = (Array.isArray(queryData) ? queryData : [queryData]).map(getQueryText).filter((text) => !!text).map((text) => getSqlQueryAttributes(text));
+	const queryText = joinDefined(statements.map((s) => s[DB_QUERY_TEXT]));
+	const querySummary = joinDefined(statements.map((s) => s[DB_QUERY_SUMMARY]));
+	const operationName = batchSize === void 0 ? statements[0]?.[DB_OPERATION_NAME] : getBatchOperationName(statements);
+	const attributes = {
+		[BUGTRACK_OP]: DB,
+		[BUGTRACK_ORIGIN]: ORIGIN$5,
+		[BUGTRACK_KIND]: "client",
+		[DB_SYSTEM_NAME]: DB_SYSTEM_POSTGRESQL,
+		[DB_QUERY_TEXT]: queryText || void 0,
+		[DB_QUERY_SUMMARY]: querySummary,
+		[DB_OPERATION_NAME]: operationName,
+		[DB_OPERATION_BATCH_SIZE]: batchSize
+	};
+	return {
+		name: getLowCardinalitySqlSpanName(attributes, DB_SYSTEM_POSTGRESQL),
+		onlyIfParent: true,
+		attributes
+	};
+}
+function toPgResult(result) {
+	return Array.isArray(result) ? { rows: result } : result;
+}
+function getBatchOperationName(statements) {
+	const operations = new Set(statements.map((s) => s[DB_OPERATION_NAME]?.toUpperCase()));
+	const [operation] = operations;
+	return operations.size === 1 && operation ? `BATCH ${operation}` : "BATCH";
+}
+function joinDefined(parts) {
+	const defined = parts.filter((part) => !!part);
+	return defined.length ? defined.join("; ") : void 0;
+}
+function getQueryText(data) {
+	if (!data || typeof data !== "object") return;
+	if ("query" in data && typeof data.query === "string") return data.query;
+	if (!("strings" in data) || !Array.isArray(data.strings)) return;
+	if (typeof data.toParameterizedQuery === "function") try {
+		return data.toParameterizedQuery().query;
+	} catch {}
+	return data.strings.reduce((text, part, i) => `${text}$${i}${part}`);
+}
+/**
+* Adds tracing for queries made with Neon (`@neondatabase/serverless` >=1 <2), over both the WebSocket and the HTTP
+* driver. Requires the BugTrack runtime hook (`--import`) or a BugTrack bundler plugin.
+*/
+const neonIntegration = /* @__PURE__ */ defineIntegration(_neonIntegration);
+// src/integrations/clickhouse-sql.ts
+const NUMBER_RE = /-?(?:0x[\dA-F_]+|0b[01_]+|(?:\d[\d_]*(?:\.[\d_]*)?|\.\d[\d_]*)(?:e[+-]?[\d_]+)?)(?![\w$])/iy;
+const FORMAT_RE = /FORMAT(?!\s*[=<>!])(?:\s|\/\*|--|#)/iy;
+const FORMAT_IDENTIFIER_RE = /(?:\b(?:INTO|TABLE|FROM|JOIN|ON|SELECT|PREWHERE|WHERE|HAVING|QUALIFY|AND|OR|NOT|BY|AS)|[,.=<>(])\s*$/i;
+/**
+* ClickHouse SQL: `"` quotes an identifier as in `standard`, but `\` escapes the next character, `#`
+* starts a line comment, block comments nest, and `$$…$$` heredocs open a literal. Numbers can have
+* `_` separators.
+*/
+const CLICKHOUSE_SQL_RULES = {
+	hashComments: true,
+	nestedComments: true,
+	backslashEscapes: true,
+	dollarQuote: /\$\w*\$/y,
+	matchLiteral(sql, start) {
+		if (isIdentifierChar(sql[start - 1]) || sql[start - 1] === "?") return 0;
+		NUMBER_RE.lastIndex = start;
+		return NUMBER_RE.exec(sql)?.[0].length ?? 0;
+	},
+	isInlineData(sql, start, out) {
+		if (isIdentifierChar(sql[start - 1])) return false;
+		FORMAT_RE.lastIndex = start;
+		if (!FORMAT_RE.test(sql)) return false;
+		const before = out.join("");
+		return /^[\s;]*INSERT\b/i.test(before) && !FORMAT_IDENTIFIER_RE.test(before);
+	}
+};
+// src/integrations/clickhouse.ts
+const INTEGRATION_NAME$3 = "ClickHouse";
+const ORIGIN$4 = "auto.db.clickhouse";
+const DB_SYSTEM_CLICKHOUSE = "clickhouse";
+const _clickhouseIntegration = (() => {
+	return {
+		name: INTEGRATION_NAME$3,
+		setup(client) {
+			invokeOrchestrionInstrumentation(client, clickhouseModuleNames, instrumentClickhouse, []);
+		}
+	};
+});
+function instrumentClickhouse() {
+	const channels = [
+		[CHANNELS.CLICKHOUSE_QUERY, "query"],
+		[CHANNELS.CLICKHOUSE_COMMAND, "command"],
+		[CHANNELS.CLICKHOUSE_EXEC, "exec"],
+		[CHANNELS.CLICKHOUSE_INSERT, "insert"],
+		[CHANNELS.CLICKHOUSE_WEB_QUERY, "query"],
+		[CHANNELS.CLICKHOUSE_WEB_COMMAND, "command"],
+		[CHANNELS.CLICKHOUSE_WEB_EXEC, "exec"],
+		[CHANNELS.CLICKHOUSE_WEB_INSERT, "insert"],
+		[CHANNELS.CLICKHOUSE_COMMON_QUERY, "query"],
+		[CHANNELS.CLICKHOUSE_COMMON_COMMAND, "command"],
+		[CHANNELS.CLICKHOUSE_COMMON_EXEC, "exec"],
+		[CHANNELS.CLICKHOUSE_COMMON_INSERT, "insert"]
+	];
+	for (const [channelName, method] of channels) bindTracingChannelToSpan(tracingChannel(channelName), (data) => {
+		const params = data.arguments[0];
+		if (method === "insert" && Array.isArray(params?.values) && params.values.length === 0) return;
+		const attributes = {
+			[BUGTRACK_OP]: DB,
+			[BUGTRACK_KIND]: "client",
+			[BUGTRACK_ORIGIN]: ORIGIN$4,
+			...getConnectionAttributes(data.self?.connectionParams, params),
+			...method === "insert" ? getInsertAttributes(params) : getSqlQueryAttributes(typeof params?.query === "string" ? params.query : void 0, CLICKHOUSE_SQL_RULES)
+		};
+		return startInactiveSpan({
+			name: getLowCardinalitySqlSpanName(attributes, DB_SYSTEM_CLICKHOUSE),
+			attributes,
+			onlyIfParent: true
+		});
+	});
+}
+function getInsertAttributes(params) {
+	const table = typeof params?.table === "string" && params.table ? params.table : void 0;
+	return {
+		[DB_OPERATION_NAME]: "INSERT",
+		[DB_COLLECTION_NAME]: table,
+		[DB_QUERY_SUMMARY]: table ? `INSERT ${table}` : "INSERT"
+	};
+}
+function getConnectionAttributes(connectionParams, params) {
+	const url = connectionParams?.url;
+	const user = params?.auth?.username ?? connectionParams?.auth?.username ?? connectionParams?.username;
+	return {
+		[DB_SYSTEM_NAME]: DB_SYSTEM_CLICKHOUSE,
+		[DB_NAMESPACE]: connectionParams?.database,
+		[DB_USER]: typeof user === "string" ? user : void 0,
+		[SERVER_ADDRESS]: url?.hostname || void 0,
+		[SERVER_PORT]: url ? getServerPort$1(url) : void 0
+	};
+}
+function getServerPort$1(url) {
+	if (url.port) return Number(url.port);
+	return url.protocol === "https:" ? 443 : 80;
+}
+/**
+* Adds tracing for queries made with ClickHouse (`@clickhouse/client` and `@clickhouse/client-web` >=1.1.0 <2).
+* Requires the BugTrack runtime hook (`--import`) or a BugTrack bundler plugin.
+*/
+const clickhouseIntegration = /* @__PURE__ */ defineIntegration(_clickhouseIntegration);
+// src/integrations/tedious.ts
+const INTEGRATION_NAME$2 = "Tedious";
+const ORIGIN$3 = "auto.db.tedious";
+const DB_SYSTEM_VALUE_MSSQL = "mssql";
+const ATTR_DB_SQL_TABLE = "db.sql.table";
+const currentDatabaseSymbol = Symbol("bugtrack.orchestrion.tedious.current-database");
+function setDatabase(databaseName) {
+	Object.defineProperty(this, currentDatabaseSymbol, {
+		value: databaseName,
+		writable: true,
+		configurable: true
+	});
+}
+function removeDatabaseListener() {
+	this.removeListener("databaseChange", setDatabase);
+}
+function subscribeConnect() {
+	tracingChannel(CHANNELS.TEDIOUS_CONNECT).start.subscribe((message) => {
+		const connection = message.self;
+		if (!connection) return;
+		setDatabase.call(connection, connection.config?.options?.database);
+		connection.removeListener("databaseChange", setDatabase);
+		connection.on("databaseChange", setDatabase);
+		connection.removeListener("end", removeDatabaseListener);
+		connection.once("end", removeDatabaseListener);
+	});
+}
+function subscribeQuery(channelName, operation) {
+	tracingChannel(channelName).start.subscribe((message) => {
+		const data = message;
+		const connection = data.self;
+		const request = data.arguments[0];
+		if (!connection || !(request instanceof EventEmitter)) return;
+		let procCount = 0;
+		let statementCount = 0;
+		const incrementStatementCount = () => {
+			statementCount++;
+		};
+		const incrementProcCount = () => {
+			procCount++;
+		};
+		let returnedRows = 0;
+		const countReturnedRow = () => {
+			returnedRows++;
+		};
+		const databaseName = connection[currentDatabaseSymbol];
+		const sql = extractSql(request);
+		const queryAttributes = getSqlQueryAttributes(sql, "mssql");
+		if (operation === "callProcedure") {
+			queryAttributes[DB_QUERY_SUMMARY] = void 0;
+			queryAttributes[DB_OPERATION_NAME] = void 0;
+		}
+		const attributes = {
+			[BUGTRACK_OP]: DB,
+			[BUGTRACK_KIND]: "client",
+			[BUGTRACK_ORIGIN]: ORIGIN$3,
+			[DB_SYSTEM_NAME]: DB_SYSTEM_VALUE_MSSQL,
+			[DB_NAMESPACE]: databaseName,
+			[DB_USER]: connection.config?.userName ?? connection.config?.authentication?.options?.userName,
+			...queryAttributes,
+			[ATTR_DB_SQL_TABLE]: request.table,
+			[SERVER_ADDRESS]: connection.config?.server,
+			[SERVER_PORT]: connection.config?.options?.port
+		};
+		const client = getClient();
+		const span = startInactiveSpan({
+			name: client && hasSpanStreamingEnabled(client) ? queryAttributes[DB_QUERY_SUMMARY] || getLowCardinalitySecondarySpanName(operation, databaseName, sql, request.table) : queryAttributes[DB_QUERY_TEXT] || getSecondarySpanName(operation, databaseName, request.table),
+			attributes,
+			onlyIfParent: true
+		});
+		const endSpan = once((err) => {
+			request.removeListener("done", incrementStatementCount);
+			request.removeListener("doneInProc", incrementStatementCount);
+			request.removeListener("doneProc", incrementProcCount);
+			request.removeListener("row", countReturnedRow);
+			request.removeListener("error", endSpan);
+			connection.removeListener("end", endSpan);
+			span.setAttribute("tedious.procedure_count", procCount);
+			span.setAttribute("tedious.statement_count", statementCount);
+			if (err) span.setStatus({
+				code: SPAN_STATUS_ERROR,
+				message: err.message
+			});
+			span.end();
+		});
+		request.on("done", incrementStatementCount);
+		request.on("doneInProc", incrementStatementCount);
+		request.on("doneProc", incrementProcCount);
+		request.on("row", countReturnedRow);
+		request.once("error", endSpan);
+		connection.on("end", endSpan);
+		if (typeof request.callback === "function") {
+			const originalCallback = request.callback;
+			request.callback = function(...args) {
+				const [err] = args;
+				if (!err && operation !== "execBulkLoad" && operation !== "prepare") span.setAttribute(DB_RESPONSE_RETURNED_ROWS, returnedRows);
+				endSpan(err);
+				return originalCallback.apply(this, args);
+			};
+		}
+	});
+}
+function extractSql(request) {
+	if (request.sqlTextOrProcedure === "sp_prepare" && request.parametersByName?.stmt?.value != null) {
+		const value = request.parametersByName.stmt.value;
+		return typeof value === "string" ? value : void 0;
+	}
+	return request.sqlTextOrProcedure;
+}
+/**
+* Get a secondary span name for static trace lifecycle (not strictly adhering to bugtrack-convention span names)
+*/
+function getSecondarySpanName(operation, db, bulkLoadTable) {
+	if (operation === "execBulkLoad" && bulkLoadTable && db) return `${operation} ${bulkLoadTable} ${db}`;
+	return db ? `${operation} ${db}` : operation;
+}
+function getLowCardinalitySecondarySpanName(operation, db, sql, bulkLoadTable) {
+	if (operation === "execBulkLoad" && bulkLoadTable) return `${operation} ${bulkLoadTable}`;
+	if (operation === "callProcedure" && sql) return `${operation} ${sql}`;
+	return db ? `${operation} ${db}` : operation;
+}
+function once(fn) {
+	let called = false;
+	return (...args) => {
+		if (called) return;
+		called = true;
+		fn(...args);
+	};
+}
+const _tediousIntegration = (() => {
+	return {
+		name: INTEGRATION_NAME$2,
+		setup(client) {
+			invokeOrchestrionInstrumentation(client, tediousModuleNames, instrumentTedious, [], { requiresTracingChannelBinding: false });
+		}
+	};
+});
+function instrumentTedious() {
+	subscribeConnect();
+	subscribeQuery(CHANNELS.TEDIOUS_EXEC_SQL, "execSql");
+	subscribeQuery(CHANNELS.TEDIOUS_EXEC_SQL_BATCH, "execSqlBatch");
+	subscribeQuery(CHANNELS.TEDIOUS_CALL_PROCEDURE, "callProcedure");
+	subscribeQuery(CHANNELS.TEDIOUS_EXEC_BULK_LOAD, "execBulkLoad");
+	subscribeQuery(CHANNELS.TEDIOUS_PREPARE, "prepare");
+	subscribeQuery(CHANNELS.TEDIOUS_EXECUTE, "execute");
+}
+/**
+* Adds tracing for SQL Server queries made with Tedious (`tedious` >=1.11.0 <21). Requires the BugTrack runtime hook
+* (`--import`) or a BugTrack bundler plugin.
+*/
+const tediousIntegration = /* @__PURE__ */ defineIntegration(_tediousIntegration);
+// src/ai/vercel-ai/index.ts
+/**
+* Derive the `gen_ai.usage.*` cache/reasoning/prediction token attributes from an AI SDK
+* `providerMetadata` object.
+*
+* Used by the `ai` >= 7 tracing-channel subscriber, which receives `providerMetadata` as an object on
+* the channel result. Pass the already-parsed object; unknown/empty input yields `{}`.
+*/
+function getProviderMetadataAttributes(providerMetadata) {
+	const attributes = {};
+	if (!providerMetadata || typeof providerMetadata !== "object") return attributes;
+	const metadata = providerMetadata;
+	const openaiMetadata = metadata.openai ?? metadata.azure;
+	if (openaiMetadata) {
+		setAttributeIfDefined(attributes, GEN_AI_USAGE_CACHE_READ_INPUT_TOKENS, openaiMetadata.cachedPromptTokens);
+		setAttributeIfDefined(attributes, GEN_AI_USAGE_REASONING_OUTPUT_TOKENS, openaiMetadata.reasoningTokens);
+		setAttributeIfDefined(attributes, "gen_ai.usage.output_tokens.prediction_accepted", openaiMetadata.acceptedPredictionTokens);
+		setAttributeIfDefined(attributes, "gen_ai.usage.output_tokens.prediction_rejected", openaiMetadata.rejectedPredictionTokens);
+	}
+	if (metadata.anthropic) {
+		const cachedInputTokens = metadata.anthropic.usage?.cache_read_input_tokens ?? metadata.anthropic.cacheReadInputTokens;
+		setAttributeIfDefined(attributes, GEN_AI_USAGE_CACHE_READ_INPUT_TOKENS, cachedInputTokens);
+		const cacheWriteInputTokens = metadata.anthropic.usage?.cache_creation_input_tokens ?? metadata.anthropic.cacheCreationInputTokens;
+		setAttributeIfDefined(attributes, GEN_AI_USAGE_CACHE_CREATION_INPUT_TOKENS, cacheWriteInputTokens);
+	}
+	if (metadata.bedrock?.usage) {
+		setAttributeIfDefined(attributes, GEN_AI_USAGE_CACHE_READ_INPUT_TOKENS, metadata.bedrock.usage.cacheReadInputTokens);
+		setAttributeIfDefined(attributes, GEN_AI_USAGE_CACHE_CREATION_INPUT_TOKENS, metadata.bedrock.usage.cacheWriteInputTokens);
+	}
+	if (metadata.deepseek) {
+		setAttributeIfDefined(attributes, GEN_AI_USAGE_CACHE_READ_INPUT_TOKENS, metadata.deepseek.promptCacheHitTokens);
+		setAttributeIfDefined(attributes, "gen_ai.usage.input_tokens.cache_miss", metadata.deepseek.promptCacheMissTokens);
+	}
+	const googleUsage = (metadata.google ?? metadata.vertex)?.usageMetadata;
+	if (googleUsage && typeof googleUsage.thoughtsTokenCount === "number" && googleUsage.thoughtsTokenCount > 0) {
+		attributes[GEN_AI_USAGE_OUTPUT_TOKENS] = (googleUsage.candidatesTokenCount ?? 0) + googleUsage.thoughtsTokenCount;
+		setAttributeIfDefined(attributes, GEN_AI_USAGE_TOTAL_TOKENS, googleUsage.totalTokenCount);
+		setAttributeIfDefined(attributes, GEN_AI_USAGE_REASONING_OUTPUT_TOKENS, googleUsage.thoughtsTokenCount);
+	}
+	const gatewayCost = Number(metadata.gateway?.cost);
+	if (metadata.gateway?.cost != null && Number.isFinite(gatewayCost)) attributes[GEN_AI_COST_TOTAL_TOKENS] = gatewayCost;
+	return attributes;
+}
+/**
+* Sets an attribute only if the value is not null or undefined.
+*/
+function setAttributeIfDefined(attributes, key, value) {
+	if (value != null) attributes[key] = value;
+}
+// src/integrations/vercel-ai/util.ts
+/** Narrow to a string, or `undefined` for anything else. */
+function asString(value) {
+	return typeof value === "string" ? value : void 0;
+}
+/** Narrow to a finite number, or `undefined` for anything else (including `NaN`). */
+function asNumber(value) {
+	return typeof value === "number" && !isNaN(value) ? value : void 0;
+}
+/** Add two optional numbers, treating a missing operand as `0` but returning `undefined` when both are absent. */
+function sum(a, b) {
+	return a === void 0 && b === void 0 ? void 0 : (a ?? 0) + (b ?? 0);
+}
+/**
+* Wrap a streamed model call's `ReadableStream` so its chunks are observed as the SDK consumes them,
+* without altering what the SDK sees. Returns a replacement stream to swap onto `result.stream`.
+*
+* Exactly one of `onFinal` and `onError` runs once the stream settles. `onError` runs if reading fails
+* or the stream carried an `error` chunk and then was cancelled or ended without a `finish` chunk;
+* otherwise `onFinal` runs. Reading one source chunk per `pull` preserves the SDK's backpressure. The
+* `try/catch` around every read guarantees the owning span is always ended — a leaked open span on a
+* mid-stream failure would be worse than a slightly-less-enriched one.
+*/
+function tapModelCallStream(span, stream, onFinal, onError) {
+	const reader = stream.getReader();
+	const state = { toolCalls: [] };
+	let text = "";
+	let settled = false;
+	let streamError;
+	const finalize = () => {
+		if (settled) return;
+		settled = true;
+		if (text) state.text = text;
+		onFinal(state);
+	};
+	const fail = (error) => {
+		if (settled) return;
+		settled = true;
+		onError(error);
+	};
+	return new ReadableStream({
+		async pull(controller) {
+			try {
+				const { done, value } = await reader.read();
+				if (done) {
+					if (streamError && state.finishReason === void 0) fail(streamError.error);
+					else {
+						if (isErrorFinishReason(state.finishReason)) span.setStatus({
+							code: SPAN_STATUS_ERROR,
+							message: "internal_error"
+						});
+						finalize();
+					}
+					controller.close();
+					return;
+				}
+				if (isObjectLike(value) && value.type === "error") streamError ?? (streamError = { error: value.error });
+				if (hasOutput(value)) recordTimeToFirstChunk(span);
+				text += accumulateChunk(state, value) ?? "";
+				controller.enqueue(value);
+			} catch (error) {
+				fail(error);
+				controller.error(error);
+			}
+		},
+		cancel(reason) {
+			if (streamError) fail(streamError.error);
+			else finalize();
+			return reader.cancel(reason);
+		}
+	});
+}
+/** v4/v5 finish chunks carry the finish reason as a string; v6+ as `{ unified, raw }`. */
+function isErrorFinishReason(finishReason) {
+	return finishReason === "error" || isObjectLike(finishReason) && finishReason.unified === "error";
+}
+/**
+* Whether a chunk carries new model output, which is what `gen_ai.response.time_to_first_chunk` measures.
+* `stream-start`, `response-metadata`, empty `*-start` and `finish` chunks do not.
+*/
+function hasOutput(chunk) {
+	if (!isObjectLike(chunk)) return false;
+	const { type, delta, textDelta, argsTextDelta } = chunk;
+	switch (type) {
+		case "text-delta":
+		case "reasoning-delta":
+		case "tool-input-delta": return !!(delta ?? textDelta);
+		case "reasoning": return !!textDelta;
+		case "tool-call-delta": return !!argsTextDelta;
+		case "tool-input-start":
+		case "tool-call":
+		case "file": return true;
+		default: return false;
+	}
+}
+/**
+* Fold a single streamed chunk into the running aggregate. Returns any text delta so the caller can
+* accumulate it (kept out of `state` until the end to avoid re-joining on every chunk).
+*/
+function accumulateChunk(state, chunk) {
+	if (!isObjectLike(chunk)) return;
+	const { type, delta, textDelta, id, modelId, toolCallId, toolName, input, args, finishReason, usage, providerMetadata } = chunk;
+	switch (type) {
+		case "text-delta": {
+			const textChunk = delta ?? textDelta;
+			return typeof textChunk === "string" ? textChunk : void 0;
+		}
+		case "tool-call":
+			state.toolCalls.push({
+				toolCallId,
+				toolName,
+				input: input ?? args
+			});
+			return;
+		case "response-metadata":
+			if (typeof id === "string") state.responseId = id;
+			if (typeof modelId === "string") state.responseModel = modelId;
+			return;
+		case "finish":
+			state.finishReason = finishReason;
+			state.usage = usage;
+			if (providerMetadata !== void 0) state.providerMetadata = providerMetadata;
+			return;
+		default: return;
+	}
+}
+// src/integrations/vercel-ai/extract.ts
+/**
+* Joins the text of the AI SDK state parts into one Clairic `state` string. The gateway does this join on
+* the server and does not show its separator, so this one is our choice. It only makes the recorded text
+* easier to read: the answer spans stay correct with any separator, because we add each part's offset.
+*/
+const EXTRACT_STATE_SEPARATOR = "\n\n";
+/**
+* Clairic takes the text as one `state` string, with images and PDF documents in their own arrays. The AI SDK
+* also takes a JSON object, or an array of text, JSON and file parts. Join the text of the parts and keep the
+* offset of each part, so that the answer spans point into the joined `state`.
+*/
+function toExtractState(state) {
+	const images = [];
+	const documents = [];
+	let joined = "";
+	const parts = (Array.isArray(state) ? state : [{
+		type: "json",
+		value: state
+	}]).map((part) => {
+		if (!isObjectLike(part)) return;
+		if (part.type === "file") {
+			if (String(part.mediaType).split("/")[0] === "image") {
+				images.push(BLOB_SUBSTITUTE);
+				return "image";
+			}
+			if (part.mediaType === "application/pdf") documents.push(BLOB_SUBSTITUTE);
+			return;
+		}
+		const text = part.type === "text" ? part.text : stringify(part.value);
+		if (typeof text !== "string") return;
+		joined += EXTRACT_STATE_SEPARATOR + text;
+		return joined.length - text.length - 2;
+	});
+	return {
+		request: {
+			state: joined ? joined.slice(2) : void 0,
+			images: images.length ? images : void 0,
+			documents: documents.length ? documents : void 0
+		},
+		parts
+	};
+}
+/**
+* The AI SDK also takes JSON or `null` as field `instructions`, but the schema allows only a string.
+*/
+function toExtractFields(fields) {
+	return isObjectLike(fields) ? mapObjectValues(fields, (field) => ({
+		...field,
+		instructions: field.instructions === null ? void 0 : stringify(field.instructions)
+	})) : fields;
+}
+/**
+* The AI SDK normalizes the provider's extraction answers. Map them back to the provider shape of
+* `gen_ai.output.messages` on `gen_ai.extract` spans. The AI SDK does not expose `truncated`.
+*/
+function toExtractAnswers(answers, parts) {
+	return mapObjectValues(answers, ({ pNull, source, items, ...rest }) => {
+		const mapped = {
+			...rest,
+			p_null: asNumber(pNull)
+		};
+		const span = toExtractSpan(source, parts);
+		if (span) {
+			mapped.source = "input";
+			mapped.span = span;
+		} else if (isObjectLike(source) && parts[Number(source.part)] === "image") mapped.source = "image";
+		if (Array.isArray(items)) {
+			const confidences = items.map((item) => isObjectLike(item) ? item.confidence : void 0);
+			if (confidences.every((confidence) => typeof confidence === "number")) mapped.confidences = confidences;
+			const spans = items.map((item) => toExtractSpan(isObjectLike(item) ? item.source : void 0, parts));
+			if (spans.some(Boolean)) mapped.spans = spans;
+		}
+		return mapped;
+	});
+}
+function toExtractSpan(source, parts) {
+	if (!isObjectLike(source) || source.type !== "text") return null;
+	const offset = parts[Number(source.part)];
+	return typeof offset === "number" ? [offset + Number(source.start), offset + Number(source.end)] : null;
+}
+// src/integrations/vercel-ai/vercel-ai-dc-subscriber.ts
+/**
+* The single tracing channel the `ai` package (>= 7) publishes all telemetry lifecycle events to
+* via `node:diagnostics_channel`. Events are discriminated by their `type` field.
+* @see https://github.com/vercel/ai/pull/15660
+*/
+const AI_SDK_TELEMETRY_TRACING_CHANNEL = "ai:telemetry";
+const ORIGIN$2 = "auto.ai.vercelai";
+const GEN_AI_OPERATION_SPAN_OPS = {
+	embeddings: GEN_AI_EMBEDDINGS,
+	rerank: GEN_AI_RERANK,
+	decide: GEN_AI_DECIDE,
+	extract: GEN_AI_EXTRACT,
+	invoke_agent: GEN_AI_INVOKE_AGENT,
+	execute_tool: GEN_AI_EXECUTE_TOOL,
+	generate_content: GEN_AI_GENERATE_CONTENT
+};
+const VERCEL_AI_OPERATION_ID_ATTRIBUTE = "vercel.ai.operationId";
+const VERCEL_AI_MODEL_PROVIDER_ATTRIBUTE = "vercel.ai.model.provider";
+const VERCEL_AI_SETTINGS_MAX_RETRIES_ATTRIBUTE = "vercel.ai.settings.maxRetries";
+const VERCEL_AI_TELEMETRY_METADATA_ATTRIBUTE_PREFIX = "vercel.ai.telemetry.metadata.";
+const operationIdByCallId = /* @__PURE__ */ new Map();
+const toolDescriptionsByCallId = /* @__PURE__ */ new Map();
+const invokeAgentSpanByCallId = /* @__PURE__ */ new Map();
+const runtimeContextAttributesByCallId = /* @__PURE__ */ new Map();
+const agentFunctionIdBySpan = /* @__PURE__ */ new WeakMap();
+const ROOT_OPERATION_TYPES = /* @__PURE__ */ new Set([
+	"generateText",
+	"streamText",
+	"streamObject",
+	"generateObject",
+	"embed",
+	"embedMany",
+	"rerank"
+]);
+const PARTIAL_COST_OPERATION_TYPES = /* @__PURE__ */ new Set([
+	"generateText",
+	"streamText",
+	"streamObject",
+	"generateObject",
+	"embedMany"
+]);
+/** Drop the per-operation `callId` maps once the owning top-level operation settles (success or error). */
+function clearOperationId(data) {
+	if (!ROOT_OPERATION_TYPES.has(data.type)) return;
+	const callId = asString(data.event.callId);
+	if (callId) clearOperationCallId(callId);
+}
+/**
+* Drop the per-operation `callId` maps for a single id. The v6 orchestrion adapter uses this to clear a
+* `streamText`/`streamObject` operation only after its lazily-run model call settles — the operation's own
+* span ends synchronously (when the call returns) but the model call runs later as the stream is consumed,
+* and it still needs the operation's `operationId`/`isStream` entry to name itself `ai.streamText.doStream`
+* (or `ai.streamObject.doStream`).
+*/
+function clearOperationCallId(callId) {
+	operationIdByCallId.delete(callId);
+	toolDescriptionsByCallId.delete(callId);
+	invokeAgentSpanByCallId.delete(callId);
+	runtimeContextAttributesByCallId.delete(callId);
+}
+/**
+* The OpenAI Conversations API id from `providerOptions.openai.conversation` (or `azure`): the one
+* provider-level value that is the same on every turn. A `BugTrack.setConversationId()` value still wins,
+* since `conversationIdIntegration` writes it on `spanStart`, after these start attributes.
+*/
+function getOpenAiConversationId(providerOptions) {
+	if (!isObjectLike(providerOptions)) return;
+	for (const key of ["openai", "azure"]) {
+		const options = providerOptions[key];
+		const conversation = isObjectLike(options) ? asString(options.conversation) : void 0;
+		if (conversation) return conversation;
+	}
+}
+/** The `gen_ai.conversation.id` already on the active span, which for a child event is its operation span. */
+function getActiveSpanConversationId() {
+	const active = getActiveSpan();
+	return active ? asString(spanToJSON(active).attributes[GEN_AI_CONVERSATION_ID]) : void 0;
+}
+function getActiveSpanAgentFunctionId() {
+	const active = getActiveSpan();
+	return active ? agentFunctionIdBySpan.get(active) : void 0;
+}
+/**
+* The `providerMetadata` attributes other than token counts. A partial-cost operation's cost covers
+* only its last provider call, so it stays on the `generate_content` spans.
+*/
+function getProviderOnlyAttributes(providerMetadata, type) {
+	const attributes = getProviderMetadataAttributes(providerMetadata);
+	for (const key of Object.values(TOKEN_ATTRIBUTES)) delete attributes[key];
+	if (PARTIAL_COST_OPERATION_TYPES.has(type)) delete attributes[GEN_AI_COST_TOTAL_TOKENS];
+	return attributes;
+}
+/** Record tool name → description from an event's `tools`, so tool spans can backfill the description. */
+function recordToolDescriptions(callId, tools) {
+	if (!callId || !Array.isArray(tools)) return;
+	let descriptions = toolDescriptionsByCallId.get(callId);
+	for (const tool of tools) if (isObjectLike(tool) && typeof tool.name === "string" && typeof tool.description === "string") {
+		descriptions = descriptions ?? /* @__PURE__ */ new Map();
+		if (!descriptions.has(tool.name)) descriptions.set(tool.name, tool.description);
+	}
+	if (descriptions) toolDescriptionsByCallId.set(callId, descriptions);
+}
+/**
+* Resolve a tool's description, preferring the per-operation map (populated from the model-call /
+* top-level event's `tools`, v7) and falling back to a `tools` collection on the event itself —
+* which may be an array of `{ name, description }` or a record keyed by tool name (v6).
+*/
+function resolveToolDescription(callId, toolName, tools) {
+	const fromMap = callId ? toolDescriptionsByCallId.get(callId)?.get(toolName) : void 0;
+	if (fromMap) return fromMap;
+	if (Array.isArray(tools)) {
+		const match = tools.find((tool) => isObjectLike(tool) && tool.name === toolName);
+		return isObjectLike(match) ? asString(match.description) : void 0;
+	}
+	if (isObjectLike(tools)) {
+		const tool = tools[toolName];
+		return isObjectLike(tool) ? asString(tool.description) : void 0;
+	}
+}
+const integrationRecordingBySpan = /* @__PURE__ */ new WeakMap();
+const fallbackChannelResults = /* @__PURE__ */ new WeakMap();
+const spanEndHooks = /* @__PURE__ */ new WeakMap();
+/** Runs the `onSpanEnd` hook of a span that `createSpanFromMessage` started. Call it right before the span ends. */
+function runVercelAiSpanEnd(span, result) {
+	spanEndHooks.get(span)?.(result);
+}
+/**
+* Subscribe BugTrack span handlers to the `ai` SDK's native telemetry tracing channel (`ai:telemetry`,
+* available in `ai` >= 7) and emit fully-formed `gen_ai.*` spans directly — no OpenTelemetry span
+* post-processing involved.
+*
+* The integration passes its options in directly (rather than us looking the integration up on every
+* event); the global `dataCollection.genAI` default is still read from the client per event.
+*
+* Safe to always call: on `ai` versions that don't publish to the channel (e.g. < 7) nothing is
+* ever emitted and this is inert, so there is no double-instrumentation against the OTel-based
+* patcher. The integration's `setupOnce` guarantees this runs a single time.
+*/
+function subscribeVercelAiTracingChannel(tracingChannel, options = {}) {
+	bindTracingChannelToSpan(tracingChannel(AI_SDK_TELEMETRY_TRACING_CHANNEL), (data) => createSpanFromMessage(data, options), {
+		beforeSpanEnd: (span, data) => {
+			enrichSpanOnEnd(span, data);
+			runVercelAiSpanEnd(span, "error" in data ? { error: data.error } : { response: getNonStreamResult(span, data) });
+			if (data.type === "languageModelCall") {
+				const callId = asString(data.event.callId);
+				const invokeAgentSpan = callId ? invokeAgentSpanByCallId.get(callId) : void 0;
+				if (invokeAgentSpan) copyModelCallStatus(span, invokeAgentSpan);
+			}
+			fallbackChannelResults.delete(span);
+			clearOperationId(data);
+		},
+		deferSpanEnd: ({ span, data, end }) => deferStreamedModelCallEnd(span, data, end)
+	});
+}
+function getNonStreamResult(span, data) {
+	const result = fallbackChannelResults.get(span) ?? data.result;
+	return isObjectLike(result) && isReadableStream(result.stream) ? void 0 : result;
+}
+/**
+* When a `languageModelCall` resolves to a live `ReadableStream`, defer ending its span: swap in a
+* passthrough that forwards chunks to the SDK untouched while aggregating usage/finish/output, then
+* enrich and end the span once the stream settles. Returns `false` for anything that isn't a streamed
+* model call so the helper ends the span as usual.
+*/
+function deferStreamedModelCallEnd(span, data, end) {
+	const result = fallbackChannelResults.get(span) ?? data.result;
+	if (data.type !== "languageModelCall" || !isObjectLike(result)) return false;
+	const stream = result.stream;
+	if (!isReadableStream(stream)) return false;
+	const callId = asString(data.event.callId);
+	const invokeAgentSpan = callId ? invokeAgentSpanByCallId.get(callId) : void 0;
+	const { recordOutputs } = getRecordingOptions(data.event, invokeAgentSpan && integrationRecordingBySpan.get(invokeAgentSpan), data.result === void 0);
+	result.stream = tapModelCallStream(span, stream, (final) => {
+		fallbackChannelResults.set(span, {
+			...result,
+			...streamedResultToChannelResult(final)
+		});
+		end();
+		if (invokeAgentSpan) enrichInvokeAgentFromStream(invokeAgentSpan, final, recordOutputs);
+	}, (error) => end(error));
+	return true;
+}
+/**
+* `ai` resolves a streamed operation even when its last model call failed, so that call's outcome is the operation's.
+* A clean call clears the failure of an attempt before it, such as a retried one.
+*/
+function copyModelCallStatus(modelCallSpan, operationSpan) {
+	if (!operationSpan.isRecording()) return;
+	operationSpan.setStatus(spanToJSON(modelCallSpan).status === "error" ? {
+		code: SPAN_STATUS_ERROR,
+		message: "internal_error"
+	} : { code: SPAN_STATUS_UNSET });
+}
+/** Map the tapped stream aggregate onto the `languageModelCall` result shape `enrichSpanOnEnd` reads. */
+function streamedResultToChannelResult(final) {
+	const content = [];
+	if (final.text) content.push({
+		type: "text",
+		text: final.text
+	});
+	for (const toolCall of final.toolCalls) content.push({
+		type: "tool-call",
+		...toolCall
+	});
+	return {
+		content,
+		...final.usage !== void 0 ? { usage: final.usage } : {},
+		...final.finishReason !== void 0 ? { finishReason: final.finishReason } : {},
+		...final.providerMetadata !== void 0 ? { providerMetadata: final.providerMetadata } : {},
+		...final.responseId || final.responseModel ? { response: {
+			...final.responseId ? { id: final.responseId } : {},
+			...final.responseModel ? { modelId: final.responseModel } : {}
+		} } : {}
+	};
+}
+/**
+* Propagate a streamed model call's usage (summed across the operation's model calls) and output onto
+* the enclosing `invoke_agent` span, which has no channel result of its own. Runs before that span ends
+* because the operation's completion promise settles only after every model-call stream has drained.
+*/
+function enrichInvokeAgentFromStream(span, final, recordOutputs) {
+	const usage = modelCallUsage(final.usage, final.providerMetadata);
+	for (const key of TOKEN_KEYS) addTokensToSpan(span, TOKEN_ATTRIBUTES[key], usage[key]);
+	if (recordOutputs) {
+		const outputMessages = buildOutputMessages(partsFromTextAndToolCalls(final.text, final.toolCalls));
+		if (outputMessages) span.setAttribute(GEN_AI_OUTPUT_MESSAGES, outputMessages);
+	}
+}
+/** Add `value` into a span's numeric token attribute, using the span itself as the running sum. */
+function addTokensToSpan(span, attribute, value) {
+	if (value === void 0) return;
+	const current = spanToJSON(span).attributes[attribute];
+	span.setAttribute(attribute, (typeof current === "number" ? current : 0) + value);
+}
+/**
+* Transform a channel `start` payload into the span that should be active for the operation. For
+* `step` we deliberately don't open a span (model calls and tool calls are siblings under the
+* invoke_agent span, matching the OTel-based output), so we reuse the active span and mark the
+* payload to skip ending it.
+*/
+function createSpanFromMessage(data, channelOptions) {
+	const { type, event } = data;
+	if (type === "step" || !event || typeof event !== "object") return;
+	const call = {
+		type,
+		event
+	};
+	const integrationRecording = {
+		recordInputs: resolveRecordingOption(channelOptions.recordInputs, call),
+		recordOutputs: resolveRecordingOption(channelOptions.recordOutputs, call)
+	};
+	const span = startSpanFromEvent(type, event, getRecordingOptions(event, integrationRecording).recordInputs);
+	if (span) {
+		integrationRecordingBySpan.set(span, integrationRecording);
+		runGenAiSpanStart(channelOptions, span, call);
+		spanEndHooks.set(span, (result) => runGenAiSpanEnd(channelOptions, span, call, result));
+	}
+	return span;
+}
+function startSpanFromEvent(type, event, recordInputs) {
+	const provider = asString(event.provider);
+	const modelId = asString(event.modelId);
+	const callId = asString(event.callId);
+	const maxRetries = asNumber(event.maxRetries);
+	if (recordInputs) recordToolDescriptions(callId, event.tools);
+	const conversationId = getOpenAiConversationId(event.providerOptions) ?? (ROOT_OPERATION_TYPES.has(type) ? void 0 : getActiveSpanConversationId());
+	const functionId = asString(event.functionId) ?? (ROOT_OPERATION_TYPES.has(type) ? void 0 : getActiveSpanAgentFunctionId());
+	const runtimeContextAttributes = (callId ? runtimeContextAttributesByCallId.get(callId) : void 0) ?? contextAttributes(event, event.runtimeContext, VERCEL_AI_SETTINGS_CONTEXT_KEY_BASE);
+	if (callId && ROOT_OPERATION_TYPES.has(type)) runtimeContextAttributesByCallId.set(callId, runtimeContextAttributes);
+	const baseAttributes = {
+		[BUGTRACK_ORIGIN]: ORIGIN$2,
+		...telemetryMetadataAttributes(event.telemetryMetadata),
+		...runtimeContextAttributes,
+		[GEN_AI_PROVIDER_NAME]: provider,
+		[VERCEL_AI_MODEL_PROVIDER_ATTRIBUTE]: provider,
+		[GEN_AI_REQUEST_MODEL]: modelId,
+		[VERCEL_AI_SETTINGS_MAX_RETRIES_ATTRIBUTE]: maxRetries,
+		[GEN_AI_CONVERSATION_ID]: conversationId,
+		[GEN_AI_FUNCTION_ID]: functionId
+	};
+	switch (type) {
+		case "generateText":
+		case "streamText":
+		case "generateObject":
+		case "streamObject": return buildInvokeAgentSpan(event, baseAttributes, recordInputs, callId, type === "streamText" || type === "streamObject");
+		case "languageModelCall":
+			_INTERNAL_skipAiProviderWrapping([WORKERS_AI_INTEGRATION_NAME]);
+			return buildModelCallSpan(event, baseAttributes, recordInputs, callId, modelId);
+		case "executeTool": return buildToolSpan(event, recordInputs, conversationId, functionId, runtimeContextAttributes);
+		case "embed":
+		case "embedMany": {
+			const input = type === "embedMany" ? event.values : event.value;
+			return startGenAiSpan("embeddings", modelId, {
+				...baseAttributes,
+				...recordInputs && !isStrippedInput(input) ? { [GEN_AI_EMBEDDINGS_INPUT]: stringify(input) } : {}
+			});
+		}
+		case "rerank": return startGenAiSpan("rerank", modelId, baseAttributes);
+		case "experimental_evaluate":
+		case "experimental_decide": return startGenAiSpan("decide", modelId, {
+			...baseAttributes,
+			...recordInputs && !(isStrippedInput(event.state) && isStrippedInput(event.questions)) ? { [GEN_AI_INPUT_MESSAGES]: getEvaluationInputMessages({
+				state: toDecideState(event.state),
+				questions: event.questions
+			}) } : {}
+		});
+		case "experimental_extract": return startGenAiSpan("extract", modelId, {
+			...baseAttributes,
+			...recordInputs && !(isStrippedInput(event.state) && isStrippedInput(event.fields)) ? { [GEN_AI_INPUT_MESSAGES]: stringify([{
+				...toExtractState(event.state).request,
+				fields: toExtractFields(event.fields),
+				reference_date: event.referenceDate
+			}]) } : {}
+		});
+		default: return;
+	}
+}
+/**
+* `experimental_telemetry.metadata` (`ai` <= 6) as `vercel.ai.telemetry.metadata.<key>`, the names the OTel
+* integration produced from the SDK's `ai.telemetry.metadata.*`. Only the orchestrion adapter sets
+* `event.telemetryMetadata`; `ai` 7 has no `telemetry.metadata`.
+*/
+function telemetryMetadataAttributes(metadata) {
+	const attributes = {};
+	if (isObjectLike(metadata)) for (const [key, value] of Object.entries(metadata)) {
+		if (value === null || value === void 0) continue;
+		attributes[`${VERCEL_AI_TELEMETRY_METADATA_ATTRIBUTE_PREFIX}${key}`] = String(value);
+	}
+	return attributes;
+}
+/**
+* One string attribute per context key, as `<prefix><key>`. `ai` < 7.0.114 published the full context to the
+* channel, ignoring `telemetry.includeRuntimeContext`/`includeToolsContext`, and a filtered context
+* looks the same as an unfiltered one. `aiVersion` (added in 7.0.154) is the only reliable sign that
+* the AI SDK filtered it, so without it we record nothing.
+*/
+function contextAttributes(event, context, keyBase) {
+	const attributes = {};
+	if (typeof event.aiVersion !== "string" || !isObjectLike(context)) return attributes;
+	for (const [key, value] of Object.entries(context)) {
+		const attributeValue = stringify(value);
+		if (value !== null && attributeValue !== void 0) attributes[`${keyBase}.${key}`] = attributeValue;
+	}
+	return attributes;
+}
+/** Start a `gen_ai.<operation>` span named `<operation> <suffix>` (or just `<operation>` when no suffix). */
+function startGenAiSpan(operation, suffix, attributes) {
+	return startInactiveSpan({
+		name: suffix ? `${operation} ${suffix}` : operation,
+		attributes: {
+			[BUGTRACK_OP]: GEN_AI_OPERATION_SPAN_OPS[operation],
+			[GEN_AI_OPERATION_NAME]: operation,
+			...attributes
+		}
+	});
+}
+function buildInvokeAgentSpan(event, baseAttributes, recordInputs, callId, isStream) {
+	const functionId = asString(baseAttributes[GEN_AI_FUNCTION_ID]);
+	const operationId = asString(event.operationId) ?? (isStream ? "ai.streamText" : "ai.generateText");
+	if (callId) operationIdByCallId.set(callId, {
+		operationId,
+		isStream
+	});
+	const span = startGenAiSpan("invoke_agent", functionId, {
+		...baseAttributes,
+		[VERCEL_AI_OPERATION_ID_ATTRIBUTE]: operationId,
+		[GEN_AI_RESPONSE_STREAMING]: isStream,
+		...recordInputs ? buildInputMessageAttributes(event) : {}
+	});
+	if (isStream && callId) invokeAgentSpanByCallId.set(callId, span);
+	if (functionId) agentFunctionIdBySpan.set(span, functionId);
+	return span;
+}
+function buildModelCallSpan(event, baseAttributes, recordInputs, callId, modelId) {
+	const parent = callId ? operationIdByCallId.get(callId) : void 0;
+	const operationId = parent ? `${parent.operationId}.${parent.isStream ? "doStream" : "doGenerate"}` : "ai.generateText.doGenerate";
+	return startGenAiSpan("generate_content", modelId, {
+		...baseAttributes,
+		[VERCEL_AI_OPERATION_ID_ATTRIBUTE]: operationId,
+		...recordInputs ? buildInputMessageAttributes(event) : {},
+		...recordInputs && Array.isArray(event.tools) ? { [GEN_AI_TOOL_DEFINITIONS]: stringify(event.tools) } : {}
+	});
+}
+function buildToolSpan(event, recordInputs, conversationId, functionId, runtimeContextAttributes) {
+	const toolCall = isObjectLike(event.toolCall) ? event.toolCall : {};
+	const toolName = asString(toolCall.toolName);
+	const toolCallId = asString(event.toolCallId) ?? asString(toolCall.toolCallId);
+	const toolInput = toolCall.input ?? toolCall.args;
+	const description = recordInputs && toolName ? resolveToolDescription(asString(event.callId), toolName, event.tools) : void 0;
+	const span = startGenAiSpan("execute_tool", toolName, {
+		[BUGTRACK_ORIGIN]: ORIGIN$2,
+		...runtimeContextAttributes,
+		...contextAttributes(event, event.toolContext, VERCEL_AI_TOOL_CALL_CONTEXT_KEY_BASE),
+		[GEN_AI_TOOL_NAME]: toolName,
+		[GEN_AI_TOOL_CALL_ID_ATTRIBUTE]: toolCallId,
+		[GEN_AI_TOOL_DESCRIPTION]: description,
+		...recordInputs && toolInput !== void 0 ? { [GEN_AI_TOOL_CALL_ARGUMENTS]: stringify(toolInput) } : {},
+		[GEN_AI_CONVERSATION_ID]: conversationId,
+		[GEN_AI_FUNCTION_ID]: functionId
+	});
+	if (functionId) agentFunctionIdBySpan.set(span, functionId);
+	return span;
+}
+/**
+* Best-effort enrichment from the resolved value the AI SDK attaches to the channel context.
+* Everything here is guarded: when a field is missing or the shape differs across `ai` versions,
+* we simply don't set the attribute rather than emit a malformed span.
+*/
+function enrichSpanOnEnd(span, data) {
+	const { type } = data;
+	const result = fallbackChannelResults.get(span) ?? data.result;
+	if (!isObjectLike(result)) return;
+	const { recordOutputs } = getRecordingOptions(data.event, integrationRecordingBySpan.get(span), data.result === void 0);
+	if (type === "executeTool") {
+		const output = isObjectLike(result.output) ? result.output : void 0;
+		if (output?.type === "tool-error") {
+			captureToolError(span, data, output.error);
+			return;
+		}
+		markMcpToolError(span, output);
+		if (recordOutputs) span.setAttribute(GEN_AI_TOOL_CALL_RESULT, stringify(result.output ?? result));
+		return;
+	}
+	const providerMetadata = result.providerMetadata;
+	const usage = ROOT_OPERATION_TYPES.has(type) ? operationUsage(result, providerMetadata) : modelCallUsage(result.usage, providerMetadata);
+	for (const key of TOKEN_KEYS) {
+		const value = usage[key];
+		if (value !== void 0) span.setAttribute(TOKEN_ATTRIBUTES[key], value);
+	}
+	const finishReason = getFinishReason(result);
+	if (finishReason && type === "languageModelCall") span.setAttribute(GEN_AI_RESPONSE_FINISH_REASONS, stringify([finishReason]));
+	const response = isObjectLike(result.response) ? result.response : void 0;
+	const responseId = asString(response?.id) ?? asString(result.responseId);
+	if (responseId) span.setAttribute(GEN_AI_RESPONSE_ID, responseId);
+	const responseModel = asString(response?.modelId) ?? asString(data.event.modelId);
+	if (responseModel) span.setAttribute(GEN_AI_RESPONSE_MODEL, responseModel);
+	span.setAttributes(getProviderOnlyAttributes(providerMetadata, type));
+	if (recordOutputs) {
+		const outputMessages = getOutputMessages(type, result, data.event);
+		if (outputMessages) span.setAttribute(GEN_AI_OUTPUT_MESSAGES, outputMessages);
+	}
+}
+/**
+* Marks the span as failed when the tool returned an MCP error result. MCP tools report failures as a regular
+* result, so nothing was thrown and there is no exception to capture.
+*/
+function markMcpToolError(span, output) {
+	const toolResult = isObjectLike(output) && output.type === "tool-result" ? output.output : output;
+	if (isObjectLike(toolResult) && toolResult.isError === true) {
+		span.setAttribute(ERROR_TYPE, "tool_error");
+		span.setStatus({
+			code: SPAN_STATUS_ERROR,
+			message: "internal_error"
+		});
+	}
+}
+function getOutputMessages(type, result, event) {
+	if (type === "experimental_evaluate" || type === "experimental_decide") return getEvaluationOutputMessages(withProviderAnswerFields(result));
+	if (type === "experimental_extract") return isObjectLike(result.answers) ? stringify([{ answers: toExtractAnswers(result.answers, toExtractState(event.state).parts) }]) : void 0;
+	return buildOutputMessages(type === "languageModelCall" && Array.isArray(result.content) ? partsFromContent(result.content) : partsFromTextAndToolCalls(result.text, result.toolCalls));
+}
+/** `state` can hold file parts, which keep their place without their bytes. */
+function toDecideState(state) {
+	return Array.isArray(state) ? state.map((part) => isObjectLike(part) && part.type === "file" && isInlineFileData(part.data) ? {
+		...part,
+		data: BLOB_SUBSTITUTE
+	} : part) : state;
+}
+/**
+* Bytes or base64, as opposed to a URL, a provider reference or inline text. Like the AI SDK, an `http(s)`
+* string counts as a URL.
+*/
+function isInlineFileData(data) {
+	if (typeof data === "string") return !/^https?:\/\//i.test(data);
+	return data instanceof Uint8Array || data instanceof ArrayBuffer || isObjectLike(data) && data.type === "data";
+}
+/**
+* Providers move answer fields into `providerMetadata`: TypeSafe and OpenAI as `<provider>.confidence[id]`,
+* OpenRouter as `openrouter.answers[id].{confidence,legend}`. Put them back on the answers.
+*/
+function withProviderAnswerFields(result) {
+	const { answers, providerMetadata } = result;
+	if (!isObjectLike(answers) || !isObjectLike(providerMetadata)) return answers;
+	const confidenceById = [providerMetadata.typesafe, providerMetadata.openai].map((metadata) => isObjectLike(metadata) ? metadata.confidence : void 0).find(isObjectLike);
+	const { openrouter } = providerMetadata;
+	const openrouterById = isObjectLike(openrouter) && isObjectLike(openrouter.answers) ? openrouter.answers : void 0;
+	if (!confidenceById && !openrouterById) return answers;
+	return mapObjectValues(answers, (answer, id) => {
+		const openrouterAnswer = openrouterById?.[id];
+		const fields = isObjectLike(openrouterAnswer) ? openrouterAnswer : {};
+		const { confidence = asNumber(confidenceById?.[id]) ?? asNumber(fields.confidence), legend = isObjectLike(fields.legend) ? fields.legend : void 0 } = answer;
+		return {
+			...answer,
+			confidence,
+			legend
+		};
+	});
+}
+/** Reads the finish reason from a result — a string on top-level results, `{ unified }` on model calls. */
+function getFinishReason(result) {
+	const finishReason = result.finishReason;
+	if (typeof finishReason === "string") return finishReason;
+	return isObjectLike(finishReason) ? asString(finishReason.unified) : void 0;
+}
+/** Reads a token count that may be a plain number or a `{ total }` object (model-call usage). */
+function tokenCount(value) {
+	return asNumber(value) ?? (isObjectLike(value) ? asNumber(value.total) : void 0);
+}
+/**
+* Reasoning from the SDK's usage: v6+ for every provider, v5 only for OpenAI, whose output includes it.
+* Other v5 providers don't say whether their output does, and Google's comes from `providerMetadata`.
+*/
+function reasoningTokens(usage, providerMetadata) {
+	const outputTokens = isObjectLike(usage.outputTokens) ? usage.outputTokens : void 0;
+	const outputTokenDetails = isObjectLike(usage.outputTokenDetails) ? usage.outputTokenDetails : void 0;
+	const reasoning = asNumber(outputTokens?.reasoning) ?? asNumber(outputTokenDetails?.reasoningTokens);
+	if (reasoning !== void 0) return reasoning;
+	const metadata = isObjectLike(providerMetadata) ? providerMetadata : void 0;
+	return metadata?.openai || metadata?.azure ? asNumber(usage.reasoningTokens) : void 0;
+}
+const TOKEN_ATTRIBUTES = {
+	input: GEN_AI_USAGE_INPUT_TOKENS,
+	output: GEN_AI_USAGE_OUTPUT_TOKENS,
+	total: GEN_AI_USAGE_TOTAL_TOKENS,
+	cacheRead: GEN_AI_USAGE_CACHE_READ_INPUT_TOKENS,
+	cacheWrite: GEN_AI_USAGE_CACHE_CREATION_INPUT_TOKENS,
+	reasoning: GEN_AI_USAGE_REASONING_OUTPUT_TOKENS
+};
+const TOKEN_KEYS = /* @__PURE__ */ Object.keys(TOKEN_ATTRIBUTES);
+/**
+* One model call's final token counts: its usage (flat or `{ total }`, v4 `promptTokens`/`completionTokens`)
+* corrected by its own `providerMetadata`.
+*/
+function modelCallUsage(usage, providerMetadata) {
+	const derived = getProviderMetadataAttributes(providerMetadata);
+	const counts = isObjectLike(usage) ? usage : {};
+	const reportedInput = tokenCount(counts.inputTokens) ?? tokenCount(counts.promptTokens) ?? tokenCount(counts.tokens);
+	const output = asNumber(derived[GEN_AI_USAGE_OUTPUT_TOKENS]) ?? tokenCount(counts.outputTokens) ?? tokenCount(counts.completionTokens);
+	const { cacheRead: usageCacheRead, cacheWrite: usageCacheWrite } = cacheTokens(counts);
+	const cacheRead = asNumber(derived[GEN_AI_USAGE_CACHE_READ_INPUT_TOKENS]) ?? usageCacheRead;
+	const cacheWrite = asNumber(derived[GEN_AI_USAGE_CACHE_CREATION_INPUT_TOKENS]) ?? usageCacheWrite;
+	const inputExcludesCache = usageInputExcludesCache(counts, providerMetadata);
+	const input = inputExcludesCache ? sum(sum(reportedInput, cacheRead), cacheWrite) : reportedInput;
+	return {
+		input,
+		output,
+		total: asNumber(derived[GEN_AI_USAGE_TOTAL_TOKENS]) ?? (inputExcludesCache ? void 0 : tokenCount(counts.totalTokens)) ?? sum(input, output),
+		cacheRead,
+		cacheWrite,
+		reasoning: reasoningTokens(counts, providerMetadata) ?? asNumber(derived[GEN_AI_USAGE_REASONING_OUTPUT_TOKENS])
+	};
+}
+/**
+* An operation's token counts, summed over its steps, which can use different providers. Every text
+* operation from v4 on has `steps`; the others are a single model call.
+*/
+function operationUsage(result, providerMetadata) {
+	const steps = Array.isArray(result.steps) ? result.steps.filter(isObjectLike) : [];
+	if (!steps.length) return modelCallUsage(result.usage, providerMetadata);
+	const total = {};
+	for (const step of steps) {
+		const stepUsage = modelCallUsage(step.usage, step.providerMetadata);
+		for (const key of TOKEN_KEYS) total[key] = sum(total[key], stepUsage[key]);
+	}
+	return total;
+}
+/**
+* Whether a model call's input count leaves out the cache reads and writes. Before v6, the AI SDK passes on the
+* provider's own input count, and Anthropic's and Bedrock's leave out the cache. v6 adds `inputTokenDetails` and v7
+* makes `inputTokens` an object; both include the cache.
+*/
+function usageInputExcludesCache(usage, providerMetadata) {
+	return !isObjectLike(usage.inputTokens) && usage.inputTokenDetails === void 0 && isObjectLike(providerMetadata) && (isObjectLike(providerMetadata.anthropic) || isObjectLike(providerMetadata.bedrock));
+}
+/**
+* Cache token counts as the AI SDK normalizes them: v5 `cachedInputTokens`, v6 `inputTokenDetails`,
+* v7 `inputTokens.{cacheRead,cacheWrite}`.
+*/
+function cacheTokens(usage) {
+	const inputTokens = isObjectLike(usage.inputTokens) ? usage.inputTokens : void 0;
+	const inputTokenDetails = isObjectLike(usage.inputTokenDetails) ? usage.inputTokenDetails : void 0;
+	return {
+		cacheRead: asNumber(inputTokens?.cacheRead) ?? asNumber(inputTokenDetails?.cacheReadTokens) ?? asNumber(usage.cachedInputTokens),
+		cacheWrite: asNumber(inputTokens?.cacheWrite) ?? asNumber(inputTokenDetails?.cacheWriteTokens)
+	};
+}
+function buildOutputMessages(parts) {
+	if (!parts.length) return;
+	return stringify([{
+		role: "assistant",
+		parts
+	}]);
+}
+function toolCallPart(toolCall) {
+	const args = toolCall.input ?? toolCall.args;
+	return {
+		type: "tool_call",
+		id: asString(toolCall.toolCallId),
+		name: asString(toolCall.toolName),
+		arguments: typeof args === "string" ? args : stringify(args ?? {})
+	};
+}
+function partsFromContent(content) {
+	const parts = [];
+	for (const item of content) {
+		if (!isObjectLike(item)) continue;
+		if (item.type === "text" && typeof item.text === "string") parts.push({
+			type: "text",
+			content: item.text
+		});
+		else if (item.type === "tool-call") parts.push(toolCallPart(item));
+	}
+	return parts;
+}
+function partsFromTextAndToolCalls(text, toolCalls) {
+	const parts = [];
+	if (typeof text === "string" && text.length) parts.push({
+		type: "text",
+		content: text
+	});
+	if (Array.isArray(toolCalls)) {
+		for (const toolCall of toolCalls) if (isObjectLike(toolCall)) parts.push(toolCallPart(toolCall));
+	}
+	return parts;
+}
+/** Marks the span of a tool that threw as failed, with the error's name as `error.type`. */
+function setThrownToolErrorStatus(span, error) {
+	span.setAttribute(ERROR_TYPE, isError(error) && error.name ? error.name : "tool_error");
+	span.setStatus({
+		code: SPAN_STATUS_ERROR,
+		message: isError(error) ? error.message : "tool_error"
+	});
+}
+function captureToolError(span, data, error) {
+	setThrownToolErrorStatus(span, error);
+	const toolCall = isObjectLike(data.event.toolCall) ? data.event.toolCall : {};
+	const toolName = asString(toolCall.toolName);
+	const toolCallId = asString(data.event.toolCallId) ?? asString(toolCall.toolCallId);
+	withScope((scope) => {
+		scope.setContext("trace", spanToTraceContext(span));
+		if (toolName) scope.setTag("vercel.ai.tool.name", toolName);
+		if (toolCallId) scope.setTag("vercel.ai.tool.callId", toolCallId);
+		scope.setLevel("error");
+		captureException(isError(error) ? error : new Error(typeof error === "string" ? error : "Tool execution failed"), { mechanism: {
+			type: "auto.ai.vercelai",
+			handled: false
+		} });
+	});
+}
+function getRecordingOptions(event, integrationRecording = {}, channelWithheldResult = false) {
+	const client = getClient();
+	const genAI = client?.getDataCollectionOptions().genAI;
+	const eveMode = client && !channelWithheldResult ? isEveGenAiRecordingDefault(client) : false;
+	return {
+		recordInputs: resolveRecording(integrationRecording.recordInputs, event.recordInputs, genAI?.inputs, eveMode),
+		recordOutputs: resolveRecording(integrationRecording.recordOutputs, event.recordOutputs, genAI?.outputs, eveMode)
+	};
+}
+/**
+* Mirrors the OTel integration's `determineRecordingSettings` precedence: an integration-level option
+* wins, then the per-call `experimental_telemetry.recordInputs/recordOutputs` flag the AI SDK forwards
+* on the channel event, then the global `dataCollection.genAI` default.
+*
+* NOTE: the OTel integration also defaulted recording to `true` for a call with
+* `experimental_telemetry: { isEnabled: true }`. We do not, because that flag only asks for tracing.
+*
+* Under `eveMode` (set by `eveIntegration()`) the per-call flag is eve's blanket framework default
+* rather than an end-user decision, so it is skipped: an explicit `dataCollection.genAI` still wins,
+* otherwise recording defaults to `true`. An integration-level option outranks both regardless.
+*/
+function resolveRecording(integrationOption, perCallOption, globalDefault, eveMode = false) {
+	if (typeof integrationOption === "boolean") return integrationOption;
+	if (eveMode) return typeof globalDefault === "boolean" ? globalDefault : true;
+	if (typeof perCallOption === "boolean") return perCallOption;
+	return globalDefault === true;
+}
+/** `ai` >= 7.0.163 replaces inputs with empty values when `recordInputs` is false. */
+function isStrippedInput(input) {
+	return input === void 0 || input === "" || Array.isArray(input) && !input.length || isPlainObject(input) && !Object.keys(input).length;
+}
+/** The `ai` SDK accepts the system prompt as `string | SystemModelMessage | SystemModelMessage[]`. */
+function getSystemInstructionParts(instructions) {
+	return (Array.isArray(instructions) ? instructions : [instructions]).flatMap((message) => {
+		const content = asString(isObjectLike(message) ? message.content : message);
+		return content ? [{
+			type: "text",
+			content
+		}] : [];
+	});
+}
+function buildInputMessageAttributes(event) {
+	const attributes = {};
+	const instructions = getSystemInstructionParts(event.instructions);
+	if (instructions.length) attributes[GEN_AI_SYSTEM_INSTRUCTIONS] = stringify(instructions);
+	const messages = event.messages ?? event.prompt;
+	if (!isStrippedInput(messages)) attributes[GEN_AI_INPUT_MESSAGES] = stringify(messages);
+	return attributes;
+}
+// src/integrations/vercel-ai/vercel-ai-tool-telemetry.ts
+const openToolCalls = /* @__PURE__ */ new Map();
+function isRecordingOff(event) {
+	return event.recordInputs === false || event.recordOutputs === false;
+}
+function getActiveToolCallSpan(toolCallId) {
+	const span = getActiveSpan();
+	return span && spanToJSON(span).attributes?.["gen_ai.tool.call.id"] === toolCallId ? span : void 0;
+}
+/**
+* Register a global `ai` (>= 7) telemetry integration that covers what the `ai:telemetry` channel misses.
+* Frameworks such as eve (>= 0.84) run tools outside `ai`'s tool loop, so `ai` publishes nothing for them,
+* and `ai` >= 7.0.163 publishes no results for calls with `recordInputs`/`recordOutputs: false`.
+* @see https://ai-sdk.dev/docs/ai-sdk-core/telemetry
+*/
+function registerVercelAiToolTelemetry() {
+	const channel = tracingChannel(AI_SDK_TELEMETRY_TRACING_CHANNEL);
+	const carrier = globalThis;
+	(carrier.AI_SDK_TELEMETRY_INTEGRATIONS ?? (carrier.AI_SDK_TELEMETRY_INTEGRATIONS = [])).push({
+		async executeLanguageModelCall({ execute, ...event }) {
+			const span = isRecordingOff(event) ? getActiveSpan() : void 0;
+			const result = await execute();
+			if (span && spanToJSON(span).attributes?.[BUGTRACK_OP] === GEN_AI_GENERATE_CONTENT) fallbackChannelResults.set(span, result);
+			return result;
+		},
+		executeTool({ execute, ...event }) {
+			const activeSpan = getActiveToolCallSpan(event.toolCallId);
+			if (activeSpan) return isRecordingOff(event) ? handleCallbackErrors(execute, (error) => {
+				fallbackChannelResults.set(activeSpan, { output: {
+					type: "tool-error",
+					error
+				} });
+			}) : execute();
+			const call = { message: {
+				type: "executeTool",
+				event
+			} };
+			const { message } = call;
+			openToolCalls.set(event.toolCallId, call);
+			try {
+				return channel.start.runStores(message, () => handleCallbackErrors(execute, (error) => {
+					call.error = error;
+				}));
+			} finally {
+				channel.end.publish(message);
+			}
+		},
+		onToolExecutionEnd({ toolOutput }) {
+			const call = openToolCalls.get(toolOutput.toolCallId);
+			if (!call) {
+				const activeSpan = getActiveToolCallSpan(toolOutput.toolCallId);
+				if (activeSpan) markMcpToolError(activeSpan, toolOutput);
+				return;
+			}
+			openToolCalls.delete(toolOutput.toolCallId);
+			const { message, error } = call;
+			message.result = { output: toolOutput.type === "tool-error" ? {
+				...toolOutput,
+				error: error ?? toolOutput.error
+			} : toolOutput.output };
+			channel.asyncEnd.publish(message);
+		}
+	});
+}
+// src/integrations/vercel-ai/stream-text-errors.ts
+/**
+* Capture the errors of `streamText` calls that have no `onError`. `streamText` never throws them: it puts them in the
+* stream and by default only logs them. An app that sets `onError` handles them itself, so its calls are left alone.
+*/
+function subscribeStreamTextErrors(tracingChannel, channelName) {
+	const channel = tracingChannel(channelName);
+	const captures = /* @__PURE__ */ new WeakMap();
+	channel.start.subscribe((message) => {
+		const data = message;
+		safeChannelCallback(() => {
+			const options = data.arguments[0];
+			if (!isObjectLike(options) || options.onError || isTelemetryDisabled(options, data)) return;
+			if (options.streamRetries !== void 0) return;
+			const capture = { captured: false };
+			captures.set(data, capture);
+			const span = data._bugtrackSpan ?? getActiveSpan();
+			const isV4 = isObjectLike(options.model) && options.model.specificationVersion === "v1";
+			const onError = ({ error }) => {
+				if (!isCallerAbort(options.abortSignal)) {
+					capture.captured = true;
+					setTimeout(() => captureStreamTextError(error, span), 0);
+				}
+				if (!isV4) console.error(error);
+			};
+			data.arguments[0] = {
+				...options,
+				onError
+			};
+		});
+	});
+	channel.end.subscribe((message) => {
+		const data = message;
+		const capture = captures.get(data);
+		if (capture) safeChannelCallback(() => ignoreFollowUpError(data.result, capture));
+	});
+}
+/**
+* A call that opted out with `isEnabled: false`. On v4 to v6 we set that flag ourselves to turn off the spans of `ai`,
+* but only for calls that got a span from us.
+*/
+function isTelemetryDisabled(options, data) {
+	const telemetry = options.telemetry ?? options.experimental_telemetry;
+	return !data._bugtrackSpan && isObjectLike(telemetry) && telemetry.isEnabled === false;
+}
+function captureStreamTextError(error, span) {
+	withActiveSpan(span ?? null, () => {
+		captureException(error, { mechanism: {
+			type: "auto.ai.vercelai",
+			handled: false
+		} });
+	});
+}
+/**
+* After a failure, `result.text` and the other result promises reject with a `NoOutputGeneratedError`. Mark it as
+* captured, so that one failure does not become two events when the app does not catch it.
+*
+* `ai` rejects `_finishReason` first, so this runs before the handlers of the app. The public getter would start to
+* read the stream.
+*/
+function ignoreFollowUpError(result, capture) {
+	const finishReason = isObjectLike(result) && isObjectLike(result._finishReason) ? result._finishReason.promise : void 0;
+	if (isThenable$1(finishReason)) finishReason.then(void 0, (error) => {
+		if (capture.captured) checkOrSetAlreadyCaught(error);
+	});
+}
+// src/integrations/vercel-ai/vercel-ai-orchestrion-subscriber.ts
+const TOOL_PATCHED = Symbol("BugTrackVercelAiToolPatched");
+let callIdCounter = 0;
+function nextCallId() {
+	return `v6-${++callIdCounter}`;
+}
+const messages = /* @__PURE__ */ new WeakMap();
+const operationSpans = /* @__PURE__ */ new WeakSet();
+const toolCallSpans = /* @__PURE__ */ new WeakSet();
+const callIdBySpan = /* @__PURE__ */ new WeakMap();
+const instrumentedModels = /* @__PURE__ */ new WeakSet();
+const recordingBySpan = /* @__PURE__ */ new WeakMap();
+const telemetryMetadataBySpan = /* @__PURE__ */ new WeakMap();
+const operationErrorInfoBySpan = /* @__PURE__ */ new WeakMap();
+const suppressedTelemetry = /* @__PURE__ */ new WeakSet();
+let subscribed = false;
+/**
+* Subscribe the v6 orchestrion channel adapter. Safe to always call: on `ai` >= 7 only
+* the `streamText` error channel is published, and nothing is when orchestrion injection
+* isn't active. Idempotent.
+*
+* `tracingChannel` is the platform-provided factory (the same one passed to
+* `subscribeVercelAiTracingChannel`); `options` pins the recording settings at
+* subscribe time so we never look the integration up per event.
+*/
+function subscribeVercelAiOrchestrionChannels(tracingChannel, options = {}) {
+	if (subscribed) return;
+	subscribed = true;
+	try {
+		bindOperation(tracingChannel, CHANNELS.VERCEL_AI_GENERATE_TEXT, buildTextMessage("generateText"), options);
+		bindOperation(tracingChannel, CHANNELS.VERCEL_AI_STREAM_TEXT, buildTextMessage("streamText"), options);
+		bindOperation(tracingChannel, CHANNELS.VERCEL_AI_STREAM_OBJECT, buildTextMessage("streamObject"), options);
+		bindOperation(tracingChannel, CHANNELS.VERCEL_AI_GENERATE_OBJECT, buildTextMessage("generateObject"), options);
+		bindOperation(tracingChannel, CHANNELS.VERCEL_AI_EMBED, (callOptions, telemetry) => ({
+			type: "embed",
+			event: {
+				callId: nextCallId(),
+				...modelFields(callOptions.model),
+				maxRetries: callOptions.maxRetries,
+				value: callOptions.value,
+				telemetryMetadata: telemetry.metadata,
+				...recording(telemetry)
+			}
+		}), options);
+		bindOperation(tracingChannel, CHANNELS.VERCEL_AI_EMBED_MANY, (callOptions, telemetry) => ({
+			type: "embedMany",
+			event: {
+				callId: nextCallId(),
+				...modelFields(callOptions.model),
+				maxRetries: callOptions.maxRetries,
+				values: callOptions.values,
+				telemetryMetadata: telemetry.metadata,
+				...recording(telemetry)
+			}
+		}), options);
+		bindOperation(tracingChannel, CHANNELS.VERCEL_AI_EXECUTE_TOOL_CALL, (callOptions, telemetry) => ({
+			type: "executeTool",
+			event: {
+				callId: nextCallId(),
+				toolCall: callOptions.toolCall,
+				tools: callOptions.tools,
+				...recording(telemetry)
+			}
+		}), options);
+		subscribeResolveLanguageModel(tracingChannel, CHANNELS.VERCEL_AI_RESOLVE_LANGUAGE_MODEL, options);
+		subscribeStreamTextErrors(tracingChannel, CHANNELS.VERCEL_AI_STREAM_TEXT);
+		subscribeStreamTextErrors(tracingChannel, CHANNELS.VERCEL_AI_STREAM_TEXT_ERRORS);
+	} catch {
+		DEBUG_BUILD && debug.log("Vercel AI channel subscription failed.");
+	}
+}
+/**
+* Bind one operation channel: `getSpan` opens a span from the message reconstructed out of the wrapped
+* call's first argument; `beforeSpanEnd` enriches it from the settled result (tokens, output messages,
+* finish reasons, …) before the helper ends the span.
+*
+* An operation whose `experimental_telemetry.isEnabled` is explicitly `false` is skipped entirely (no
+* span): the orchestrion channel fires regardless of that flag, whereas v7's native `ai:telemetry`
+* channel is simply not published in that case — so we reproduce v7's "no telemetry → no span".
+*/
+function bindOperation(tracingChannel, channelName, build, options) {
+	const channel = tracingChannel(channelName);
+	const buildOperationSpan = (data) => {
+		const callOptions = isObjectLike(data.arguments[0]) ? data.arguments[0] : {};
+		const telemetry = isObjectLike(callOptions.experimental_telemetry) ? callOptions.experimental_telemetry : {};
+		if (telemetry.isEnabled === false && !suppressedTelemetry.has(telemetry)) return;
+		const message = build(callOptions, telemetry);
+		suppressNativeTelemetry(callOptions, telemetry);
+		const callSiteSpan = getActiveSpan();
+		const span = createSpanFromMessage(message, options);
+		if (span) {
+			messages.set(data, message);
+			operationSpans.add(span);
+			const isV4 = isObjectLike(callOptions.model) && callOptions.model.specificationVersion === "v1";
+			operationErrorInfoBySpan.set(span, {
+				callSiteSpan,
+				toolErrorsBubbleToCaller: isV4
+			});
+			if (message.type === "executeTool") toolCallSpans.add(span);
+			const callId = asString(message.event.callId);
+			if (callId) callIdBySpan.set(span, callId);
+			recordingBySpan.set(span, recording(telemetry));
+			telemetryMetadataBySpan.set(span, telemetry.metadata);
+			if (isObjectLike(callOptions.tools)) patchOperationTools(callOptions.tools, options);
+			if (isV4) patchModelMethods(callOptions.model, options);
+		}
+		return span;
+	};
+	bindTracingChannelToSpan(channel, (data) => buildOperationSpan(data), {
+		beforeSpanEnd: (span, data) => {
+			const message = messages.get(data);
+			if (!message) return;
+			if ("error" in data) {
+				const callSiteSpan = operationErrorInfoBySpan.get(span)?.callSiteSpan;
+				if (callSiteSpan && isObjectLike(data.error)) addNonEnumerableProperty(data.error, "_bugtrack_active_span", callSiteSpan);
+			} else {
+				message.result = message.type === "executeTool" ? { output: data.result } : data.result;
+				enrichSpanOnEnd(span, message);
+			}
+			const isStream = message.type === "streamText" || message.type === "streamObject";
+			runVercelAiSpanEnd(span, "error" in data ? { error: data.error } : { response: isStream ? void 0 : message.result });
+			if (!isStream) clearOperationId(message);
+			messages.delete(data);
+		},
+		deferSpanEnd: ({ span, data, end }) => deferStreamTextOperationEnd(span, data, end)
+	});
+}
+/**
+* Keep a streamed `streamText`/`streamObject` operation span open until the stream drains, then enrich it
+* from the result's completion promises (usage/output/finish reason) and end it. `streamObject` resolves
+* `object` rather than `text`; `getOutputMessages` reads `text`, so a resolved object is stringified into
+* that field. Returns `false` for anything that isn't a streamed result, so the helper ends the span as usual.
+*
+* `streamObject`'s `object` rejects when the output fails schema validation, even though the model call
+* succeeded and `usage` resolved. It's awaited separately so that case still records the token usage on
+* the span before ending it as an error.
+*/
+function deferStreamTextOperationEnd(span, data, end) {
+	const message = messages.get(data);
+	const type = message?.type;
+	if (!message || type !== "streamText" && type !== "streamObject" || "error" in data || !isStreamingResult(data.result)) return false;
+	const streamResult = data.result;
+	(async () => {
+		try {
+			const [usage, text, objectOutcome, toolCalls, finishReason, response, steps, providerMetadata] = await Promise.all([
+				streamResult.usage,
+				streamResult.text,
+				type === "streamObject" ? Promise.resolve(streamResult.object).then((value) => ({ value }), (error) => ({
+					value: void 0,
+					error
+				})) : { value: void 0 },
+				streamResult.toolCalls,
+				streamResult.finishReason,
+				streamResult.response,
+				streamResult.steps,
+				streamResult.providerMetadata
+			]);
+			const result = {
+				usage,
+				toolCalls,
+				finishReason,
+				response,
+				steps,
+				providerMetadata
+			};
+			if ("error" in objectOutcome) {
+				message.result = result;
+				enrichSpanOnEnd(span, message);
+				end(objectOutcome.error);
+				return;
+			}
+			const object = objectOutcome.value;
+			data.result = {
+				...result,
+				text: text ?? (isObjectLike(object) ? JSON.stringify(object) : object)
+			};
+			end();
+		} catch (error) {
+			end(error);
+		}
+	})();
+	return true;
+}
+/**
+* A streamed result exposes its aggregates as promises; a settled result does not. Reading `totalUsage`
+* would create a promise that rejects unobserved when the stream aborts.
+*/
+function isStreamingResult(result) {
+	return isObjectLike(result) && (isThenable(result.steps) || isThenable(result.usage));
+}
+function isThenable(value) {
+	return isObjectLike(value) && typeof value.then === "function";
+}
+/**
+* Neutralize `ai`'s native OpenTelemetry instrumentation for this call by pointing
+* `experimental_telemetry` at a copy with `isEnabled: false`. `ai`'s `getTracer` then returns its
+* internal no-op tracer, so it never creates (nor sets active) the duplicate `ai.*` spans we'd
+* otherwise have to drop.
+*
+* Only a call that explicitly enabled telemetry emits native spans — otherwise `ai` already uses its
+* no-op tracer, so there's nothing to suppress and we leave the user's options untouched. When
+* `isEnabled === true`, `telemetry` is `callOptions.experimental_telemetry` and `callOptions` is the
+* real first argument the SDK will read, so the reassignment takes effect for the wrapped call. We
+* replace rather than mutate in place, so a telemetry object the user shares across calls keeps its own
+* `isEnabled: true`; the replacement is tracked in `suppressedTelemetry` so our skip logic doesn't
+* later read it back as a user opt-out.
+*/
+function suppressNativeTelemetry(callOptions, telemetry) {
+	if (telemetry.isEnabled !== true) return;
+	const suppressed = {
+		...telemetry,
+		isEnabled: false
+	};
+	suppressedTelemetry.add(suppressed);
+	callOptions.experimental_telemetry = suppressed;
+}
+/**
+* `resolveLanguageModel` returns the model every call flows through. We don't span it — on `end` we
+* swap the returned model for a wrapper whose `doGenerate`/`doStream` each produce a
+* `languageModelCall` span parented to the enclosing invoke_agent span.
+*/
+function subscribeResolveLanguageModel(tracingChannel, channelName, options) {
+	tracingChannel(channelName).subscribe({
+		end(rawCtx) {
+			const ctx = rawCtx;
+			if (!isObjectLike(ctx.result)) return;
+			if (!instrumentedModels.has(ctx.result)) ctx.result = wrapResolvedModel(ctx.result, options);
+		},
+		start() {},
+		asyncStart() {},
+		asyncEnd() {},
+		error() {}
+	});
+}
+/**
+* Pick the invoke_agent span a model call should hang under: the operation span that
+* `bindTracingChannelToSpan` planted as the active async context for the enclosing operation.
+*
+* Because we suppress `ai`'s native telemetry (so it never installs its own span as active), the active
+* span inside `doGenerate`/`doStream` is our operation span. The `operationSpans` gate makes this return
+* `undefined` when the active span isn't one of ours — e.g. telemetry was disabled for the call so we
+* opened no operation span and the active span is the user's enclosing span — so the model call is
+* skipped rather than mis-parented.
+*
+* This covers `generateText`/`embed` (whose model call is awaited inside the operation body) and
+* `streamText` alike — `ai` initiates the stream synchronously within the operation's bound context, so
+* the later `doStream` continuation restores the same active span even though the operation's span has
+* already ended. The per-operation binding also disambiguates concurrent calls that share one model
+* instance (a single mutable slot on the shared model could not — it would hold whichever operation
+* resolved the model last).
+*/
+function resolveModelCallParent() {
+	const active = getActiveSpan();
+	return active && operationSpans.has(active) ? active : void 0;
+}
+/** Wrap a v5/v6 resolved model so its `doGenerate`/`doStream` emit `languageModelCall` spans. */
+function wrapResolvedModel(model, options) {
+	const wrapped = new Proxy(model, { get(target, prop) {
+		const value = Reflect.get(target, prop);
+		if (prop !== "doGenerate" && prop !== "doStream" || typeof value !== "function") return value;
+		const descriptor = Reflect.getOwnPropertyDescriptor(target, prop);
+		if (descriptor && !descriptor.configurable && !descriptor.writable) return value;
+		return wrapModelMethod(target, prop, value.bind(target), options);
+	} });
+	instrumentedModels.add(wrapped);
+	return wrapped;
+}
+/** Idempotently patch a v4 model's `doGenerate`/`doStream` in place (v4 has no `resolveLanguageModel`). */
+function patchModelMethods(model, options) {
+	if (instrumentedModels.has(model)) return;
+	instrumentedModels.add(model);
+	for (const method of ["doGenerate", "doStream"]) {
+		const original = model[method];
+		if (typeof original === "function") model[method] = wrapModelMethod(model, method, original, options);
+	}
+}
+function wrapModelMethod(model, method, original, options) {
+	return function(...args) {
+		const parent = resolveModelCallParent();
+		if (!parent) return Promise.resolve(original.apply(this, args));
+		const callArgs = isObjectLike(args[0]) ? args[0] : {};
+		const callId = callIdBySpan.get(parent);
+		const message = {
+			type: "languageModelCall",
+			event: {
+				callId,
+				provider: model.provider,
+				modelId: model.modelId,
+				tools: callArgs.tools ?? (isObjectLike(callArgs.mode) ? callArgs.mode.tools : void 0),
+				messages: callArgs.prompt,
+				telemetryMetadata: telemetryMetadataBySpan.get(parent),
+				...recordingBySpan.get(parent)
+			}
+		};
+		const span = withActiveSpan(parent, () => createSpanFromMessage(message, options));
+		if (!span) return Promise.resolve(original.apply(this, args));
+		const endModelCallSpan = (result) => {
+			endSpan(span, result);
+			if (method === "doStream") copyModelCallStatus(span, parent);
+		};
+		const clearStreamCallId = () => {
+			if (method === "doStream" && callId) clearOperationCallId(callId);
+		};
+		const failSpan = (error) => {
+			span.setStatus({
+				code: SPAN_STATUS_ERROR,
+				message: error instanceof Error ? error.message : "unknown_error"
+			});
+			endModelCallSpan({ error });
+			clearStreamCallId();
+			throw error;
+		};
+		try {
+			return Promise.resolve(original.apply(this, args)).then((value) => {
+				if (method === "doStream" && isObjectLike(value) && isReadableStream(value.stream)) {
+					value.stream = tapModelCallStream(span, value.stream, (final) => {
+						message.result = {
+							...value,
+							...streamedResultToChannelResult(final)
+						};
+						enrichSpanOnEnd(span, message);
+						endModelCallSpan({});
+						clearStreamCallId();
+					}, (error) => {
+						span.setStatus({
+							code: SPAN_STATUS_ERROR,
+							message: error instanceof Error ? error.message : "unknown_error"
+						});
+						endModelCallSpan({ error });
+						clearStreamCallId();
+					});
+					return value;
+				}
+				message.result = value;
+				enrichSpanOnEnd(span, message);
+				endModelCallSpan({ response: value });
+				clearStreamCallId();
+				return value;
+			}, failSpan);
+		} catch (error) {
+			return failSpan(error);
+		}
+	};
+}
+/**
+* Patch every executable tool on an operation's `tools` (a record keyed by tool name) so each
+* invocation emits a `gen_ai.execute_tool` span. v5 routes tool execution through the batch
+* `executeTools`, which binds `tool.execute` at call time — so replacing the `execute` property here
+* (before the call runs) is picked up. Tools without an `execute` (client-side tools) are skipped,
+* matching `executeTools`.
+*/
+function patchOperationTools(tools, options) {
+	try {
+		for (const [toolName, tool] of Object.entries(tools)) if (isObjectLike(tool)) patchToolExecute(toolName, tool, tools, options);
+	} catch {
+		DEBUG_BUILD && debug.log("Vercel AI tool patching failed.");
+	}
+}
+function patchToolExecute(toolName, tool, tools, options) {
+	const original = tool.execute;
+	if (typeof original !== "function" || tool[TOOL_PATCHED]) return;
+	tool[TOOL_PATCHED] = true;
+	tool.execute = function(input, ...rest) {
+		const parent = resolveModelCallParent();
+		if (!parent || toolCallSpans.has(parent)) return original.apply(this, [input, ...rest]);
+		const callOptions = isObjectLike(rest[0]) ? rest[0] : {};
+		const message = {
+			type: "executeTool",
+			event: {
+				callId: callIdBySpan.get(parent),
+				toolCall: {
+					toolName,
+					toolCallId: asString(callOptions.toolCallId),
+					input
+				},
+				tools,
+				...recordingBySpan.get(parent)
+			}
+		};
+		const span = withActiveSpan(parent, () => createSpanFromMessage(message, options));
+		if (!span) return original.apply(this, [input, ...rest]);
+		const failSpan = (error) => {
+			if (operationErrorInfoBySpan.get(parent)?.toolErrorsBubbleToCaller) setThrownToolErrorStatus(span, error);
+			else captureToolError(span, message, error);
+			endSpan(span, { error });
+			throw error;
+		};
+		try {
+			return Promise.resolve(original.apply(this, [input, ...rest])).then((value) => {
+				message.result = { output: value };
+				enrichSpanOnEnd(span, message);
+				endSpan(span, { response: message.result });
+				return value;
+			}, failSpan);
+		} catch (error) {
+			return failSpan(error);
+		}
+	};
+}
+function endSpan(span, result) {
+	runVercelAiSpanEnd(span, result);
+	span.end();
+}
+function buildTextMessage(type) {
+	return (options, telemetry) => ({
+		type,
+		event: {
+			callId: nextCallId(),
+			operationId: `ai.${type}`,
+			functionId: asString(telemetry.functionId),
+			...modelFields(options.model),
+			maxRetries: options.maxRetries,
+			instructions: options.system,
+			messages: normalizePromptMessages(options),
+			providerOptions: options.providerOptions,
+			telemetryMetadata: telemetry.metadata,
+			...recording(telemetry)
+		}
+	});
+}
+function normalizePromptMessages(options) {
+	if (Array.isArray(options.messages)) return options.messages;
+	if (typeof options.prompt === "string") return [{
+		role: "user",
+		content: options.prompt
+	}];
+	return options.messages ?? options.prompt;
+}
+function recording(telemetry) {
+	return {
+		recordInputs: telemetry.recordInputs,
+		recordOutputs: telemetry.recordOutputs
+	};
+}
+function modelFields(model) {
+	return {
+		provider: modelField(model, "provider"),
+		modelId: modelField(model, "modelId")
+	};
+}
+function modelField(model, field) {
+	return isObjectLike(model) ? asString(model[field]) : void 0;
+}
+// src/integrations/vercel-ai/index.ts
+const _vercelAIIntegration = ((options = {}) => {
+	return {
+		name: "VercelAI",
+		setupOnce() {
+			if (!tracingChannel) return;
+			subscribeVercelAiTracingChannel(tracingChannel, options);
+			registerVercelAiToolTelemetry();
+		},
+		setup(client) {
+			invokeOrchestrionInstrumentation(client, vercelAiModuleNames, instrumentVercelAiOrchestrion, [options]);
+		}
+	};
+});
+/**
+* Adds tracing for the Vercel AI SDK (`ai` >=4 <8). Versions before 7 require the BugTrack runtime hook (`--import`) or a
+* BugTrack bundler plugin.
+*/
+const vercelAIIntegration = /* @__PURE__ */ defineIntegration(_vercelAIIntegration);
+function instrumentVercelAiOrchestrion(options) {
+	subscribeVercelAiOrchestrionChannels(tracingChannel, options);
+}
+// src/integrations/express/route.ts
+/**
+* Registered path *pattern* per routing `Layer`, captured when the layer is
+* registered via `Router.prototype.route`/`.use`. `undefined` means the layer
+* was registered without an explicit path (e.g. `app.use(mw)`), so it does not
+* contribute to the reconstructed route.
+*
+* This is the piece `req.baseUrl` can't provide: at request time `req.baseUrl`
+* holds the *resolved* mount prefix (`/api/v1`), whereas we want the registered
+* pattern (`/api/:version`).
+*/
+const layerRegisteredPaths = /* @__PURE__ */ new WeakMap();
+/** Record the path pattern a layer was registered with. */
+function setLayerRegisteredPath(layer, path) {
+	layerRegisteredPaths.set(layer, path);
+}
+/** Read the path pattern a layer was registered with, if any. */
+function getLayerRegisteredPath(layer) {
+	return layerRegisteredPaths.get(layer);
+}
+/**
+* Per-request ordered stack of the registered path patterns of the layers
+* currently on the matched chain. Layers push on entry and pop when they hand
+* off via `next`, so at any point it reflects the path from the app root down
+* to the currently-executing layer. `WeakMap` so entries are released with the
+* request.
+*/
+const requestLayerPaths = /* @__PURE__ */ new WeakMap();
+function getStore(req) {
+	let store = requestLayerPaths.get(req);
+	if (!store) {
+		store = [];
+		requestLayerPaths.set(req, store);
+	}
+	return store;
+}
+/** Push a layer's registered path onto the request's chain. */
+function pushLayerPath(req, path) {
+	getStore(req).push(path);
+}
+/** Pop the most recently pushed layer path off the request's chain. */
+function popLayerPath(req) {
+	getStore(req).pop();
+}
+/**
+* The path pattern a `route`/`use` call registered, derived from its arguments.
+* A leading string/RegExp/number path becomes the pattern (arrays are joined
+* with `,`); a bare handler function yields `undefined`. Kept in sync with
+* `@bugtrack/core`'s Express `getLayerPath`.
+*/
+function getLayerPath(args) {
+	const firstArg = args[0];
+	if (Array.isArray(firstArg)) return firstArg.map((segment) => extractLayerPathSegment(segment) ?? "").join(",");
+	return extractLayerPathSegment(firstArg);
+}
+function extractLayerPathSegment(segment) {
+	return typeof segment === "string" ? segment : segment instanceof RegExp || typeof segment === "number" ? String(segment) : void 0;
+}
+/**
+* Concatenate the stored layer paths into the full route pattern (parameters
+* preserved), e.g. `/api/:version/user`. Mirrors `@bugtrack/core`.
+*/
+function getConstructedRoute(req) {
+	const layersStore = getStore(req);
+	let constructedRoute = "";
+	for (const path of layersStore) {
+		if (path === "/" || path === "/*") continue;
+		constructedRoute += !constructedRoute || constructedRoute.endsWith("/") ? path : `/${path}`;
+	}
+	return constructedRoute.replace(/\/{2,}/g, "/");
+}
+/**
+* Validate the constructed route against the request URL, returning it only
+* when it plausibly corresponds to a real match (otherwise `undefined`). Mirrors
+* `@bugtrack/core`'s `getActualMatchedRoute` — used for the `http.route` attribute.
+*/
+function getActualMatchedRoute(req, constructedRoute) {
+	const layersStore = getStore(req);
+	if (layersStore.length === 0) return;
+	const originalUrl = typeof req.originalUrl === "string" ? req.originalUrl : "";
+	if (layersStore.every((path) => path === "/")) return originalUrl === "/" ? "/" : void 0;
+	if (constructedRoute === "*") return constructedRoute;
+	if (constructedRoute.includes("/") && (constructedRoute.includes(",") || constructedRoute.includes("\\") || constructedRoute.includes("*") || constructedRoute.includes("["))) return constructedRoute;
+	const normalizedRoute = constructedRoute.startsWith("/") ? constructedRoute : `/${constructedRoute}`;
+	return normalizedRoute.length > 0 && (originalUrl === normalizedRoute || originalUrl.startsWith(normalizedRoute) || isRoutePattern(normalizedRoute)) ? normalizedRoute : void 0;
+}
+/** Whether a route contains parameter/wildcard patterns (`:id`, `*`). */
+function isRoutePattern(route) {
+	return route.includes(":") || route.includes("*");
+}
+// src/integrations/express/utils.ts
+function getStatusCodeFromResponse(error) {
+	const statusCode = error.status || error.statusCode || error.status_code || error.output?.statusCode;
+	return statusCode ? parseInt(statusCode, 10) : 500;
+}
+/**
+* Default function deciding whether an error should be sent to BugTrack: captures
+* 5xx errors, and treats an error without a resolvable status as a 500. Errors
+* carrying a 3xx/4xx status are skipped (client errors / redirects).
+*/
+function defaultShouldHandleError(error) {
+	return getStatusCodeFromResponse(error) >= 500;
+}
+// src/integrations/express/error-handled.ts
+const EXPRESS_ERROR_HANDLED = "__bugtrack_express_error_handled__";
+/**
+* Mark an Express request as having had its error handled by the channel-based `expressIntegration()`,
+* so the deprecated `expressErrorHandler` middleware defers to that decision.
+*/
+function markExpressErrorHandled(request) {
+	if (request && typeof request === "object") addNonEnumerableProperty(request, EXPRESS_ERROR_HANDLED, true);
+}
+/**
+* Whether the channel-based `expressIntegration()` has already handled an error on this Express request.
+*/
+function isExpressErrorHandled(request) {
+	return !!(request && typeof request === "object" && request[EXPRESS_ERROR_HANDLED]);
+}
+// src/integrations/express/instrumentation.ts
+const ORIGIN$1 = "auto.http.express";
+const ATTR_EXPRESS_NAME = "express.name";
+const ATTR_EXPRESS_TYPE = "express.type";
+const EXPRESS_TYPE_TO_SPAN_OP = {
+	middleware: MIDDLEWARE,
+	request_handler: HANDLER,
+	router: ROUTER
+};
+const NOOP$1 = () => {};
+let _isInstrumented = false;
+function instrumentExpress(options, tracingChannel) {
+	if (_isInstrumented) return;
+	_isInstrumented = true;
+	for (const channelName of [CHANNELS.EXPRESS_REGISTER, CHANNELS.ROUTER_REGISTER]) tracingChannel(channelName).subscribe({
+		start: NOOP$1,
+		asyncStart: NOOP$1,
+		asyncEnd: NOOP$1,
+		error: NOOP$1,
+		end: captureRegisteredLayerPath
+	});
+	for (const channelName of [CHANNELS.EXPRESS_HANDLE, CHANNELS.ROUTER_HANDLE]) {
+		const channel = tracingChannel(channelName);
+		bindTracingChannelToSpan(channel, (data) => getSpanForLayer(data, options), { beforeSpanEnd(_span, data) {
+			data._bugtrackCleanup?.();
+		} });
+		channel.subscribe({
+			start: NOOP$1,
+			asyncEnd: NOOP$1,
+			end: NOOP$1,
+			error: (data) => captureLayerError(data, options.shouldHandleError),
+			asyncStart: (data) => {
+				popLayerPathForLayer(data);
+				endLayerSpanOnNext(data);
+			}
+		});
+	}
+}
+/**
+* Capture an error surfaced on a layer's `handle_request` channel — the throw
+* site, which runs before any user error-handling middleware.
+*
+* Each request's error is handled exactly once: the same error surfaces on every
+* parent layer's `error` event as it bubbles, and a user may also still call the
+* deprecated `setupExpressErrorHandler`. We mark the request the first time we
+* see it, so later layers and that middleware defer to this decision — the
+* integration is the single registered handler and its `shouldHandleError` wins.
+* This deliberately does not rely on `captureException`'s global dedup, which is
+* only set when an error is actually captured and so cannot express a
+* "deliberately skipped" decision (leaving the deprecated middleware free to
+* capture it and override `shouldHandleError`).
+*
+* `shouldHandleError` is the raw integration option: `false` disables capture
+* entirely, a function customizes the gate, and `undefined` falls back to
+* {@link defaultShouldHandleError}.
+*/
+function captureLayerError(data, shouldHandleError) {
+	const error = data.error;
+	if (!error || error === "route" || error === "router") return;
+	const request = data.arguments?.[0];
+	if (request) {
+		if (isExpressErrorHandled(request)) return;
+		markExpressErrorHandled(request);
+	}
+	if (shouldHandleError === false) return;
+	if (!(shouldHandleError ?? defaultShouldHandleError)(error)) return;
+	const capture = () => captureException(error, { mechanism: {
+		type: "auto.http.express",
+		handled: false
+	} });
+	if (data._bugtrackSpan) withActiveSpan(data._bugtrackSpan, capture);
+	else capture();
+}
+/** Record the freshly-registered layer's path pattern from a `route`/`use` call. */
+function captureRegisteredLayerPath(data) {
+	const stack = data.self?.stack;
+	if (!Array.isArray(stack)) return;
+	const layer = stack[stack.length - 1];
+	if (layer) setLayerRegisteredPath(layer, getLayerPath(data.arguments ?? []));
+}
+/** Pop the path a layer pushed once it hands control onward via `next`. */
+function popLayerPathForLayer(data) {
+	if (!data._bugtrackStoredLayer) return;
+	data._bugtrackStoredLayer = false;
+	const req = data.arguments?.[0];
+	if (req) popLayerPath(req);
+}
+/**
+* End a layer's span once it hands control onward via `next`.
+*
+* The tracing-channel helper would otherwise end it on `asyncEnd`, which only
+* fires once `next` *returns*. Express runs the rest of the chain synchronously
+* inside `next`, so that would keep every layer on the synchronous chain open
+* (each holding a response `finish` listener) until the whole chain unwinds,
+* and inflate each span with the downstream layers' synchronous work. The
+* helper's later `asyncEnd` is then a no-op, since `span.end()` is idempotent.
+*/
+function endLayerSpanOnNext(data) {
+	const span = data._bugtrackSpan;
+	if (!span) return;
+	data._bugtrackCleanup?.();
+	span.end();
+}
+/**
+* Open a span for one layer invocation. Returns `undefined` to opt the layer
+* out (error handlers, or a layer with no active parent trace) — the helper
+* then leaves the active context untouched.
+*/
+function getSpanForLayer(data, options) {
+	const layer = data.self;
+	const args = data.arguments;
+	if (!layer || !Array.isArray(args)) return;
+	if (layer.handle?.length === 4) return;
+	if (layer.method && !layer.route) return;
+	const req = args[0];
+	const res = args[1];
+	if (!req) return;
+	if (!getActiveSpan()) return;
+	const type = getLayerType(layer);
+	const registeredPath = getLayerRegisteredPath(layer) ?? getMatchedLayerPath(layer);
+	if (registeredPath != null) {
+		pushLayerPath(req, registeredPath);
+		data._bugtrackStoredLayer = true;
+	}
+	const constructedRoute = getConstructedRoute(req);
+	const matchedRoute = constructedRoute != null ? getActualMatchedRoute(req, constructedRoute) : void 0;
+	const name = type === "request_handler" ? constructedRoute || "request handler" : type === "router" ? layer.path ?? "/" : layer.name ?? "<anonymous>";
+	if (matchedRoute) setHttpServerSpanRouteAttribute(matchedRoute);
+	if (type === "request_handler" && constructedRoute) {
+		const isolationScope = getIsolationScope();
+		if (isolationScope !== getDefaultIsolationScope()) {
+			const method = typeof req.method === "string" ? req.method.toUpperCase() : "GET";
+			isolationScope.setTransactionName(`${method} ${constructedRoute}`);
+		} else DEBUG_BUILD && debug.warn("[instrumentation:express] Isolation scope is still default isolation scope - skipping transaction name");
+	}
+	if (isLayerIgnored(name, type, options)) return;
+	const client = getClient();
+	const isStreamedSpan = !!client && hasSpanStreamingEnabled(client);
+	const span = startInactiveSpan({
+		name: isStreamedSpan && type === "router" ? matchedRoute || ROUTER_SPAN_NAME_FALLBACK : isStreamedSpan && type === "request_handler" ? matchedRoute || REQUEST_HANDLER_SPAN_NAME_FALLBACK : name,
+		attributes: {
+			[BUGTRACK_ORIGIN]: ORIGIN$1,
+			[BUGTRACK_OP]: EXPRESS_TYPE_TO_SPAN_OP[type],
+			[ATTR_EXPRESS_NAME]: name,
+			[ATTR_EXPRESS_TYPE]: type,
+			[HTTP_ROUTE]: matchedRoute
+		}
+	});
+	if (res && typeof res.once === "function") {
+		const cleanup = () => {
+			res.removeListener("finish", onFinish);
+			res.removeListener("close", onClose);
+		};
+		const onFinish = () => {
+			cleanup();
+			span.end();
+		};
+		const onClose = () => {
+			cleanup();
+			span.setStatus({
+				code: SPAN_STATUS_ERROR,
+				message: "cancelled"
+			});
+			span.end();
+		};
+		res.once("finish", onFinish);
+		res.once("close", onClose);
+		data._bugtrackCleanup = cleanup;
+	}
+	return span;
+}
+/**
+* The path of a matched layer for which no registration event recorded a path. That is the case when the events
+* arrive after the registration calls: Cloudflare delivers the events of calls at module scope with the first
+* request.
+*/
+function getMatchedLayerPath(layer) {
+	if (layer.route) return getLayerPath([layer.route.path]);
+	if (layer.rawPath !== void 0) return getLayerPath([layer.rawPath]);
+	return layer.keys?.length ? void 0 : layer.path || void 0;
+}
+function getLayerType(layer) {
+	if (layer.name === "router") return "router";
+	if (layer.name === "bound dispatch" || layer.name === "handle") return "request_handler";
+	return "middleware";
+}
+/**
+* Whether a layer should be skipped per the `ignoreLayers`/`ignoreLayersType`
+* options. Matches `@bugtrack/core`'s Express `isLayerIgnored`: `ignoreLayersType`
+* filters by layer type, `ignoreLayers` matches the layer's name against
+* string/RegExp/predicate patterns (exact string match).
+*/
+function isLayerIgnored(name, type, options) {
+	const { ignoreLayers, ignoreLayersType } = options;
+	if (Array.isArray(ignoreLayersType) && ignoreLayersType.includes(type)) return true;
+	if (!Array.isArray(ignoreLayers)) return false;
+	try {
+		return stringMatchesSomePattern(name, ignoreLayers, true);
+	} catch {
+		return false;
+	}
+}
+// src/integrations/express/index.ts
+const INTEGRATION_NAME$1 = "Express";
+const _expressIntegration = ((options = {}) => {
+	return {
+		name: INTEGRATION_NAME$1,
+		setup(client) {
+			invokeOrchestrionInstrumentation(client, expressModuleNames, instrumentExpress, [options, tracingChannel]);
+		}
+	};
+});
+/**
+* Adds tracing for Express (`express` >=4 <6), so middleware and route handlers show up in traces and transactions are
+* named after the matched route. Use `setupExpressErrorHandler` to capture errors. Requires the BugTrack runtime hook
+* (`--import`) or a BugTrack bundler plugin.
+*/
+const expressIntegration = /* @__PURE__ */ defineIntegration(_expressIntegration);
+// src/integrations/express/error-handler.ts
+/**
+* Set request data on the isolation scope so a captured error carries request context. Mirrors the
+* request handler middleware, which does not run once an error short-circuits the middleware chain.
+*/
+function setSDKProcessingMetadata(request) {
+	if (!(getIsolationScope()?.getScopeData()?.sdkProcessingMetadata)?.normalizedRequest) {
+		const normalizedRequest = httpRequestToRequestData(request);
+		getIsolationScope().setSDKProcessingMetadata({ normalizedRequest });
+	}
+}
+/**
+* An Express-compatible error handler, used by {@link setupExpressErrorHandler}.
+*
+* @deprecated `expressIntegration()` now captures errors automatically. This export is deprecated and
+* will be removed in the next major version. Migrate to the `expressIntegration` to filter with `shouldHandleError`.
+*/
+function expressErrorHandler() {
+	return function bugtrackErrorMiddleware(error, request, res, next) {
+		setSDKProcessingMetadata(request);
+		if (isExpressErrorHandled(request)) {
+			next(error);
+			return;
+		}
+		if (defaultShouldHandleError(error)) res.bugtrack = captureException(error, { mechanism: {
+			type: "auto.middleware.express",
+			handled: false
+		} });
+		next(error);
+	};
+}
+function expressRequestHandler() {
+	return function bugtrackRequestMiddleware(request, _res, next) {
+		setSDKProcessingMetadata(request);
+		next();
+	};
+}
+/**
+* Add an Express error handler to capture errors to BugTrack.
+*
+* The error handler must be before any other middleware and after all controllers.
+*
+* @param app The Express instance
+*
+* @deprecated `expressIntegration()` now captures errors automatically, so calling this error handler is no longer
+* necessary. To customize which errors are captured, pass `shouldHandleError` to `expressIntegration()`.
+* This export is deprecated and will be removed in the next major version.
+*/
+function setupExpressErrorHandler(app) {
+	app.use(expressRequestHandler());
+	app.use(expressErrorHandler());
+}
+// src/integrations/firebase/firestore.ts
+/**
+* Opens the inactive `db.query` span for a Firestore operation. `bindTracingChannelToSpan` makes it the
+* active span for the traced call and ends it when the call settles. Mirrors the OTel integration's span.
+*/
+function startFirestoreSpan(spanName, reference) {
+	return startInactiveSpan({
+		name: `${spanName} ${reference.path}`,
+		onlyIfParent: true,
+		attributes: {
+			[BUGTRACK_OP]: DB_QUERY,
+			[BUGTRACK_KIND]: "client",
+			[BUGTRACK_ORIGIN]: "auto.db.firebase.firestore",
+			[DB_OPERATION_NAME]: spanName,
+			...buildAttributes(reference)
+		}
+	});
+}
+/**
+* Gets the server address and port attributes from the Firestore settings.
+* It's best effort to extract the address and port from the settings, especially for IPv6.
+* @param settings - The Firestore settings containing host information.
+*/
+function getPortAndAddress(settings) {
+	let address;
+	let port;
+	if (typeof settings.host === "string") {
+		if (settings.host.startsWith("[")) {
+			if (settings.host.endsWith("]")) address = settings.host.replace(/^\[|\]$/g, "");
+			else if (settings.host.includes("]:")) {
+				const lastColonIndex = settings.host.lastIndexOf(":");
+				if (lastColonIndex !== -1) {
+					address = settings.host.slice(1, lastColonIndex).replace(/^\[|\]$/g, "");
+					port = settings.host.slice(lastColonIndex + 1);
+				}
+			}
+		} else if (net.isIPv6(settings.host)) address = settings.host;
+		else {
+			const lastColonIndex = settings.host.lastIndexOf(":");
+			if (lastColonIndex !== -1) {
+				address = settings.host.slice(0, lastColonIndex);
+				port = settings.host.slice(lastColonIndex + 1);
+			} else address = settings.host;
+		}
+	}
+	return {
+		address,
+		port: port ? parseInt(port, 10) : void 0
+	};
+}
+function buildAttributes(reference) {
+	const firestoreApp = reference.firestore.app;
+	const firestoreOptions = firestoreApp.options;
+	const settings = reference.firestore.toJSON()?.settings || {};
+	const attributes = {
+		[DB_COLLECTION_NAME]: reference.path,
+		[DB_NAMESPACE]: firestoreApp.name,
+		[DB_SYSTEM_NAME]: "firebase.firestore",
+		"firebase.firestore.type": reference.type,
+		"firebase.firestore.options.projectId": firestoreOptions.projectId,
+		"firebase.firestore.options.appId": firestoreOptions.appId,
+		"firebase.firestore.options.messagingSenderId": firestoreOptions.messagingSenderId,
+		"firebase.firestore.options.storageBucket": firestoreOptions.storageBucket
+	};
+	const { address, port } = getPortAndAddress(settings);
+	if (address) attributes[SERVER_ADDRESS] = address;
+	if (port) attributes[SERVER_PORT] = port;
+	return attributes;
+}
+// src/integrations/firebase/functions.ts
+const FUNCTIONS_ORIGIN = "auto.function.firebase";
+const WRAPPED = "__bugtrackFirebaseWrapped";
+/**
+* Rewrap the handler argument of a firebase-functions `onX(...)` registration so the returned cloud
+* function opens a `SERVER` span (and error boundary) each time it's invoked. Runs as the tracing
+* channel's `start` subscriber, before orchestrion forwards the (mutated) arguments to the real call.
+*
+* The registration call itself is trivial and synchronous, so — unlike the firestore path — this does
+* not bind a span to the channel; it only uses the channel as an injection point.
+*/
+function wrapFunctionsRegistration(data, triggerType) {
+	const args = data.arguments;
+	if (!Array.isArray(args) || args.length === 0) return;
+	const handlerIndex = typeof args[0] === "function" ? 0 : 1;
+	const handler = args[handlerIndex];
+	if (typeof handler !== "function" || handler[WRAPPED]) return;
+	args[handlerIndex] = wrapHandler(handler, triggerType);
+}
+function wrapHandler(handler, triggerType) {
+	const wrapped = async function(...handlerArgs) {
+		const functionName = getFunctionName();
+		const enhancedTriggerType = `firebase.function.${triggerType}`;
+		const attributes = {
+			[BUGTRACK_ORIGIN]: FUNCTIONS_ORIGIN,
+			[FAAS_NAME]: functionName,
+			[FAAS_TRIGGER]: triggerType,
+			"faas.provider": "firebase",
+			[BUGTRACK_KIND]: "server",
+			[BUGTRACK_OP]: FUNCTION_GCP,
+			[BUGTRACK_SEGMENT_NAME_SOURCE]: "component",
+			[GCP_FUNCTION_CONTEXT_TYPE]: enhancedTriggerType
+		};
+		if (process.env.GCLOUD_PROJECT) attributes["cloud.project_id"] = process.env.GCLOUD_PROJECT;
+		if (process.env.EVENTARC_CLOUD_EVENT_SOURCE) attributes["cloud.event_source"] = process.env.EVENTARC_CLOUD_EVENT_SOURCE;
+		const client = getClient();
+		const name = client && hasSpanStreamingEnabled(client) ? functionName || SERVERLESS_FUNCTION_SPAN_NAME_FALLBACK : enhancedTriggerType;
+		return startSpanManual({
+			name,
+			attributes
+		}, async (span) => {
+			try {
+				const result = await handler.apply(this, handlerArgs);
+				span.end();
+				return result;
+			} catch (error) {
+				span.setStatus({ code: SPAN_STATUS_ERROR });
+				captureException(error, { mechanism: {
+					type: FUNCTIONS_ORIGIN,
+					handled: false
+				} });
+				span.end();
+				await flush(2e3);
+				throw error;
+			}
+		});
+	};
+	wrapped[WRAPPED] = true;
+	return wrapped;
+}
+/**
+* Resolves the name of the currently executing cloud function.
+*
+* Mirrors `getFunctionName` in `@bugtrack/google-cloud-serverless`: both feed `faas.name` for
+* `function.gcp` spans, so the resolution order has to stay the same in the two places.
+*/
+function getFunctionName() {
+	return process.env.FUNCTION_TARGET || process.env.K_SERVICE || void 0;
+}
+// src/integrations/firebase/instrumentation.ts
+const FIRESTORE_OPERATIONS = /* @__PURE__ */ (() => [
+	{
+		channel: CHANNELS.FIREBASE_FIRESTORE_ADD_DOC,
+		spanName: "addDoc",
+		useParent: false
+	},
+	{
+		channel: CHANNELS.FIREBASE_FIRESTORE_GET_DOCS,
+		spanName: "getDocs",
+		useParent: false
+	},
+	{
+		channel: CHANNELS.FIREBASE_FIRESTORE_SET_DOC,
+		spanName: "setDoc",
+		useParent: true
+	},
+	{
+		channel: CHANNELS.FIREBASE_FIRESTORE_DELETE_DOC,
+		spanName: "deleteDoc",
+		useParent: true
+	}
+])();
+const FUNCTIONS_TRIGGERS = /* @__PURE__ */ (() => [
+	{
+		channel: CHANNELS.FIREBASE_FUNCTIONS_HTTP_REQUEST,
+		triggerType: "http.request"
+	},
+	{
+		channel: CHANNELS.FIREBASE_FUNCTIONS_HTTP_CALL,
+		triggerType: "http.call"
+	},
+	{
+		channel: CHANNELS.FIREBASE_FUNCTIONS_FIRESTORE_CREATED,
+		triggerType: "firestore.document.created"
+	},
+	{
+		channel: CHANNELS.FIREBASE_FUNCTIONS_FIRESTORE_UPDATED,
+		triggerType: "firestore.document.updated"
+	},
+	{
+		channel: CHANNELS.FIREBASE_FUNCTIONS_FIRESTORE_DELETED,
+		triggerType: "firestore.document.deleted"
+	},
+	{
+		channel: CHANNELS.FIREBASE_FUNCTIONS_FIRESTORE_WRITTEN,
+		triggerType: "firestore.document.written"
+	},
+	{
+		channel: CHANNELS.FIREBASE_FUNCTIONS_SCHEDULER,
+		triggerType: "scheduler.scheduled"
+	},
+	{
+		channel: CHANNELS.FIREBASE_FUNCTIONS_STORAGE_FINALIZED,
+		triggerType: "storage.object.finalized"
+	},
+	{
+		channel: CHANNELS.FIREBASE_FUNCTIONS_STORAGE_ARCHIVED,
+		triggerType: "storage.object.archived"
+	},
+	{
+		channel: CHANNELS.FIREBASE_FUNCTIONS_STORAGE_DELETED,
+		triggerType: "storage.object.deleted"
+	},
+	{
+		channel: CHANNELS.FIREBASE_FUNCTIONS_STORAGE_METADATA_UPDATED,
+		triggerType: "storage.object.metadataUpdated"
+	}
+])();
+const NOOP = () => {};
+function instrumentFirebase() {
+	for (const { channel, spanName, useParent } of FIRESTORE_OPERATIONS) bindTracingChannelToSpan(tracingChannel(channel), (data) => safeChannelCallback(() => {
+		const reference = data.arguments[0];
+		if (!reference) return;
+		const spanReference = useParent ? reference.parent || reference : reference;
+		return startFirestoreSpan(spanName, spanReference);
+	}));
+	for (const { channel, triggerType } of FUNCTIONS_TRIGGERS) tracingChannel(channel).subscribe({
+		start: (data) => safeChannelCallback(() => wrapFunctionsRegistration(data, triggerType)),
+		end: NOOP,
+		asyncStart: NOOP,
+		asyncEnd: NOOP,
+		error: NOOP
+	});
+}
+// src/integrations/firebase/index.ts
+const INTEGRATION_NAME = "Firebase";
+const _firebaseIntegration = (() => {
+	return {
+		name: INTEGRATION_NAME,
+		setup(client) {
+			invokeOrchestrionInstrumentation(client, firebaseModuleNames, instrumentFirebase, []);
+		}
+	};
+});
+/**
+* Adds tracing for Firestore operations (`@firebase/firestore` >=3 <5) and Cloud Functions for Firebase
+* (`firebase-functions` >=6 <7). Requires the BugTrack runtime hook (`--import`) or a BugTrack bundler plugin.
+*/
+const firebaseIntegration = /* @__PURE__ */ defineIntegration(_firebaseIntegration);
+// src/integrations/nitro/captureStorageEvents.ts
+const ORIGIN = "auto.cache.nitro";
+const TRACED_OPERATIONS = [
+	"hasItem",
+	"getItem",
+	"getItemRaw",
+	"getItems",
+	"setItem",
+	"setItemRaw",
+	"setItems",
+	"removeItem",
+	"getKeys",
+	"clear"
+];
+const CACHE_HIT_OPERATIONS = /* @__PURE__ */ new Set([
+	"hasItem",
+	"getItem",
+	"getItemRaw",
+	"getItems"
+]);
+/**
+* Maps each unstorage operation to a convention cache op. Reads (including existence and key
+* listing) are `cache.get`, writes are `cache.put`, and deletions are `cache.remove`.
+* The precise operation stays available on `db.operation.name`.
+*/
+const OPERATION_SPAN_OPS = {
+	hasItem: CACHE_GET,
+	getItem: CACHE_GET,
+	getItemRaw: CACHE_GET,
+	getItems: CACHE_GET,
+	getKeys: CACHE_GET,
+	setItem: CACHE_PUT,
+	setItemRaw: CACHE_PUT,
+	setItems: CACHE_PUT,
+	removeItem: CACHE_REMOVE,
+	clear: CACHE_REMOVE
+};
+const CACHED_FN_HANDLERS_RE = /^nitro:(functions|handlers):/i;
+/**
+* Subscribes to unstorage tracing channels and creates BugTrack spans for storage operations.
+*/
+function captureStorageEvents() {
+	const globalWithStorageChannels = GLOBAL_OBJ;
+	if (globalWithStorageChannels.__BUGTRACK_NITRO_STORAGE_CHANNELS_INSTRUMENTED__) return;
+	for (const operation of TRACED_OPERATIONS) setupStorageTracingChannel(operation);
+	globalWithStorageChannels.__BUGTRACK_NITRO_STORAGE_CHANNELS_INSTRUMENTED__ = true;
+}
+function setupStorageTracingChannel(operation) {
+	const keys = (data) => data.keys ?? [];
+	const mountBase = (data) => (data.base ?? "").replace(/:$/, "");
+	if (!tracingChannel) return;
+	bindTracingChannelToSpan(tracingChannel(`unstorage.${operation}`), (data) => {
+		const cacheKeys = keys(data);
+		const cacheOperationName = CACHE_OPERATION_NAMES[OPERATION_SPAN_OPS[operation]];
+		const client = getClient();
+		return startInactiveSpan({
+			name: client && hasSpanStreamingEnabled(client) ? OPERATION_SPAN_OPS[operation] : cacheKeys.join(", ") || operation,
+			attributes: {
+				[BUGTRACK_OP]: OPERATION_SPAN_OPS[operation],
+				[CACHE_OPERATION]: cacheOperationName,
+				[BUGTRACK_ORIGIN]: ORIGIN,
+				[CACHE_KEY]: cacheKeys.length > 1 ? cacheKeys : cacheKeys[0],
+				[DB_OPERATION_NAME]: operation,
+				[DB_COLLECTION_NAME]: mountBase(data),
+				[DB_SYSTEM_NAME]: data.driver?.name ?? "unknown"
+			}
+		});
+	}, { beforeSpanEnd(span, data) {
+		if (!("error" in data)) {
+			const result = data.result;
+			if (CACHE_HIT_OPERATIONS.has(operation)) span.setAttribute(CACHE_HIT, resolveCacheHit(operation, data.keys?.[0], result));
+		}
+		flushIfServerless();
+	} });
+}
+/**
+* Resolves the `cache.hit` value for a read operation. `hasItem` returns a boolean directly,
+* `getItems` returns a `{ key, value }[]` where a hit means at least one entry has a value,
+* and single-key reads fall back to the value-based `isCacheHit` check.
+*/
+function resolveCacheHit(operation, key, result) {
+	if (operation === "hasItem") return Boolean(result);
+	if (operation === "getItems") return Array.isArray(result) && result.some((item) => isObjectLike(item) && item.value != null);
+	return isCacheHit(key, result);
+}
+function isCacheHit(key, value) {
+	try {
+		const isEmpty = value == null;
+		if (isEmpty || typeof key !== "string" || !CACHED_FN_HANDLERS_RE.test(key)) return !isEmpty;
+		return validateCacheEntry(key, typeof value === "string" ? JSON.parse(value) : value);
+	} catch {
+		return false;
+	}
+}
+function validateCacheEntry(key, entry) {
+	if (entry.value == null) return false;
+	if (_INTERNAL_safeDateNow() > (entry.expires || 0)) return false;
+	if (isResponseCacheEntry(key, entry)) {
+		if ((entry.value.status ?? 0) >= 400) return false;
+		if (entry.value.body === void 0) return false;
+		if (entry.value.headers?.etag === "undefined" || entry.value.headers?.["last-modified"] === "undefined") return false;
+	}
+	return true;
+}
+function isResponseCacheEntry(key, _) {
+	return key.startsWith("nitro:handlers:");
+}
+// src/integrations/nitro/captureTracingEvents.ts
+/**
+* Captures tracing events emitted by Nitro tracing channels.
+*/
+function captureTracingEvents(options) {
+	const globalWithTraceChannels = GLOBAL_OBJ;
+	if (globalWithTraceChannels.__BUGTRACK_NITRO_HTTP_CHANNELS_INSTRUMENTED__) return;
+	setupH3TracingChannels(options);
+	setupSrvxTracingChannels();
+	globalWithTraceChannels.__BUGTRACK_NITRO_HTTP_CHANNELS_INSTRUMENTED__ = true;
+}
+/**
+* Extracts the HTTP status code from a tracing channel result.
+* The result is the return value of the traced handler, which is a Response for srvx
+* and may or may not be a Response for h3.
+*/
+function getResponseStatusCode(result) {
+	if (isObjectLike(result) && "status" in result && typeof result.status === "number") return result.status;
+}
+/** Applies the HTTP status from the traced handler's result to the span, when present. */
+function applyResponseStatus(span, data) {
+	const statusCode = getResponseStatusCode(data.result);
+	if (statusCode !== void 0) setHttpStatus(span, statusCode);
+}
+/**
+* Whether the request already has an `http.server` root span, created by the runtime's own HTTP
+* server instrumentation (Node `http`, `Bun.serve`, `Deno.serve`, Cloudflare's request wrapper).
+*/
+function hasHttpServerRootSpan() {
+	const activeSpan = getActiveSpan();
+	return !!activeSpan && spanToJSON(getRootSpan(activeSpan)).attributes[BUGTRACK_OP] === HTTP_SERVER;
+}
+/**
+* The port the srvx server listens on. `options.port` is only the configured one, which is `0` for a
+* random port.
+*/
+function getServerPort(server) {
+	const url = server.url ? parseStringToURLObject(server.url) : void 0;
+	return (url && "port" in url ? Number(url.port) : void 0) || server.options.port || void 0;
+}
+function setupH3TracingChannels(options) {
+	if (!tracingChannel) return;
+	bindTracingChannelToSpan(tracingChannel("h3.request"), (data) => {
+		if (data.type === "middleware" && !options.middleware) return;
+		const method = data.event.req.method?.toUpperCase() || HTTP_SPAN_NAME_FALLBACK;
+		if (data.type === "route" && hasHttpServerRootSpan()) {
+			const matchedRoute = data.event.context?.matchedRoute?.route;
+			const span = startInactiveSpan({
+				name: matchedRoute ? `${method} ${matchedRoute}` : method,
+				attributes: {
+					[BUGTRACK_ORIGIN]: "auto.http.nitro.h3",
+					[BUGTRACK_OP]: HANDLER
+				}
+			});
+			setParameterizedRouteAttributes(span, data.event);
+			return span;
+		}
+		const parsedUrl = parseStringToURLObject(data.event.url.href);
+		const routePattern = getParameterizedRoute(data.event);
+		const [spanName, urlAttributes] = getHttpSpanDetailsFromUrlObject(parsedUrl, "server", "auto.http.nitro.h3", { method: data.event.req.method }, routePattern);
+		const client = getClient();
+		const isUnparameterizedStreamedServerSpan = data.type !== "middleware" && urlAttributes[BUGTRACK_SEGMENT_NAME_SOURCE] !== "route" && !!client && hasSpanStreamingEnabled(client);
+		const span = startInactiveSpan({
+			name: isUnparameterizedStreamedServerSpan ? method : spanName,
+			attributes: {
+				...urlAttributes,
+				[BUGTRACK_ORIGIN]: "auto.http.nitro.h3",
+				[BUGTRACK_OP]: data.type === "middleware" ? MIDDLEWARE : HTTP_SERVER
+			}
+		});
+		setParameterizedRouteAttributes(span, data.event);
+		return span;
+	}, { beforeSpanEnd(span, data) {
+		applyResponseStatus(span, data);
+		const routePattern = getParameterizedRoute(data.event);
+		if (routePattern) setHttpServerSpanRouteAttribute(routePattern);
+	} });
+}
+function setupSrvxTracingChannels() {
+	if (!tracingChannel) return;
+	const requestParentSpans = /* @__PURE__ */ new WeakMap();
+	bindTracingChannelToSpan(tracingChannel("srvx.request"), (data) => {
+		if (hasHttpServerRootSpan()) return;
+		const parsedUrl = data.request._url ? parseStringToURLObject(data.request._url.href) : void 0;
+		const client = getClient();
+		const [spanName, urlAttributes] = getHttpSpanDetailsFromUrlObject(parsedUrl, "server", "auto.http.nitro.srvx", { method: data.request.method }, void 0, client);
+		const headerAttributes = client ? httpHeadersToSpanAttributes(Object.fromEntries(data.request.headers.entries()), client.getDataCollectionOptions()) : {};
+		const isUnparameterizedStreamedServerSpan = !data.middleware && urlAttributes[BUGTRACK_SEGMENT_NAME_SOURCE] !== "route" && !!client && hasSpanStreamingEnabled(client);
+		return startInactiveSpan({
+			name: isUnparameterizedStreamedServerSpan ? data.request.method?.toUpperCase() || HTTP_SPAN_NAME_FALLBACK : spanName,
+			attributes: {
+				...urlAttributes,
+				...headerAttributes,
+				[BUGTRACK_ORIGIN]: "auto.http.nitro.srvx",
+				[BUGTRACK_OP]: data.middleware ? MIDDLEWARE : HTTP_SERVER,
+				[SERVER_PORT]: getServerPort(data.server)
+			},
+			parentSpan: requestParentSpans.get(data.request) || void 0
+		});
+	}, { beforeSpanEnd(span, data) {
+		applyResponseStatus(span, data);
+		requestParentSpans.delete(data.request);
+	} });
+	bindTracingChannelToSpan(tracingChannel("srvx.middleware"), (data) => {
+		if (data.middleware?.index === 0) {
+			const activeSpan = getActiveSpan();
+			if (activeSpan) requestParentSpans.set(data.request, activeSpan);
+		}
+		const parsedUrl = data.request._url ? parseStringToURLObject(data.request._url.href) : void 0;
+		const [, urlAttributes] = getHttpSpanDetailsFromUrlObject(parsedUrl, "server", "auto.http.nitro.srvx", { method: data.request.method });
+		return startInactiveSpan({
+			name: `${data.middleware?.handler.name ?? "unknown"} - ${data.request.method} ${data.request._url?.pathname}`,
+			attributes: {
+				...urlAttributes,
+				[BUGTRACK_ORIGIN]: "auto.http.nitro.srvx",
+				[BUGTRACK_OP]: MIDDLEWARE
+			},
+			parentSpan: requestParentSpans.get(data.request) || void 0
+		});
+	}, { beforeSpanEnd(span, data) {
+		applyResponseStatus(span, data);
+	} });
+}
+/**
+* Sets the parameterized route attributes on the span.
+*/
+function setParameterizedRouteAttributes(span, event) {
+	const matchedRoutePath = getParameterizedRoute(event);
+	if (!matchedRoutePath) return;
+	setHttpServerSpanRouteAttribute(matchedRoutePath);
+	const rootSpan = getRootSpan(span);
+	if (!rootSpan) return;
+	const params = event.context?.params;
+	if (isObjectLike(params)) Object.entries(params).forEach(([key, value]) => {
+		rootSpan.setAttributes({
+			[`url.path.parameter.${key}`]: String(value),
+			[`params.${key}`]: String(value)
+		});
+	});
+}
+// src/integrations/nitro/setServerTimingHeaders.ts
+/**
+* Subscribes to the h3 request tracing channel to set Server-Timing trace headers on every response.
+*
+* This is deliberately independent of span sampling: `getTraceData()` returns valid trace
+* propagation data even in tracing-without-performance mode, and the browser SDK reads these headers
+* (via the Performance API) to connect a pageload to the backend trace regardless of whether the
+* server records spans.
+*/
+function captureServerTimingHeaders() {
+	const globalWithServerTiming = GLOBAL_OBJ;
+	if (globalWithServerTiming.__BUGTRACK_NITRO_SERVER_TIMING_INSTRUMENTED__) return;
+	if (!tracingChannel) return;
+	tracingChannel("h3.request").start.subscribe((message) => {
+		setServerTimingHeaders(message.event);
+	});
+	globalWithServerTiming.__BUGTRACK_NITRO_SERVER_TIMING_INSTRUMENTED__ = true;
+}
+/**
+* Sets Server-Timing response headers for trace propagation to the client.
+* The browser SDK reads these via the Performance API to connect pageload traces.
+*/
+function setServerTimingHeaders(event) {
+	if (event.context?._bugtrackServerTimingSet) return;
+	const headers = event.res?.headers;
+	if (!headers) return;
+	const traceData = getTraceData();
+	if (traceData["bugtrack-trace"]) headers.append("Server-Timing", `bugtrack-trace;desc="${traceData["bugtrack-trace"]}"`);
+	if (traceData.baggage) headers.append("Server-Timing", `baggage;desc="${traceData.baggage}"`);
+	if (event.context) event.context._bugtrackServerTimingSet = true;
+}
+// src/integrations/nitro/index.ts
+const _nitroIntegration = ((options = {}) => {
+	const { middleware = true, serverTiming = true, storage = true, shouldHandleError, shouldHandleTaskError } = options;
+	return {
+		name: INTEGRATION_NAME$37,
+		setupOnce() {
+			captureTracingEvents({ middleware });
+			if (storage) captureStorageEvents();
+			if (serverTiming) captureServerTimingHeaders();
+		},
+		getShouldHandleError() {
+			return shouldHandleError;
+		},
+		getShouldHandleTaskError() {
+			return shouldHandleTaskError;
+		}
+	};
+});
+/**
+* Adds tracing for Nitro apps (`h3` >=2.0.0-0), covering requests, middleware and cache operations, and continues
+* server traces in the browser. Errors are captured by the Nitro plugin of `@bugtrack/nitro` or `@bugtrack/nuxt`.
+*/
+const nitroIntegration = /* @__PURE__ */ defineIntegration(_nitroIntegration);
+// src/integrations/index.ts
+/** These are integrations that are tracing-only integrations. */
+function getTracingIntegrations() {
+	return [
+		graphqlIntegration(),
+		mongoIntegration(),
+		mongooseIntegration(),
+		mysqlIntegration(),
+		mysql2Integration(),
+		redisIntegration(),
+		postgresIntegration(),
+		prismaIntegration(),
+		tediousIntegration(),
+		knexIntegration(),
+		genericPoolIntegration(),
+		kafkaIntegration(),
+		amqplibIntegration(),
+		lruMemoizerIntegration(),
+		dataloaderIntegration(),
+		awsIntegration(),
+		langChainIntegration(),
+		langGraphIntegration(),
+		mastraIntegration(),
+		piAiIntegration(),
+		piDurableIntegration(),
+		tanstackAIIntegration(),
+		vercelAIIntegration(),
+		openAIIntegration(),
+		anthropicAIIntegration(),
+		googleGenAIIntegration(),
+		mistralAIIntegration(),
+		openRouterIntegration(),
+		groqIntegration(),
+		togetherAIIntegration(),
+		typesafeIntegration(),
+		postgresJsIntegration(),
+		neonIntegration(),
+		clickhouseIntegration(),
+		firebaseIntegration()
+	];
+}
+/**
+* These are default integrations that are registered regardless of whether tracing is enabled -
+* either because they cover error capture in addition to tracing, or because they handle trace
+* propagation (which must work in tracing-without-performance mode too).
+*/
+function getErrorIntegrations() {
+	return [
+		expressIntegration(),
+		fastifyIntegration(),
+		hapiIntegration(),
+		honoIntegration(),
+		koaIntegration(),
+		nitroIntegration(),
+		mcpServerIntegration(),
+		orpcIntegration()
+	];
+}
+// src/index.ts
+/**
+* @deprecated This is a temporary export to avoid breaking changes. It will be removed in the next major version.
+*/
+const attachHapiErrorHandler = attachHapiErrorHandler$1;
+export { BugTrackMastraExporter, BullMQTelemetry, cronExpressionToMonitorConfig as _INTERNAL_cronExpressionToMonitorConfig, amqplibIntegration, anthropicAIIntegration, applyHonoPatches, attachHapiErrorHandler, attachKoaErrorHandler, awsIntegration, bindTracingChannelToSpan, captureNitroRequestError, clickhouseIntegration, createBugTrackWinstonTransport, createFlueInstrumentation, createGetModuleFromFilename, createHonoRequestMiddleware, createLangChainCallbackHandler, cron, cronJobIntegration, dataloaderIntegration, detectOrchestrionSetup, tracingChannel as diagnosticsTracingChannel, earlyPatchHono, eveConversationHook, eveIntegration, eveTracePolicy, expressErrorHandler, expressIntegration, fastifyIntegration, firebaseIntegration, flueIntegration, genericPoolIntegration, getErrorIntegrations, getInstrumentedModuleNames, getOtlpTracesEndpoint, getSqlQueryAttributes, getSqlQuerySummary, getSqlSpanName, getTracingIntegrations, googleGenAIIntegration, graphqlIntegration, groqIntegration, hapiIntegration, honoIntegration, honoMiddleware, instrumentAnthropicAiClient, instrumentCreateReactAgent, instrumentGoogleGenAIClient, instrumentLangChainEmbeddings, instrumentMistralAiClient, instrumentNitroTasks, instrumentOpenAiClient, instrumentPostgresJsSql, instrumentStateGraph, instrumentStateGraphCompile, instrumentTunnelServer, instrumentTunnelServers, instrumentTypeSafeClient, instrumentWorkersAiClient, isBun, isCloudflareWorkers, isDeno, kafkaIntegration, knexIntegration, koaIntegration, langChainIntegration, langGraphIntegration, lruMemoizerIntegration, makeServeTunnelIntegration, mastraIntegration, mcpServerIntegration, mistralAIIntegration, mongoIntegration, mongooseIntegration, mysql2Integration, mysqlIntegration, neonIntegration, nitroIntegration, nodeCronIntegration, nodeScheduleIntegration, openAIIntegration, openRouterIntegration, openTelemetryIntegration, orchestrionModuleInjected, orpcIntegration, piAiIntegration, piDurableIntegration, pinoIntegration, postgresIntegration, postgresJsIntegration, prismaIntegration, redisIntegration, sanitizeSqlQuery, setAsyncLocalStorageAsyncContextStrategy, setHttpServerSpanRouteAttribute, setupExpressErrorHandler, setupFastifyErrorHandler, setupHapiErrorHandler, subscribe as subscribeDiagnosticsChannel, tanstackAIIntegration, tediousIntegration, togetherAIIntegration, typesafeIntegration, vercelAIIntegration, vercelCronsIntegration, wrapMiddlewareWithNamedSpan };
+
+//# sourceMappingURL=index.js.map

@@ -1,0 +1,1 @@
+{"version":3,"file":"wrapApiHandlerWithBugTrack.d.ts","sources":["../../../src/edge/wrapApiHandlerWithBugTrack.ts"],"names":[],"mappings":"AAUA,OAAO,KAAK,EAAE,gBAAgB,EAAE,MAAM,SAAS,CAAC;AAEhD;;GAEG;AACH,wBAAgB,0BAA0B,CAAC,CAAC,SAAS,gBAAgB,EACnE,OAAO,EAAE,CAAC,EACV,kBAAkB,EAAE,MAAM,GACzB,CAAC,GAAG,MAAM,EAAE,UAAU,CAAC,CAAC,CAAC,KAAK,OAAO,CAAC,UAAU,CAAC,CAAC,CAAC,CAAC,CAgDtD"}

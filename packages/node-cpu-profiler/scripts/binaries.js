@@ -1,0 +1,26 @@
+const os = require('os');
+const path = require('path');
+
+const libc = require('detect-libc');
+
+function getModuleName() {
+  const stdlib = libc.familySync();
+  const platform = process.env['BUILD_PLATFORM'] || os.platform();
+  const arch = process.env['BUILD_ARCH'] || os.arch();
+
+  if (platform === 'darwin' && arch === 'arm64') {
+    const identifier = [platform, 'arm64', process.versions.modules].filter(Boolean).join('-');
+    return `bugtrack_cpu_profiler-${identifier}.node`;
+  }
+
+  const identifier = [platform, arch, stdlib, process.versions.modules].filter(Boolean).join('-');
+
+  return `bugtrack_cpu_profiler-${identifier}.node`;
+}
+
+const source = path.join(__dirname, '..', 'build', 'Release', 'bugtrack_cpu_profiler.node');
+const target = path.join(__dirname, '..', 'lib', getModuleName());
+
+module.exports.source = source;
+module.exports.target = target;
+module.exports.getModuleName = getModuleName;

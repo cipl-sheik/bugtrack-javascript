@@ -1,0 +1,80 @@
+import type { SerializedTraceData } from '@bugtrack/core';
+import { debug, GLOBAL_OBJ, timestampInSeconds } from '@bugtrack/core';
+import { _INTERNAL_getCacheOriginMetaTags, _INTERNAL_getRootSpanBugTrackTrace } from '@bugtrack/core/server';
+import type { H3Event } from 'h3';
+import type { NuxtRenderHTMLContext } from 'nuxt/app';
+import { addBugTrackTracingMetaTags, getEventRequestInfo } from '../utils';
+
+/** Global flag set by the generated runtime-flags module to the Nitro preset of the server build. */
+export const NUXT_NITRO_PRESET_FLAG = '__BUGTRACK_NUXT_NITRO_PRESET__';
+
+// Presets on which a platform cache serves `isr` pages. On all other presets (also `vercel-edge` and
+// `netlify-edge`), Nitro ignores `isr` and renders the page for each request.
+const PLATFORM_ISR_PRESETS = new Set(['vercel', 'netlify', 'netlify-legacy', 'netlify-builder']);
+
+interface RequestStartContext {
+  // In seconds.
+  _bugtrackRequestStart?: number;
+}
+
+interface RouteRulesContext {
+  // Nitro v2: the Nuxt renderer writes the merged rules here before `render:html`.
+  _nitro?: { routeRules?: RouteRules };
+  // Nitro v3: the rules by name, without the rules set to `false`.
+  routeRules?: RouteRules;
+}
+
+interface RouteRules {
+  cache?: unknown;
+  isr?: unknown;
+}
+
+/**
+ * Records when a request started. Nitro calls `render:html` only after the whole render, so the render start has to be
+ * taken earlier. The `request` hook also fires for the requests of the prerenderer, and a background revalidation of a
+ * cached route sees the context of the request that started it.
+ */
+export function recordRequestStart(event: H3Event): void {
+  (event.context as RequestStartContext)._bugtrackRequestStart = timestampInSeconds();
+}
+
+/**
+ * Adds the BugTrack meta tags to a rendered page. A page that other visitors get too has a
+ * `bugtrack-cache-origin` tag instead of `bugtrack-trace` and `baggage`, so that no visitor continues the
+ * trace of the render.
+ */
+export function addBugTrackPageMetaTags(
+  head: NuxtRenderHTMLContext['head'],
+  event: H3Event,
+  traceData?: SerializedTraceData,
+): void {
+  const isPrerender = isPrerenderRequest(event);
+  if (!isPrerender && !isCachedRoute(event)) {
+    addBugTrackTracingMetaTags(head, traceData);
+    return;
+  }
+
+  debug.log(`Adding the BugTrack cache origin meta tag to the reused page ${getEventRequestInfo(event).path}.`);
+  // BugTrack skips its server init in the prerender build, so a prerendered page has no trace to link.
+  const renderTrace = isPrerender ? undefined : (traceData?.['bugtrack-trace'] ?? _INTERNAL_getRootSpanBugTrackTrace());
+  const requestStart = (event.context as RequestStartContext | undefined)?._bugtrackRequestStart ?? timestampInSeconds();
+  head.push(_INTERNAL_getCacheOriginMetaTags(renderTrace, requestStart));
+}
+
+// The Nitro prerenderer sends this header with each route it renders (Nitro v2 and v3). h3 v2 deprecates
+// `event.headers`, so a later h3 can remove it. Then the page gets the live tags and does not fail.
+function isPrerenderRequest(event: H3Event): boolean {
+  return !!event.headers?.has?.('x-nitro-prerender');
+}
+
+// Nitro changes `swr` rules into `cache` rules, so `cache` covers both.
+function isCachedRoute(event: H3Event): boolean {
+  const context = event.context as RouteRulesContext | undefined;
+  const routeRules = context?._nitro?.routeRules ?? context?.routeRules;
+  return !!routeRules?.cache || (!!routeRules?.isr && hasPlatformIsr());
+}
+
+function hasPlatformIsr(): boolean {
+  const preset = (GLOBAL_OBJ as typeof GLOBAL_OBJ & { [NUXT_NITRO_PRESET_FLAG]?: unknown })[NUXT_NITRO_PRESET_FLAG];
+  return typeof preset === 'string' && PLATFORM_ISR_PRESETS.has(preset);
+}

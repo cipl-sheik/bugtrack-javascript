@@ -1,0 +1,91 @@
+# dependencies
+node_modules/
+packages/bugtracking/*.tgz
+packages/*/package-lock.json
+dev-packages/*/package-lock.json
+package-lock.json
+.pnpm-store
+
+# build and test
+# Package build/ and dist/ stay in git so apps can install this SDK from GitHub.
+# various integration test builds
+dev-packages/**/dist/
+dev-packages/**/build/
+coverage/
+scratch/
+*.js.map
+*.pyc
+*.tsbuildinfo
+# side effects of running AWS lambda layer zip action locally
+dist-serverless/
+bugtrack-node-serverless-*.zip
+# node tarballs
+packages/*/bugtrack-*.tgz
+dev-packages/test-utils/bugtrack-*.tgz
+.nxcache
+
+# logs
+yarn-error.log
+npm-debug.log
+local.log
+
+# ide
+.idea
+*.sublime-*
+
+# misc
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+.nx
+
+.rpt2_cache
+
+lint-results.json
+dev-packages/size-limit-gh-action/install-sizes.json
+dev-packages/size-limit-gh-action/nextjs-sizes.json
+trace.zip
+
+# legacy
+tmp.js
+
+# eslint
+.eslintcache
+**/eslintcache/*
+
+# deno
+packages/deno/build-types
+packages/deno/build-test
+packages/deno/lib.deno.d.ts
+dev-packages/deno-integration-tests/lib.deno.d.ts
+deno.lock
+
+# gatsby
+packages/gatsby/gatsby-node.d.ts
+
+# intellij
+*.iml
+/**/.wrangler/*
+
+
+# Local Claude Code settings that should not be committed
+.claude/settings.local.json
+.claude/worktrees
+.claude/scheduled_tasks.lock
+
+# Triage report
+**/triage_report.md
+
+# Dependabot auto-triage run artifacts
+noise.json
+fix-candidates-runtime.json
+fix-candidates-dev.json
+pr-body-*.md
+fix-result-*.md
+
+# Environment variables
+.env
+.env.local
+**/.env
+**/.env.local

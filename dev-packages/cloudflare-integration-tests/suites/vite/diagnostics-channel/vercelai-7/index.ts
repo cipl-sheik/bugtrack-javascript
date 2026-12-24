@@ -1,0 +1,37 @@
+import * as BugTrack from '@bugtrack/cloudflare';
+import { generateText } from 'ai';
+import { MockLanguageModelV3 } from 'ai/test';
+
+interface Env {
+  BUGTRACK_DSN: string;
+}
+
+export default BugTrack.withBugTrack(
+  (env: Env) => ({
+    dsn: env.BUGTRACK_DSN,
+    tracesSampleRate: 1,
+    dataCollection: { genAI: { inputs: false, outputs: false } },
+  }),
+  {
+    async fetch(_request, _env, _ctx) {
+      await generateText({
+        model: new MockLanguageModelV3({
+          doGenerate: async () => ({
+            finishReason: { unified: 'stop', raw: 'stop' },
+            usage: {
+              inputTokens: { total: 10, noCache: 10, cached: 0 },
+              outputTokens: { total: 20, noCache: 20, cached: 0 },
+              totalTokens: { total: 30, noCache: 30, cached: 0 },
+            },
+            content: [{ type: 'text', text: 'Hello from mock AI!' }],
+            warnings: [],
+          }),
+          // The mock result shape differs from this `ai` version's LanguageModelV3 result type; cast to the mock's expected config.
+        } as unknown as ConstructorParameters<typeof MockLanguageModelV3>[0]),
+        prompt: 'How much is the fish?',
+      });
+
+      return new Response('ok');
+    },
+  },
+);

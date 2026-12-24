@@ -1,0 +1,29 @@
+import * as BugTrack from '@bugtrack/node';
+import gql from 'graphql-tag';
+
+async function run() {
+  const { createApolloServer } = await import('./apollo-server.mjs');
+  const server = createApolloServer();
+
+  await BugTrack.startSpan(
+    {
+      name: 'Test Transaction',
+      op: 'transaction',
+    },
+    async () => {
+      // Ref: https://www.apollographql.com/docs/apollo-server/testing/testing/#testing-using-executeoperation
+      await server.executeOperation({
+        query: gql`
+          mutation Mutation($email: String) {
+            login(email: $email)
+          }
+        `,
+        variables: { email: 'test@email.com' },
+      });
+
+      await server.stop();
+    },
+  );
+}
+
+run();

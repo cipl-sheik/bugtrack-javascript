@@ -1,0 +1,128 @@
+import type { RequestOptions } from 'node:http';
+import type { Event, Integration, Span } from '@bugtrack/core';
+import type { HttpClientRequest, HttpIncomingMessage, HttpServerResponse } from '@bugtrack/core/server';
+export interface DenoHttpIntegrationOptions {
+    /**
+     * Whether breadcrumbs should be recorded for outgoing requests.
+     *
+     * @default `true`
+     */
+    breadcrumbs?: boolean;
+    /**
+     * Whether to create spans for incoming and outgoing HTTP requests.
+     * Defaults to the client's tracing configuration (`hasSpansEnabled`).
+     */
+    spans?: boolean;
+    /**
+     * Whether the integration should create [Sessions](https://docs.bugtrack.io/product/releases/health/#sessions) for
+     * incoming requests to track the health and crash-free rate of your releases in BugTrack.
+     *
+     * @default `true`
+     */
+    sessions?: boolean;
+    /**
+     * Number of milliseconds until sessions are flushed as a session aggregate.
+     *
+     * @default `60000` (60s)
+     */
+    sessionFlushingDelayMS?: number;
+    /**
+     * Whether to inject trace propagation headers (bugtrack-trace, baggage) into outgoing HTTP requests.
+     *
+     * When set to `false`, BugTrack will not inject any trace propagation headers, but will still create breadcrumbs
+     * (if `breadcrumbs` is enabled).
+     *
+     * Covers `node:http` requests only. Outgoing `fetch` has its own switch,
+     * `fetchIntegration({ tracePropagation: false })`.
+     *
+     * @default `true`
+     */
+    tracePropagation?: boolean;
+    /**
+     * Whether to automatically ignore common static asset requests (favicon.ico, robots.txt, etc.)
+     * when creating server spans.
+     *
+     * @default `true`
+     */
+    ignoreStaticAssets?: boolean;
+    /**
+     * Controls the maximum size of incoming HTTP request bodies attached to events.
+     *
+     * @default 'medium'
+     */
+    maxRequestBodySize?: 'none' | 'small' | 'medium' | 'always';
+    /**
+     * Do not capture the request body for incoming HTTP requests to URLs where the given callback returns `true`.
+     *
+     * The `request` parameter is the incoming `node:http` {@link IncomingMessage} — use `request.url`,
+     * `request.method`, `request.headers`, etc.
+     */
+    ignoreRequestBody?: (url: string, request: HttpIncomingMessage) => boolean;
+    /**
+     * Do not capture server spans for incoming HTTP requests whose URL path makes the given callback return `true`.
+     *
+     * The `request` parameter is the incoming `node:http` {@link IncomingMessage} — use `request.url`,
+     * `request.method`, `request.headers`, etc.
+     */
+    ignoreIncomingRequests?: (urlPath: string, request: HttpIncomingMessage) => boolean;
+    /**
+     * Do not capture breadcrumbs, spans, or propagate trace headers for outgoing HTTP requests where the given callback returns `true`.
+     *
+     * The `request` parameter is the outgoing {@link RequestOptions} — use `request.hostname`, `request.path`,
+     * `request.method`, `request.headers`, etc.
+     */
+    ignoreOutgoingRequests?: (url: string, request: RequestOptions) => boolean;
+    /**
+     * Do not send transaction events for incoming HTTP requests with the given status codes.
+     * By default, some 3xx and 4xx status codes are dropped (see @default).
+     * Expects an array of status codes or a range of status codes, e.g. [[300,399], 404] would ignore 3xx and 404 status codes.
+     *
+     * Applies only to spans this integration creates (`node:http`). `Deno.serve` requests are
+     * covered by `denoServeIntegration`'s own option of the same name. Pass `[]` to keep everything.
+     *
+     * Only takes effect with `traceLifecycle: 'static'`. The default `'stream'` lifecycle does not
+     * produce transaction events, so the filter does not run. Node's `httpIntegration` has the same
+     * limitation.
+     *
+     * @default `[[401, 404], [301, 303], [305, 399]]`
+     *
+     * @deprecated This option only has an effect if `traceLifecycle` is set to `'static'`. With span streaming
+     * (`traceLifecycle: 'stream'`, the default), the SDK ignores it: child spans are sent as they end, before the
+     * response status code is known, so a request's spans cannot be dropped retroactively. `ignoreStatusCodes` will be
+     * removed in v12 of the SDK.
+     */
+    ignoreStatusCodes?: (number | [number, number])[];
+    /**
+     * Called after the span for an outgoing request is created.
+     * Use this to add custom attributes to the span.
+     */
+    outgoingRequestHook?: (span: Span, request: HttpClientRequest) => void;
+    /**
+     * Called when the response to an outgoing request is received.
+     */
+    outgoingResponseHook?: (span: Span, response: HttpIncomingMessage) => void;
+    /**
+     * Called once both the outgoing request and its response are available (after the response
+     * ends). Useful for adding attributes based on both objects.
+     */
+    outgoingRequestApplyCustomAttributes?: (span: Span, request: HttpClientRequest, response: HttpIncomingMessage) => void;
+    /**
+     * A hook that can be used to mutate the span for incoming requests.
+     * This is triggered after the span is created, but before it is recorded.
+     */
+    onSpanCreated?: (span: Span, request: HttpIncomingMessage, response: HttpServerResponse) => void;
+    /**
+     * A hook that can be used to mutate the span one last time when the response is finished.
+     */
+    onSpanEnd?: (span: Span, request: HttpIncomingMessage, response: HttpServerResponse) => void;
+}
+/**
+ * Traces incoming and outgoing HTTP requests made with `node:http`, and propagates traces between them.
+ *
+ * For `Deno.serve(...)`, see {@link denoServeIntegration}.
+ */
+export declare const denoHttpIntegration: (options?: DenoHttpIntegrationOptions) => Integration & {
+    name: 'DenoHttp';
+    setupOnce: () => void;
+    processEvent: (event: Event) => Event | null;
+};

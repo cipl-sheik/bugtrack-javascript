@@ -1,0 +1,220 @@
+export const snapshot = {};
+
+snapshot[`captureMessage 1`] = `
+{
+  breadcrumbs: [
+    {
+      category: "bugtrack.event",
+      event_id: "{{id}}",
+      level: "error",
+      message: "Error: Some unhandled error",
+      timestamp: 0,
+    },
+  ],
+  contexts: {
+    app: {
+      app_start_time: "{{time}}",
+    },
+    device: {
+      arch: "{{arch}}",
+      processor_count: 0,
+    },
+    os: {
+      name: "{{platform}}",
+      version: "{{version}}",
+    },
+    runtime: {
+      name: "deno",
+      version: "{{version}}",
+    },
+    trace: {
+      span_id: "{{id}}",
+      trace_id: "{{id}}",
+    },
+    typescript: {
+      name: "TypeScript",
+      version: "{{version}}",
+    },
+    v8: {
+      name: "v8",
+      version: "{{version}}",
+    },
+  },
+  environment: "production",
+  event_id: "{{id}}",
+  level: "info",
+  message: "Some error message",
+  modules: {
+    "{{modules}}": "{{version}}",
+  },
+  platform: "javascript",
+  sdk: {
+    integrations: [
+      "{{integrations}}",
+    ],
+    name: "bugtrack.javascript.deno",
+    packages: [
+      {
+        name: "denoland:bugtrack",
+        version: "{{version}}",
+      },
+    ],
+    version: "{{version}}",
+  },
+  server_name: "{{server}}",
+  timestamp: 0,
+}
+`;
+
+snapshot[`captureMessage twice 1`] = `
+{
+  breadcrumbs: [
+    {
+      category: "bugtrack.event",
+      event_id: "{{id}}",
+      level: "error",
+      message: "Error: Some unhandled error",
+      timestamp: 0,
+    },
+    {
+      category: "bugtrack.event",
+      event_id: "{{id}}",
+      level: "info",
+      message: "Some error message",
+      timestamp: 0,
+    },
+  ],
+  contexts: {
+    app: {
+      app_start_time: "{{time}}",
+    },
+    device: {
+      arch: "{{arch}}",
+      processor_count: 0,
+    },
+    os: {
+      name: "{{platform}}",
+      version: "{{version}}",
+    },
+    runtime: {
+      name: "deno",
+      version: "{{version}}",
+    },
+    trace: {
+      span_id: "{{id}}",
+      trace_id: "{{id}}",
+    },
+    typescript: {
+      name: "TypeScript",
+      version: "{{version}}",
+    },
+    v8: {
+      name: "v8",
+      version: "{{version}}",
+    },
+  },
+  environment: "production",
+  event_id: "{{id}}",
+  level: "info",
+  message: "Some error message",
+  modules: {
+    "{{modules}}": "{{version}}",
+  },
+  platform: "javascript",
+  sdk: {
+    integrations: [
+      "{{integrations}}",
+    ],
+    name: "bugtrack.javascript.deno",
+    packages: [
+      {
+        name: "denoland:bugtrack",
+        version: "{{version}}",
+      },
+    ],
+    version: "{{version}}",
+  },
+  server_name: "{{server}}",
+  timestamp: 0,
+}
+`;
+
+snapshot[`captureMessage twice 2`] = `
+{
+  breadcrumbs: [
+    {
+      category: "bugtrack.event",
+      event_id: "{{id}}",
+      level: "error",
+      message: "Error: Some unhandled error",
+      timestamp: 0,
+    },
+    {
+      category: "bugtrack.event",
+      event_id: "{{id}}",
+      level: "info",
+      message: "Some error message",
+      timestamp: 0,
+    },
+    {
+      category: "bugtrack.event",
+      event_id: "{{id}}",
+      level: "info",
+      message: "Some error message",
+      timestamp: 0,
+    },
+  ],
+  contexts: {
+    app: {
+      app_start_time: "{{time}}",
+    },
+    device: {
+      arch: "{{arch}}",
+      processor_count: 0,
+    },
+    os: {
+      name: "{{platform}}",
+      version: "{{version}}",
+    },
+    runtime: {
+      name: "deno",
+      version: "{{version}}",
+    },
+    trace: {
+      span_id: "{{id}}",
+      trace_id: "{{id}}",
+    },
+    typescript: {
+      name: "TypeScript",
+      version: "{{version}}",
+    },
+    v8: {
+      name: "v8",
+      version: "{{version}}",
+    },
+  },
+  environment: "production",
+  event_id: "{{id}}",
+  level: "info",
+  message: "Another error message",
+  modules: {
+    "{{modules}}": "{{version}}",
+  },
+  platform: "javascript",
+  sdk: {
+    integrations: [
+      "{{integrations}}",
+    ],
+    name: "bugtrack.javascript.deno",
+    packages: [
+      {
+        name: "denoland:bugtrack",
+        version: "{{version}}",
+      },
+    ],
+    version: "{{version}}",
+  },
+  server_name: "{{server}}",
+  timestamp: 0,
+}
+`;

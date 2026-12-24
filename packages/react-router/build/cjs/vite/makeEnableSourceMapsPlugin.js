@@ -1,0 +1,76 @@
+let _bugtrack_core = require("@bugtrack/core");
+// src/vite/makeEnableSourceMapsPlugin.ts
+/**
+* The Vite config key that tells the build end hook that the SDK turned on the source maps.
+*/
+const SDK_ENABLED_SOURCE_MAPS_KEY = "bugtrackSdkEnabledSourceMaps";
+/**
+* A BugTrack plugin for React Router to enable "hidden" source maps if they are unset.
+*/
+function makeEnableSourceMapsPlugin(options) {
+	return {
+		name: "bugtrack-react-router-update-source-map-setting",
+		apply: "build",
+		enforce: "post",
+		config(viteConfig) {
+			const userSourceMap = viteConfig.build?.sourcemap;
+			const sourcemap = getUpdatedSourceMapSettings(viteConfig, options);
+			if (sourcemap === void 0) return {};
+			return userSourceMap === void 0 ? {
+				build: { sourcemap },
+				[SDK_ENABLED_SOURCE_MAPS_KEY]: true
+			} : { build: { sourcemap } };
+		}
+	};
+}
+/** There are 3 ways to set up source map generation
+*
+*     1. User explicitly disabled source maps
+*       - keep this setting (emit a warning that errors won't be unminified in BugTrack)
+*       - we won't upload anything
+*
+*     2. Users enabled source map generation (true, 'hidden', 'inline').
+*       - keep this setting (don't do anything - like deletion - besides uploading)
+*       - with `sourcemaps.delete: true`, switch `true` to 'hidden', because the maps are deleted
+*
+*     3. Users didn't set source maps generation
+*       - we enable 'hidden' source maps generation when BugTrack uploads the maps, when
+*         `sourcemaps.delete: false` keeps them for a manual upload, or when `sourcemaps.disable`
+*         is set. Otherwise we leave it unset
+*       - delete all .map files after the upload (we emit a log about this)
+*
+* --> only exported for testing
+*/
+function getUpdatedSourceMapSettings(viteConfig, bugtrackPluginOptions) {
+	viteConfig.build = viteConfig.build || {};
+	const viteSourceMap = viteConfig?.build?.sourcemap;
+	let updatedSourceMapSetting = viteSourceMap;
+	const settingKey = "vite.build.sourcemap";
+	const debug = bugtrackPluginOptions?.debug;
+	const { injectDebugIds, upload, legacyDisable } = (0, _bugtrack_core.resolveSourceMapsFeatures)(bugtrackPluginOptions?.sourcemaps);
+	const deleteOption = bugtrackPluginOptions?.sourcemaps?.delete;
+	if (viteSourceMap === false) {
+		updatedSourceMapSetting = viteSourceMap;
+		if (debug) console.warn(`[BugTrack] Source map generation is currently disabled in your Vite configuration (\`${settingKey}: false \`). This setting is either a default setting or was explicitly set in your configuration. BugTrack won't override this setting. Without source maps, code snippets on the BugTrack Issues page will remain minified. To show unminified code, enable source maps in \`${settingKey}\` (e.g. by setting them to \`hidden\`).`);
+		else console.warn("[BugTrack] Source map generation is disabled in your Vite configuration.");
+	} else if (viteSourceMap === true && deleteOption === true) {
+		updatedSourceMapSetting = "hidden";
+		debug && console.log(`[BugTrack] Switched \`${settingKey}\` from \`true\` to \`'hidden'\` because \`sourcemaps.delete\` is set. The source maps will be removed from the build output.`);
+	} else if (viteSourceMap && [
+		"hidden",
+		"inline",
+		true
+	].includes(viteSourceMap)) {
+		updatedSourceMapSetting = viteSourceMap;
+		debug && console.log(`[BugTrack] We discovered \`${settingKey}\` is set to \`${viteSourceMap.toString()}\`. BugTrack will keep this source map setting. This will un-minify the code snippet on the BugTrack Issue page.`);
+	} else if (legacyDisable || upload || deleteOption === false && injectDebugIds) {
+		updatedSourceMapSetting = "hidden";
+		debug && console.log(upload && deleteOption !== false ? `[BugTrack] Enabled source map generation in the build options with \`${settingKey}: 'hidden'\`. The source maps  will be deleted after they were uploaded to BugTrack.` : `[BugTrack] Enabled source map generation in the build options with \`${settingKey}: 'hidden'\`. The source maps stay in the build output.`);
+	}
+	return updatedSourceMapSetting;
+}
+exports.SDK_ENABLED_SOURCE_MAPS_KEY = SDK_ENABLED_SOURCE_MAPS_KEY;
+exports.getUpdatedSourceMapSettings = getUpdatedSourceMapSettings;
+exports.makeEnableSourceMapsPlugin = makeEnableSourceMapsPlugin;
+
+//# sourceMappingURL=makeEnableSourceMapsPlugin.js.map

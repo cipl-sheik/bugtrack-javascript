@@ -1,0 +1,1 @@
+export { bugtrackSvelteKit } from './bugtrackVitePlugins';

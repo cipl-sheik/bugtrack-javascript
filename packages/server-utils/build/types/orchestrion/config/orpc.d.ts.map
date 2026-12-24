@@ -1,0 +1,1 @@
+{"version":3,"file":"orpc.d.ts","sources":["../../../../src/orchestrion/config/orpc.ts"],"names":[],"mappings":"AASA,eAAO,MAAM,UAAU;;;QAGT,IAAI;QAAkB,YAAY;QAAkB,QAAQ;;;;;;;;;;;;;;;;;;;;;IAavC,CAAC;AAEpC,eAAO,MAAM,eAAe,UAA6C,CAAC;AAE1E,eAAO,MAAM,YAAY;aACvB,sBAAsB,EAAE,2CAA2C;aACnE,kBAAkB,EAAE,uCAAuC;aAC3D,iBAAiB,EAAE,sCAAsC;CACjD,CAAC"}

@@ -1,0 +1,12 @@
+name: 💡 [Internal] Blank Issue
+description: Only for BugTrack Employees! Create an issue without a template.
+body:
+  - type: markdown
+    attributes:
+      value: Make sure to apply relevant labels and issue types before submitting.
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+    validations:
+      required: true

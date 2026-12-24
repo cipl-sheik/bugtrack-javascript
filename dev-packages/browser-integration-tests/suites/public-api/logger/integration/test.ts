@@ -1,0 +1,262 @@
+import { expect } from '@playwright/test';
+import type { LogEnvelope } from '@bugtrack/core';
+import { bugtrackTest } from '../../../../utils/fixtures';
+import {
+  getFirstBugTrackEnvelopeRequest,
+  properFullEnvelopeRequestParser,
+  shouldSkipLogsTest,
+} from '../../../../utils/helpers';
+
+// Only run this for npm package exports and CDN bundles with logs
+bugtrackTest.skip(shouldSkipLogsTest());
+
+bugtrackTest('should capture console object calls', async ({ getLocalTestUrl, page }) => {
+  const url = await getLocalTestUrl({ testDir: __dirname });
+
+  const event = await getFirstBugTrackEnvelopeRequest<LogEnvelope>(page, url, properFullEnvelopeRequestParser);
+  const envelopeItems = event[1];
+
+  expect(envelopeItems[0]).toEqual([
+    {
+      type: 'log',
+      item_count: 15,
+      content_type: 'application/vnd.bugtrack.items.log+json',
+    },
+    {
+      version: 2,
+      ingest_settings: { infer_ip: 'auto', infer_user_agent: 'auto' },
+      items: [
+        {
+          timestamp: expect.any(Number),
+          level: 'trace',
+          severity_number: 1,
+          trace_id: expect.any(String),
+          body: 'console.trace 123 false',
+          attributes: {
+            'bugtrack.origin': { value: 'auto.log.console', type: 'string' },
+            'bugtrack.sdk.name': { value: 'bugtrack.javascript.browser', type: 'string' },
+            'bugtrack.sdk.version': { value: expect.any(String), type: 'string' },
+            'bugtrack.timestamp.sequence': { value: expect.any(Number), type: 'integer' },
+            'bugtrack.message.template': { value: 'console.trace {} {}', type: 'string' },
+            'bugtrack.message.parameter.0': { value: 123, type: 'integer' },
+            'bugtrack.message.parameter.1': { value: false, type: 'boolean' },
+          },
+        },
+        {
+          timestamp: expect.any(Number),
+          level: 'debug',
+          severity_number: 5,
+          trace_id: expect.any(String),
+          body: 'console.debug 123 false',
+          attributes: {
+            'bugtrack.origin': { value: 'auto.log.console', type: 'string' },
+            'bugtrack.sdk.name': { value: 'bugtrack.javascript.browser', type: 'string' },
+            'bugtrack.sdk.version': { value: expect.any(String), type: 'string' },
+            'bugtrack.timestamp.sequence': { value: expect.any(Number), type: 'integer' },
+            'bugtrack.message.template': { value: 'console.debug {} {}', type: 'string' },
+            'bugtrack.message.parameter.0': { value: 123, type: 'integer' },
+            'bugtrack.message.parameter.1': { value: false, type: 'boolean' },
+          },
+        },
+        {
+          timestamp: expect.any(Number),
+          level: 'info',
+          severity_number: 10,
+          trace_id: expect.any(String),
+          body: 'console.log 123 false',
+          attributes: {
+            'bugtrack.origin': { value: 'auto.log.console', type: 'string' },
+            'bugtrack.sdk.name': { value: 'bugtrack.javascript.browser', type: 'string' },
+            'bugtrack.sdk.version': { value: expect.any(String), type: 'string' },
+            'bugtrack.timestamp.sequence': { value: expect.any(Number), type: 'integer' },
+            'bugtrack.message.template': { value: 'console.log {} {}', type: 'string' },
+            'bugtrack.message.parameter.0': { value: 123, type: 'integer' },
+            'bugtrack.message.parameter.1': { value: false, type: 'boolean' },
+          },
+        },
+        {
+          timestamp: expect.any(Number),
+          level: 'info',
+          severity_number: 9,
+          trace_id: expect.any(String),
+          body: 'console.info 123 false',
+          attributes: {
+            'bugtrack.origin': { value: 'auto.log.console', type: 'string' },
+            'bugtrack.sdk.name': { value: 'bugtrack.javascript.browser', type: 'string' },
+            'bugtrack.sdk.version': { value: expect.any(String), type: 'string' },
+            'bugtrack.timestamp.sequence': { value: expect.any(Number), type: 'integer' },
+            'bugtrack.message.template': { value: 'console.info {} {}', type: 'string' },
+            'bugtrack.message.parameter.0': { value: 123, type: 'integer' },
+            'bugtrack.message.parameter.1': { value: false, type: 'boolean' },
+          },
+        },
+        {
+          timestamp: expect.any(Number),
+          level: 'warn',
+          severity_number: 13,
+          trace_id: expect.any(String),
+          body: 'console.warn 123 false',
+          attributes: {
+            'bugtrack.origin': { value: 'auto.log.console', type: 'string' },
+            'bugtrack.sdk.name': { value: 'bugtrack.javascript.browser', type: 'string' },
+            'bugtrack.sdk.version': { value: expect.any(String), type: 'string' },
+            'bugtrack.timestamp.sequence': { value: expect.any(Number), type: 'integer' },
+            'bugtrack.message.template': { value: 'console.warn {} {}', type: 'string' },
+            'bugtrack.message.parameter.0': { value: 123, type: 'integer' },
+            'bugtrack.message.parameter.1': { value: false, type: 'boolean' },
+          },
+        },
+        {
+          timestamp: expect.any(Number),
+          level: 'error',
+          severity_number: 17,
+          trace_id: expect.any(String),
+          body: 'console.error 123 false',
+          attributes: {
+            'bugtrack.origin': { value: 'auto.log.console', type: 'string' },
+            'bugtrack.sdk.name': { value: 'bugtrack.javascript.browser', type: 'string' },
+            'bugtrack.sdk.version': { value: expect.any(String), type: 'string' },
+            'bugtrack.timestamp.sequence': { value: expect.any(Number), type: 'integer' },
+            'bugtrack.message.template': { value: 'console.error {} {}', type: 'string' },
+            'bugtrack.message.parameter.0': { value: 123, type: 'integer' },
+            'bugtrack.message.parameter.1': { value: false, type: 'boolean' },
+          },
+        },
+        {
+          timestamp: expect.any(Number),
+          level: 'error',
+          severity_number: 17,
+          trace_id: expect.any(String),
+          body: 'Assertion failed: console.assert 123 false',
+          attributes: {
+            'bugtrack.origin': { value: 'auto.log.console', type: 'string' },
+            'bugtrack.sdk.name': { value: 'bugtrack.javascript.browser', type: 'string' },
+            'bugtrack.sdk.version': { value: expect.any(String), type: 'string' },
+            'bugtrack.timestamp.sequence': { value: expect.any(Number), type: 'integer' },
+          },
+        },
+        {
+          timestamp: expect.any(Number),
+          level: 'info',
+          severity_number: 10,
+          trace_id: expect.any(String),
+          body: 'Object: {"key":"value","nested":{"prop":123}}',
+          attributes: {
+            'bugtrack.origin': { value: 'auto.log.console', type: 'string' },
+            'bugtrack.sdk.name': { value: 'bugtrack.javascript.browser', type: 'string' },
+            'bugtrack.sdk.version': { value: expect.any(String), type: 'string' },
+            'bugtrack.timestamp.sequence': { value: expect.any(Number), type: 'integer' },
+            'bugtrack.message.template': { value: 'Object: {}', type: 'string' },
+            'bugtrack.message.parameter.0': { value: '{"key":"value","nested":{"prop":123}}', type: 'string' },
+          },
+        },
+        {
+          timestamp: expect.any(Number),
+          level: 'info',
+          severity_number: 10,
+          trace_id: expect.any(String),
+          body: 'Array: [1,2,3,"string"]',
+          attributes: {
+            'bugtrack.origin': { value: 'auto.log.console', type: 'string' },
+            'bugtrack.sdk.name': { value: 'bugtrack.javascript.browser', type: 'string' },
+            'bugtrack.sdk.version': { value: expect.any(String), type: 'string' },
+            'bugtrack.timestamp.sequence': { value: expect.any(Number), type: 'integer' },
+            'bugtrack.message.template': { value: 'Array: {}', type: 'string' },
+            'bugtrack.message.parameter.0': { value: [1, 2, 3, 'string'], type: 'array' },
+          },
+        },
+        {
+          timestamp: expect.any(Number),
+          level: 'info',
+          severity_number: 10,
+          trace_id: expect.any(String),
+          body: 'Mixed: prefix {"obj":true} [4,5,6] suffix',
+          attributes: {
+            'bugtrack.origin': { value: 'auto.log.console', type: 'string' },
+            'bugtrack.sdk.name': { value: 'bugtrack.javascript.browser', type: 'string' },
+            'bugtrack.sdk.version': { value: expect.any(String), type: 'string' },
+            'bugtrack.timestamp.sequence': { value: expect.any(Number), type: 'integer' },
+            'bugtrack.message.template': { value: 'Mixed: {} {} {} {}', type: 'string' },
+            'bugtrack.message.parameter.0': { value: 'prefix', type: 'string' },
+            'bugtrack.message.parameter.1': { value: '{"obj":true}', type: 'string' },
+            'bugtrack.message.parameter.2': { value: [4, 5, 6], type: 'array' },
+            'bugtrack.message.parameter.3': { value: 'suffix', type: 'string' },
+          },
+        },
+        {
+          timestamp: expect.any(Number),
+          level: 'info',
+          severity_number: 10,
+          trace_id: expect.any(String),
+          body: '',
+          attributes: {
+            'bugtrack.origin': { value: 'auto.log.console', type: 'string' },
+            'bugtrack.sdk.name': { value: 'bugtrack.javascript.browser', type: 'string' },
+            'bugtrack.sdk.version': { value: expect.any(String), type: 'string' },
+            'bugtrack.timestamp.sequence': { value: expect.any(Number), type: 'integer' },
+          },
+        },
+        {
+          timestamp: expect.any(Number),
+          level: 'info',
+          severity_number: 10,
+          trace_id: expect.any(String),
+          body: 'String substitution %s %d test 42',
+          attributes: {
+            'bugtrack.origin': { value: 'auto.log.console', type: 'string' },
+            'bugtrack.sdk.name': { value: 'bugtrack.javascript.browser', type: 'string' },
+            'bugtrack.sdk.version': { value: expect.any(String), type: 'string' },
+            'bugtrack.timestamp.sequence': { value: expect.any(Number), type: 'integer' },
+          },
+        },
+        {
+          timestamp: expect.any(Number),
+          level: 'info',
+          severity_number: 10,
+          trace_id: expect.any(String),
+          body: 'Object substitution %o {"key":"value"}',
+          attributes: {
+            'bugtrack.origin': { value: 'auto.log.console', type: 'string' },
+            'bugtrack.sdk.name': { value: 'bugtrack.javascript.browser', type: 'string' },
+            'bugtrack.sdk.version': { value: expect.any(String), type: 'string' },
+            'bugtrack.timestamp.sequence': { value: expect.any(Number), type: 'integer' },
+          },
+        },
+        {
+          timestamp: expect.any(Number),
+          level: 'info',
+          severity_number: 10,
+          trace_id: expect.any(String),
+          body: 'first 0 1 2',
+          attributes: {
+            'bugtrack.origin': { value: 'auto.log.console', type: 'string' },
+            'bugtrack.sdk.name': { value: 'bugtrack.javascript.browser', type: 'string' },
+            'bugtrack.sdk.version': { value: expect.any(String), type: 'string' },
+            'bugtrack.timestamp.sequence': { value: expect.any(Number), type: 'integer' },
+            'bugtrack.message.template': { value: 'first {} {} {}', type: 'string' },
+            'bugtrack.message.parameter.0': { value: 0, type: 'integer' },
+            'bugtrack.message.parameter.1': { value: 1, type: 'integer' },
+            'bugtrack.message.parameter.2': { value: 2, type: 'integer' },
+          },
+        },
+        {
+          timestamp: expect.any(Number),
+          level: 'info',
+          severity_number: 10,
+          trace_id: expect.any(String),
+          body: 'hello true null undefined',
+          attributes: {
+            'bugtrack.origin': { value: 'auto.log.console', type: 'string' },
+            'bugtrack.sdk.name': { value: 'bugtrack.javascript.browser', type: 'string' },
+            'bugtrack.sdk.version': { value: expect.any(String), type: 'string' },
+            'bugtrack.timestamp.sequence': { value: expect.any(Number), type: 'integer' },
+            'bugtrack.message.template': { value: 'hello {} {} {}', type: 'string' },
+            'bugtrack.message.parameter.0': { value: true, type: 'boolean' },
+            'bugtrack.message.parameter.1': { value: 'null', type: 'string' },
+            'bugtrack.message.parameter.2': { value: '', type: 'string' },
+          },
+        },
+      ],
+    },
+  ]);
+});

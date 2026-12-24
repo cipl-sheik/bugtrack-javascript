@@ -1,0 +1,37 @@
+{
+  "name": "@bugtrack/node-cpu-profiler",
+  "version": "2.5.0",
+  "description": "Binaries for BugTrack Node Profiling",
+  "repository": "git://github.com/bugtrack/bugtrack-javascript.git",
+  "homepage": "https://github.com/bugtrack/bugtrack-javascript/tree/main/packages/profiling-node",
+  "author": "BugTrack",
+  "license": "MIT",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "/lib",
+    "/bindings",
+    "/binding.gyp",
+    "package.json",
+    "/scripts/binaries.js",
+    "/scripts/check-build.js",
+    "/scripts/copy-target.js"
+  ],
+  "scripts": {
+    "install": "node scripts/check-build.js"
+  },
+  "dependencies": {
+    "detect-libc": "^2.0.3"
+  },
+  "sideEffects": false,
+  "volta": {
+    "node": "24.22.1",
+    "yarn": "1.22.22"
+  }
+}

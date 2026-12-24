@@ -1,0 +1,7 @@
+export const bugtrackConfig = {
+  telemetry: false,
+  authToken: "fake-auth",
+  org: "fake-org",
+  project: "fake-project",
+  release: { create: false },
+};

@@ -1,0 +1,87 @@
+import type { NitroShouldHandleError, NitroShouldHandleTaskError } from './nitroTypes';
+export interface NitroIntegrationOptions {
+    /**
+     * Create `middleware` spans for h3 middleware.
+     *
+     * @default true
+     */
+    middleware?: boolean;
+    /**
+     * Set `Server-Timing` response headers carrying the current `bugtrack-trace`/`baggage`, so the browser
+     * SDK can connect a pageload trace to the backend trace.
+     *
+     * @default true
+     */
+    serverTiming?: boolean;
+    /**
+     * Create cache spans for unstorage operations.
+     *
+     * @default true
+     */
+    storage?: boolean;
+    /**
+     * Callback deciding whether an error that reaches Nitro's `error` hook should be captured and sent to BugTrack.
+     * Not read by `@bugtrack/nuxt` yet.
+     * The second argument is Nitro's error context, with the request `event` when the error came from a request.
+     * An error thrown in a route arrives wrapped in h3's `HTTPError`, with the thrown error in `cause`.
+     *
+     * By default, all errors are sent except h3 `HTTPError`s with a 3xx or 4xx status that the app throws.
+     * h3's wrapper copies the status of the thrown error and has `unhandled: true`, so the wrapper is sent.
+     * Errors thrown by Nitro tasks go to `shouldHandleTaskError` instead, unless they propagate out of a request handler.
+     *
+     * Set to `false` to turn off BugTrack's capture of these errors; you can then capture them yourself with
+     * `BugTrack.captureException`.
+     *
+     * @example
+     *
+     * ```javascript
+     * import { HTTPError } from 'nitro/h3';
+     *
+     * BugTrack.init({
+     *   integrations: [
+     *     BugTrack.nitroIntegration({
+     *       shouldHandleError(error) {
+     *         return !HTTPError.isError(error) || error.status >= 500;
+     *       },
+     *     }),
+     *   ],
+     * });
+     * ```
+     */
+    shouldHandleError?: NitroShouldHandleError;
+    /**
+     * Callback deciding whether an error thrown by a Nitro task should be captured and sent to BugTrack.
+     * The second argument is Nitro's task event, with the task's `name`, `payload` and `context`.
+     *
+     * By default, all task errors are sent.
+     *
+     * Set to `false` to turn off BugTrack's capture of task errors; you can then capture them yourself with
+     * `BugTrack.captureException`.
+     *
+     * A task error that propagates out of a request handler, for example from a `runTask()` call whose rejection is not
+     * caught, also reaches Nitro's `error` hook, where `shouldHandleError` decides whether to send it.
+     *
+     * @example
+     *
+     * ```javascript
+     * BugTrack.init({
+     *   integrations: [
+     *     BugTrack.nitroIntegration({
+     *       shouldHandleTaskError(error, task) {
+     *         return task.name !== 'cache:warm';
+     *       },
+     *     }),
+     *   ],
+     * });
+     * ```
+     */
+    shouldHandleTaskError?: NitroShouldHandleTaskError;
+}
+/**
+ * Adds tracing for Nitro apps (`h3` >=2.0.0-0), covering requests, middleware and cache operations, and continues
+ * server traces in the browser. Errors are captured by the Nitro plugin of `@bugtrack/nitro` or `@bugtrack/nuxt`.
+ */
+export declare const nitroIntegration: (options?: NitroIntegrationOptions | undefined) => import("@bugtrack/core").Integration & {
+    name: "Nitro";
+};
+//# sourceMappingURL=index.d.ts.map

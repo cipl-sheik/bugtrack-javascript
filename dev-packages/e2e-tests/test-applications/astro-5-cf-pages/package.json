@@ -1,0 +1,27 @@
+{
+  "name": "astro-5-cf-pages",
+  "type": "module",
+  "version": "0.0.1",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "wrangler pages dev ./dist --port 3030",
+    "test:build": "pnpm install && pnpm build",
+    "test:assert": "TEST_ENV=production playwright test"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "^12.6.12",
+    "@playwright/test": "1.64.1",
+    "@bugtrack-internal/test-utils": "file:../../packed/bugtrack-internal-test-utils-packed.tgz",
+    "@bugtrack/astro": "file:../../packed/bugtrack-astro-packed.tgz",
+    "@bugtrack/cloudflare": "file:../../packed/bugtrack-cloudflare-packed.tgz",
+    "astro": "^5.17.1"
+  },
+  "devDependencies": {
+    "@bugtrack/conventions": "0.39.0",
+    "wrangler": "^4.63.0"
+  },
+  "bugtrackTest": {
+    "needs-browser": false
+  }
+}

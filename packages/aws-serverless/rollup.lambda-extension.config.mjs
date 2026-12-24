@@ -1,0 +1,15 @@
+import { makeBaseBundleConfig } from '@bugtrack-internal/rollup-utils';
+
+export default [
+  makeBaseBundleConfig({
+    bundleType: 'lambda-extension',
+    entrypoints: ['src/lambda-extension/index.ts'],
+    outputFileBase: 'index.mjs',
+    packageSpecificConfig: {
+      output: {
+        dir: 'build/lambda-extension',
+        sourcemap: false,
+      },
+    },
+  }),
+];

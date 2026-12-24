@@ -1,0 +1,6 @@
+{
+  "imports": {
+    "@bugtrack/deno/import": "./node_modules/@bugtrack/deno/build/import.mjs"
+  },
+  "nodeModulesDir": "manual"
+}

@@ -1,0 +1,22 @@
+import * as http from 'http';
+import * as BugTrack from '@bugtrack/node';
+
+// eslint-disable-next-line @typescript-eslint/no-floating-promises
+BugTrack.startSpan({ name: 'test_transaction' }, async () => {
+  await makeHttpRequest(`${process.env.SERVER_URL}/api/v0/users?id=1#fragment`);
+});
+
+function makeHttpRequest(url) {
+  return new Promise(resolve => {
+    http
+      .request(url, httpRes => {
+        httpRes.on('data', () => {
+          // we don't care about data
+        });
+        httpRes.on('end', () => {
+          resolve();
+        });
+      })
+      .end();
+  });
+}

@@ -1,0 +1,42 @@
+{
+  "name": "fastify-5",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/main.js",
+    "start:bun": "bun dist/main.js",
+    "start:deno": "deno run -A --preload=@bugtrack/deno/import --preload=./src/instrument.ts src/main.ts",
+    "test": "playwright test",
+    "clean": "npx rimraf node_modules pnpm-lock.yaml",
+    "test:build": "pnpm install && pnpm build",
+    "test:assert": "pnpm test"
+  },
+  "dependencies": {
+    "@bugtrack/bun": "file:../../packed/bugtrack-bun-packed.tgz",
+    "@bugtrack/deno": "file:../../packed/bugtrack-deno-packed.tgz",
+    "@bugtrack/node": "file:../../packed/bugtrack-node-packed.tgz",
+    "@types/node": "^18.19.1",
+    "fastify": "^5.7.0",
+    "typescript": "5.6.3"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.1",
+    "@bugtrack-internal/test-utils": "file:../../packed/bugtrack-internal-test-utils-packed.tgz",
+    "@bugtrack/core": "file:../../packed/bugtrack-core-packed.tgz"
+  },
+  "bugtrackTest": {
+    "needs-browser": false,
+    "variants": [
+      {
+        "runtime": "bun",
+        "bun-version": "1.4.5",
+        "label": "fastify-5 (bun)"
+      },
+      {
+        "runtime": "deno",
+        "label": "fastify-5 (deno)"
+      }
+    ]
+  }
+}

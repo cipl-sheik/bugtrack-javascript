@@ -1,0 +1,23 @@
+{
+  "name": "@bugtrack-internal/ts5.0-test",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "build:types": "pnpm run type-check",
+    "ts-version": "tsc --version",
+    "type-check": "tsc --project tsconfig.json",
+    "test:build": "pnpm install && pnpm run build:types",
+    "test:assert": "pnpm -v"
+  },
+  "devDependencies": {
+    "typescript": "5.0.2",
+    "@types/node": "^18.19.1"
+  },
+  "dependencies": {
+    "@bugtrack/browser": "file:../../packed/bugtrack-browser-packed.tgz",
+    "@bugtrack/core": "file:../../packed/bugtrack-core-packed.tgz",
+    "@bugtrack/node": "file:../../packed/bugtrack-node-packed.tgz",
+    "@bugtrack/replay": "file:../../packed/bugtrack-replay-packed.tgz",
+    "@bugtrack/wasm": "file:../../packed/bugtrack-wasm-packed.tgz"
+  }
+}

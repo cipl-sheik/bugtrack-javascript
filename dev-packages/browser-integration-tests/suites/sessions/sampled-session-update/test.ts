@@ -1,0 +1,53 @@
+import { expect } from '@playwright/test';
+import { bugtrackTest } from '../../../utils/fixtures';
+import { startCountingEnvelopes, waitForSession } from '../../../utils/helpers';
+
+bugtrackTest(
+  'marks session as unhandled when unhandled error is sampled out by sampleRate',
+  async ({ getLocalTestUrl, page }) => {
+    const url = await getLocalTestUrl({ testDir: __dirname });
+
+    const pageloadSessionPromise = waitForSession(page, s => !!s.init && s.status === 'ok');
+    await page.goto(url);
+    const pageloadSession = await pageloadSessionPromise;
+
+    const updatedSessionPromise = waitForSession(page, s => !s.init && s.status !== 'ok');
+    const getErrorCount = startCountingEnvelopes(page, 'event');
+    await page.locator('#throw-error').click();
+    const updatedSession = await updatedSessionPromise;
+    await page.evaluate('window.BugTrack.getClient().flush()');
+
+    // The error event is not sent — it was sampled out
+    expect(getErrorCount()).toBe(0);
+
+    // But the session update is still sent, reflecting the crash
+    expect(updatedSession.sid).toBe(pageloadSession.sid);
+    expect(updatedSession.errors).toBe(1);
+    expect(updatedSession.status).toBe('unhandled');
+  },
+);
+
+bugtrackTest(
+  'marks session as errored when handled exception is sampled out by sampleRate',
+  async ({ getLocalTestUrl, page }) => {
+    const url = await getLocalTestUrl({ testDir: __dirname });
+
+    const pageloadSessionPromise = waitForSession(page, s => !!s.init && s.status === 'ok');
+    await page.goto(url);
+    const pageloadSession = await pageloadSessionPromise;
+
+    const updatedSessionPromise = waitForSession(page, s => !s.init);
+    const getErrorCount = startCountingEnvelopes(page, 'event');
+    await page.locator('#capture-exception').click();
+    const updatedSession = await updatedSessionPromise;
+    await page.evaluate('window.BugTrack.getClient().flush()');
+
+    // The error event is not sent — it was sampled out
+    expect(getErrorCount()).toBe(0);
+
+    // But the session update is still sent, recording the error
+    expect(updatedSession.sid).toBe(pageloadSession.sid);
+    expect(updatedSession.errors).toBe(1);
+    expect(updatedSession.status).toBe('ok');
+  },
+);

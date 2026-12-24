@@ -1,0 +1,90 @@
+import { expect } from '@playwright/test';
+import type * as BugTrack from '@bugtrack/browser';
+import { bugtrackTest } from '../../../utils/fixtures';
+import { envelopeRequestParser, waitForErrorRequest, waitForSession } from '../../../utils/helpers';
+
+bugtrackTest('starts a session on pageload with page lifecycle (default).', async ({ getLocalTestUrl, page }) => {
+  const url = await getLocalTestUrl({ testDir: __dirname });
+
+  const sessionPromise = waitForSession(page, s => !!s.init && s.status === 'ok');
+  await page.goto(url);
+  const session = await sessionPromise;
+
+  expect(session).toBeDefined();
+  expect(session).toEqual({
+    attrs: {
+      environment: 'production',
+      ip_address: '{{auto}}',
+      release: '0.1',
+      user_agent: expect.any(String),
+    },
+    errors: 0,
+    init: true,
+    sid: expect.any(String),
+    started: expect.any(String),
+    status: 'ok',
+    timestamp: expect.any(String),
+  });
+});
+
+bugtrackTest(
+  "doesn't start a new session on pushState navigation with page lifecycle (default).",
+  async ({ getLocalTestUrl, page }) => {
+    const url = await getLocalTestUrl({ testDir: __dirname });
+
+    const pageloadSessionPromise = waitForSession(page, session => !!session.init);
+    const eventsPromise = waitForErrorRequest(page, e => e.message === 'Test error from manual session');
+
+    await page.goto(url);
+    const pageloadSession = await pageloadSessionPromise;
+
+    const nextSessionPromise = waitForSession(page, session => !!session.init && session.sid !== pageloadSession.sid);
+
+    await page.locator('#navigate').click();
+    await page.locator('#navigate').click();
+    await page.locator('#navigate').click();
+
+    // Starting a session manually should create a different session.
+    await page.locator('#manual-session').click();
+    const manualSessionId = await page.evaluate(
+      () => (window as unknown as { BugTrack: typeof BugTrack }).BugTrack.getIsolationScope().getSession()?.sid,
+    );
+
+    // If a navigation started a session, that one would be sent first.
+    const nextSession = await nextSessionPromise;
+    expect(nextSession.sid).toBe(manualSessionId);
+
+    const event = envelopeRequestParser(await eventsPromise);
+    expect(event).toEqual(
+      expect.objectContaining({
+        level: 'error',
+        message: 'Test error from manual session',
+      }),
+    );
+  },
+);
+
+bugtrackTest('Updates the session when an error is thrown', async ({ getLocalTestUrl, page }) => {
+  const url = await getLocalTestUrl({ testDir: __dirname });
+
+  const initialSessionPromise = waitForSession(page, s => !!s.init && s.status === 'ok');
+  await page.goto(url);
+  const initialSession = await initialSessionPromise;
+
+  // for good measure, throw in a few navigations
+  await page.locator('#navigate').click();
+  await page.locator('#navigate').click();
+  await page.locator('#navigate').click();
+
+  const updatedSessionPromise = waitForSession(page, s => !s.init && s.status !== 'ok');
+  await page.locator('#error').click();
+  const updatedSession = await updatedSessionPromise;
+
+  expect(updatedSession).toEqual({
+    ...initialSession,
+    errors: 1,
+    init: false,
+    status: 'unhandled',
+    timestamp: expect.any(String),
+  });
+});

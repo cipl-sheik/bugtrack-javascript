@@ -1,0 +1,10 @@
+---
+import * as BugTrack from '@bugtrack/astro';
+import Layout from '../layouts/Layout.astro';
+
+BugTrack.logger.info('astro-6 server log', { 'e2e.attr': 'value' });
+---
+
+<Layout title="Log">
+  <h1>Log sent</h1>
+</Layout>

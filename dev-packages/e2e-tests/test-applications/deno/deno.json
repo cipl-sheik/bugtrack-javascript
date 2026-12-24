@@ -1,0 +1,16 @@
+{
+  "imports": {
+    "@bugtrack/deno": "npm:@bugtrack/deno",
+    "@bugtrack/deno/import": "./node_modules/@bugtrack/deno/build/import.mjs",
+    "@bugtrack/core": "npm:@bugtrack/core",
+    "@opentelemetry/api": "npm:@opentelemetry/api@^1.9.0",
+    "ai": "npm:ai@^3.0.0",
+    "ai/test": "npm:ai@^3.0.0/test",
+    "ioredis": "npm:ioredis@^5.11.0",
+    "mysql": "npm:mysql@2.18.1",
+    "pg": "npm:pg@8.16.0",
+    "redis": "npm:redis@^5.12.0",
+    "zod": "npm:zod@^3.22.4"
+  },
+  "nodeModulesDir": "manual"
+}

@@ -1,0 +1,5 @@
+minimumReleaseAge: 0
+overrides:
+  '@bugtrack/bundler-plugins': 'file:../../../../packages/bundler-plugins/bugtrack-bundler-plugins-11.29.0.tgz'
+  '@bugtrack/core': 'file:../../../../packages/core/bugtrack-core-11.29.0.tgz'
+  'bugtrack': 'file:../bugtrack-stub'

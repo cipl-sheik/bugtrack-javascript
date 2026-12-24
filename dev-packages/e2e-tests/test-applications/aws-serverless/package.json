@@ -1,0 +1,22 @@
+{
+  "name": "aws-serverless",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "test": "playwright test",
+    "clean": "npx rimraf node_modules pnpm-lock.yaml",
+    "test:pull-sam-image": "./pull-sam-image.sh",
+    "test:build": "pnpm test:pull-sam-image && pnpm install",
+    "test:assert": "pnpm test"
+  },
+  "devDependencies": {
+    "@aws-sdk/client-lambda": "^3.863.0",
+    "@playwright/test": "1.64.1",
+    "@bugtrack-internal/test-utils": "file:../../packed/bugtrack-internal-test-utils-packed.tgz",
+    "@bugtrack/aws-serverless": "file:../../packed/bugtrack-aws-serverless-packed.tgz",
+    "aws-cdk-lib": "^2.210.0",
+    "constructs": "^10.4.2",
+    "rimraf": "^6.1.6"
+  }
+}

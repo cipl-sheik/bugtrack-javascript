@@ -1,0 +1,54 @@
+{
+  "name": "@bugtrack/rrweb-types",
+  "version": "2.48.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "rrweb",
+    "rrweb-types"
+  ],
+  "homepage": "https://github.com/rrweb-io/rrweb/tree/main/packages/@rrweb/types#readme",
+  "bugs": {
+    "url": "https://github.com/rrweb-io/rrweb/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rrweb-io/rrweb.git"
+  },
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/rrweb-types.umd.cjs",
+  "module": "./dist/rrweb-types.js",
+  "typings": "dist/index.d.ts",
+  "typesVersions": {
+    "<3.9": {
+      "dist/index.d.ts": [
+        "dist/ts3.8/index.d.ts"
+      ]
+    }
+  },
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/rrweb-types.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/rrweb-types.umd.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "package.json"
+  ],
+  "dependencies": {
+    "@bugtrack/rrweb-snapshot": "2.48.2",
+    "@types/css-font-loading-module": "0.0.7"
+  },
+  "browserslist": [
+    "supports es6-class"
+  ]
+}

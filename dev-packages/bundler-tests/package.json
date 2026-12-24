@@ -1,0 +1,49 @@
+{
+  "name": "@bugtrack-internal/bundler-tests",
+  "version": "11.29.0",
+  "description": "Bundler tests for BugTrack Browser SDK",
+  "repository": "git://github.com/bugtrack/bugtrack-javascript.git",
+  "homepage": "https://github.com/bugtrack/bugtrack-javascript/tree/master/packages/bundler-tests",
+  "author": "BugTrack",
+  "license": "MIT",
+  "private": true,
+  "main": "./index.mjs",
+  "scripts": {
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@rollup/plugin-node-resolve": "^16.0.3",
+    "@bugtrack/astro": "11.29.0",
+    "@bugtrack/browser": "11.29.0",
+    "@bugtrack/bun": "11.29.0",
+    "@bugtrack/cloudflare": "11.29.0",
+    "@bugtrack/deno": "11.29.0",
+    "@bugtrack/nextjs": "11.29.0",
+    "@bugtrack/nitro": "11.29.0",
+    "@bugtrack/node": "11.29.0",
+    "@bugtrack/nuxt": "11.29.0",
+    "@bugtrack/react-router": "11.29.0",
+    "@bugtrack/remix": "11.29.0",
+    "@bugtrack/solid": "11.29.0",
+    "@bugtrack/solidstart": "11.29.0",
+    "@bugtrack/sveltekit": "11.29.0",
+    "@bugtrack/tanstackstart-react": "11.29.0",
+    "@bugtrack/vercel-edge": "11.29.0",
+    "@vercel/nft": "^1.11.16",
+    "rollup": "^4.60.3",
+    "vite": "^8.4.1",
+    "vitest": "^4.1.12",
+    "webpack": "^5.112.2"
+  },
+  "type": "module",
+  "nx": {
+    "targets": {
+      "test": {
+        "dependsOn": [
+          "^build:transpile",
+          "^build:types"
+        ]
+      }
+    }
+  }
+}

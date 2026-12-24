@@ -1,0 +1,153 @@
+/**
+ * @vitest-environment jsdom
+ *
+ * Tests for the `@bugtrack/react/react-router` entry point, which pulls the required React Router hooks
+ * directly from `react` / `react-router` so `reactRouterBrowserTracingIntegration()` can be used
+ * without passing them in.
+ */
+import { createTransport, getCurrentScope, setCurrentClient } from '@bugtrack/core';
+import { BUGTRACK_SEGMENT_NAME_SOURCE, URL_TEMPLATE, BUGTRACK_OP, BUGTRACK_ORIGIN } from '@bugtrack/conventions/attributes';
+import { fireEvent, render } from '@testing-library/react';
+import * as React from 'react';
+import { MemoryRouter, Route, Routes, useNavigate } from 'react-router';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { BrowserClient } from '../src';
+import { allRoutes } from '../src/reactrouter-compat-utils/instrumentation';
+import { reactRouterBrowserTracingIntegration, wrapReactRouterRouting } from '../src/react-router';
+
+const mockStartBrowserTracingPageLoadSpan = vi.fn();
+const mockStartBrowserTracingNavigationSpan = vi.fn();
+
+vi.mock('@bugtrack/browser', async requireActual => {
+  const actual = (await requireActual()) as any;
+  return {
+    ...actual,
+    startBrowserTracingNavigationSpan: (...args: unknown[]) => {
+      mockStartBrowserTracingNavigationSpan(...args);
+      return actual.startBrowserTracingNavigationSpan(...args);
+    },
+    startBrowserTracingPageLoadSpan: (...args: unknown[]) => {
+      mockStartBrowserTracingPageLoadSpan(...args);
+      return actual.startBrowserTracingPageLoadSpan(...args);
+    },
+  };
+});
+
+function createMockBrowserClient(): BrowserClient {
+  return new BrowserClient({
+    integrations: [],
+    tracesSampleRate: 1,
+    transport: () => createTransport({ recordDroppedEvent: () => undefined }, _ => Promise.resolve({})),
+    stackParser: () => [],
+  });
+}
+
+describe('@bugtrack/react/react-router', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    getCurrentScope().setClient(undefined);
+    allRoutes.clear();
+  });
+
+  it.each([
+    ['/clubs/%ED%95%9C%EA%B8%80', 'non-ASCII, what a browser holds for `/clubs/한글`'],
+    ['/clubs/%2541', 'still looks percent-encoded after decoding (`%41`)'],
+    ['/clubs/100%25', 'not valid percent-encoding after decoding (`100%`)'],
+  ])('parameterizes a pageload whose pathname has a percent-encoded parameter (%s: %s)', pathname => {
+    const client = createMockBrowserClient();
+    setCurrentClient(client);
+
+    client.addIntegration(reactRouterBrowserTracingIntegration());
+
+    const BugTrackRoutes = wrapReactRouterRouting(Routes);
+
+    render(
+      <MemoryRouter initialEntries={[pathname]}>
+        <BugTrackRoutes>
+          <Route path="/" element={<div>Home</div>} />
+          <Route path="/clubs/:clubId" element={<div>Club</div>} />
+        </BugTrackRoutes>
+      </MemoryRouter>,
+    );
+
+    expect(mockStartBrowserTracingPageLoadSpan).toHaveBeenCalledTimes(1);
+    expect(getCurrentScope().getScopeData().transactionName).toEqual('/clubs/:clubId');
+  });
+
+  it('parameterizes a navigation whose pathname has a percent-encoded parameter', () => {
+    const client = createMockBrowserClient();
+    setCurrentClient(client);
+
+    client.addIntegration(reactRouterBrowserTracingIntegration());
+
+    const BugTrackRoutes = wrapReactRouterRouting(Routes);
+
+    function Home(): React.ReactElement {
+      const navigate = useNavigate();
+      return (
+        <button type="button" onClick={() => navigate('/clubs/%ED%95%9C%EA%B8%80')}>
+          to club
+        </button>
+      );
+    }
+
+    const { getByText } = render(
+      <MemoryRouter initialEntries={['/']}>
+        <BugTrackRoutes>
+          <Route path="/" element={<Home />} />
+          <Route path="/clubs/:clubId" element={<div>Club</div>} />
+        </BugTrackRoutes>
+      </MemoryRouter>,
+    );
+
+    fireEvent.click(getByText('to club'));
+
+    expect(mockStartBrowserTracingNavigationSpan).toHaveBeenCalledTimes(1);
+    expect(mockStartBrowserTracingNavigationSpan).toHaveBeenLastCalledWith(expect.any(BrowserClient), {
+      name: '/clubs/:clubId',
+      attributes: {
+        [BUGTRACK_SEGMENT_NAME_SOURCE]: 'route',
+        [URL_TEMPLATE]: '/clubs/:clubId',
+        [BUGTRACK_OP]: 'navigation',
+        [BUGTRACK_ORIGIN]: 'auto.navigation.react.reactrouter',
+      },
+    });
+  });
+
+  it('forwards options, e.g. `instrumentPageLoad: false`', () => {
+    const client = createMockBrowserClient();
+    setCurrentClient(client);
+
+    client.addIntegration(reactRouterBrowserTracingIntegration({ instrumentPageLoad: false }));
+
+    const BugTrackRoutes = wrapReactRouterRouting(Routes);
+
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <BugTrackRoutes>
+          <Route path="/" element={<div>Home</div>} />
+        </BugTrackRoutes>
+      </MemoryRouter>,
+    );
+
+    expect(mockStartBrowserTracingPageLoadSpan).toHaveBeenCalledTimes(0);
+  });
+
+  it('renders uninstrumented (no spans, no crash) when the integration is not set up', () => {
+    // No client / integration - the wrapper has no client config to read, so it must fall back to
+    // rendering the plain routes without instrumenting.
+    const BugTrackRoutes = wrapReactRouterRouting(Routes);
+
+    const { getByText } = render(
+      <MemoryRouter initialEntries={['/']}>
+        <BugTrackRoutes>
+          <Route path="/" element={<div>Home</div>} />
+        </BugTrackRoutes>
+      </MemoryRouter>,
+    );
+
+    expect(getByText('Home')).toBeDefined();
+    expect(mockStartBrowserTracingPageLoadSpan).not.toHaveBeenCalled();
+    expect(mockStartBrowserTracingNavigationSpan).not.toHaveBeenCalled();
+  });
+});

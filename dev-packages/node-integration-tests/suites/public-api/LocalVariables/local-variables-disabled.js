@@ -1,0 +1,28 @@
+/* eslint-disable no-unused-vars */
+const BugTrack = require('@bugtrack/node');
+const { loggingTransport } = require('@bugtrack-internal/node-integration-tests');
+const { waitForLocalVariables } = require('./wait-for-local-variables');
+
+BugTrack.init({
+  dsn: 'https://public@dsn.ingest.bugtrack.io/1337',
+  includeLocalVariables: true,
+  dataCollection: { stackFrameVariables: false },
+  transport: loggingTransport,
+});
+
+process.on('uncaughtException', () => {
+  // do nothing - this will prevent the Error below from closing this process
+});
+
+function one(name) {
+  const keepVar = 'keep me';
+
+  throw new Error('Enough!');
+}
+
+void waitForLocalVariables().then(() => {
+  // Thrown from a timer so it stays an uncaught exception instead of an unhandled rejection
+  setTimeout(() => {
+    one('some name');
+  });
+});

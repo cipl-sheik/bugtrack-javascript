@@ -1,0 +1,35 @@
+{
+  "name": "nuxt-3",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "start": "node .output/server/index.mjs",
+    "start:import": "node --import ./.output/server/bugtrack.server.config.mjs .output/server/index.mjs",
+    "clean": "npx nuxi cleanup",
+    "test": "playwright test",
+    "test:build": "pnpm install && pnpm build",
+    "test:build-canary": "pnpm add nuxt@npm:nuxt-nightly@3x && pnpm add nitropack@npm:nitropack-nightly@latest && pnpm install --force && pnpm build",
+    "test:assert": "pnpm test"
+  },
+  "dependencies": {
+    "@bugtrack/nuxt": "file:../../packed/bugtrack-nuxt-packed.tgz",
+    "@bugtrack/core": "file:../../packed/bugtrack-core-packed.tgz",
+    "nuxt": "^3.14.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.1",
+    "@bugtrack-internal/test-utils": "file:../../packed/bugtrack-internal-test-utils-packed.tgz"
+  },
+  "bugtrackTest": {
+    "canaryVariants": [
+      {
+        "build-command": "pnpm test:build-canary",
+        "label": "nuxt-3 (canary)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+import { expect } from "vitest";
+import { test } from "./utils";
+
+test(import.meta.url, ({ runBundler, readOutputFiles }) => {
+  runBundler();
+  expect(readOutputFiles()).toMatchInlineSnapshot(`
+    {
+      "basic.js": "!function() {
+      try {
+        var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof window ? window : "undefined" != typeof global ? global : "undefined" != typeof self ? self : {};
+        var n = new e.Error().stack;
+        n && (e._bugtrackDebugIds = e._bugtrackDebugIds || {}, e._bugtrackDebugIds[n] = "00000000-0000-0000-0000-000000000000", e._bugtrackDebugIdIdentifier = "bugtrack-dbid-00000000-0000-0000-0000-000000000000");
+      } catch (e2) {
+      }
+    }();
+    console.log("hello world");
+    ",
+    }
+  `);
+});

@@ -1,0 +1,37 @@
+import {
+  BUGTRACK_SEGMENT_NAME_SOURCE,
+  HTTP_METHOD,
+  HTTP_REQUEST_METHOD,
+  HTTP_ROUTE,
+  BUGTRACK_OP,
+} from '@bugtrack/conventions/attributes';
+import { getActiveSpan, getRootSpan, spanToJSON } from '@bugtrack/core';
+
+/**
+ * Set the `http.route` attribute on the root HTTP server span for the current trace.
+ *
+ * No-op when there is no active span, no root span, or the root span is not an
+ * `http.server` span — so framework instrumentations can call this unconditionally
+ * without risking attribute pollution on non-HTTP root spans.
+ */
+export function setHttpServerSpanRouteAttribute(route: string): void {
+  const activeSpan = getActiveSpan();
+  if (!activeSpan) {
+    return;
+  }
+  const rootSpan = getRootSpan(activeSpan);
+  if (!rootSpan) {
+    return;
+  }
+
+  const attributes = spanToJSON(rootSpan).attributes;
+  if (attributes[BUGTRACK_OP] !== 'http.server') {
+    return;
+  }
+
+  // eslint-disable-next-line typescript/no-deprecated
+  const method = attributes[HTTP_REQUEST_METHOD] || attributes[HTTP_METHOD] || 'GET';
+  rootSpan.setAttribute(HTTP_ROUTE, route);
+  rootSpan.updateName(`${method} ${route}`);
+  rootSpan.setAttribute(BUGTRACK_SEGMENT_NAME_SOURCE, 'route');
+}

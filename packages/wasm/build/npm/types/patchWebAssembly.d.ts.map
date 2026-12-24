@@ -1,0 +1,1 @@
+{"version":3,"file":"patchWebAssembly.d.ts","sources":["../../../src/patchWebAssembly.ts"],"names":[],"mappings":"AAEA,MAAM,MAAM,sBAAsB,GAAG,CAAC,MAAM,EAAE,WAAW,CAAC,MAAM,EAAE,GAAG,EAAE,MAAM,KAAK,IAAI,CAAC;AAmHvF;;;;;GAKG;AACH,wBAAgB,gBAAgB,CAAC,cAAc,EAAE,sBAAsB,GAAG,IAAI,CAI7E;AAUD,gBAAgB;AAChB,wBAAgB,+BAA+B,IAAI,IAAI,CAEtD"}

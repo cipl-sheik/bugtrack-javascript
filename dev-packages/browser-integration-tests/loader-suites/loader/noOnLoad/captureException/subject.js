@@ -1,0 +1,1 @@
+BugTrack.captureException('Test exception');

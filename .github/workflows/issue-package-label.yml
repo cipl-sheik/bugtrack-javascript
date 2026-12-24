@@ -1,0 +1,184 @@
+name: 'Automation: Tag issue with package label'
+
+on:
+  issues:
+    types: [opened]
+
+jobs:
+  add_labels:
+    name: Add package label
+    runs-on: ubuntu-latest
+    if: ${{ !github.event.issue.pull_request }}
+    steps:
+      - name: Get used package from issue body
+        # https://github.com/actions-ecosystem/action-regex-match
+        uses: actions-ecosystem/action-regex-match@v2
+        id: packageName
+        with:
+          # Parse used package from issue body
+          text: ${{ github.event.issue.body }}
+          regex: '### Which SDK are you using\?\n\n(.*)\n\n'
+
+      - name: Map package to issue label
+        # https://github.com/kanga333/variable-mapper
+        uses: kanga333/variable-mapper@v0.3.0
+        id: packageLabel
+        if: steps.packageName.outputs.match != ''
+        with:
+          key: '${{ steps.packageName.outputs.group1 }}'
+          # Note: Since this is handled as a regex, and JSON parse wrangles slashes /, we just use `.` instead
+          # The first matching key wins, so `solidstart` must come before `solid`, which also matches it
+          map: |
+            {
+              "@bugtrack.angular": {
+                "label": "Angular"
+              },
+              "@bugtrack.astro": {
+                "label": "Astro"
+              },
+              "@bugtrack.aws-serverless": {
+                "label": "AWS Lambda"
+              },
+              "@bugtrack.browser": {
+                "label": "Browser"
+              },
+              "@bugtrack.bun": {
+                "label": "Bun"
+              },
+              "@bugtrack.cloudflare.-.hono": {
+                "label": "Hono"
+              },
+              "@bugtrack.cloudflare": {
+                "label": "Cloudflare Workers"
+              },
+              "@bugtrack.deno": {
+                "label": "Deno"
+              },
+              "@bugtrack.effect": {
+                "label": "Effect"
+              },
+              "@bugtrack.elysia": {
+                "label": "Elysia"
+              },
+              "@bugtrack.ember": {
+                "label": "Ember"
+              },
+              "@bugtrack.gatsby": {
+                "label": "Gatsby"
+              },
+              "@bugtrack.google-cloud-serverless": {
+                "label": "Google Cloud Functions"
+              },
+              "@bugtrack.mcp": {
+                "label": "MCP SDK"
+              },
+              "@bugtrack.nestjs": {
+                "label": "Nest.js"
+              },
+              "@bugtrack.nitro": {
+                "label": "Nitro"
+              },
+              "@bugtrack.nextjs": {
+                "label": "Next.js"
+              },
+              "@bugtrack.node.-.express": {
+                "label": "Express"
+              },
+              "@bugtrack.node.-.fastify": {
+                "label": "Fastify"
+              },
+              "@bugtrack.node.-.koa": {
+                "label": "Koa"
+              },
+              "@bugtrack.node.-.hapi": {
+                "label": "Hapi"
+              },
+              "@bugtrack.node": {
+                "label": "Node.js"
+              },
+              "@bugtrack.nuxt": {
+                "label": "Nuxt"
+              },
+              "@bugtrack.react-router": {
+                "label": "React Router Framework"
+              },
+              "@bugtrack.react": {
+                "label": "React"
+              },
+              "@bugtrack.remix": {
+                "label": "Remix"
+              },
+              "@bugtrack.solidstart": {
+                "label": "SolidStart"
+              },
+              "@bugtrack.solid": {
+                "label": "Solid"
+              },
+              "@bugtrack.sveltekit": {
+                "label": "SvelteKit"
+              },
+              "@bugtrack.svelte": {
+                "label": "Svelte"
+              },
+              "@bugtrack.vue": {
+                "label": "Vue"
+              },
+              "@bugtrack.tanstackstart-react": {
+                "label": "Tanstack Start React"
+              },
+              "@bugtrack.wasm": {
+                "label": "WASM"
+              },
+              "@bugtrack.esbuild-plugin": {
+                "label": "Feature: Source Maps"
+              },
+              "@bugtrack.rollup-plugin": {
+                "label": "Feature: Source Maps"
+              },
+              "@bugtrack.vite-plugin": {
+                "label": "Feature: Source Maps"
+              },
+              "@bugtrack.webpack-plugin": {
+                "label": "Feature: Source Maps"
+              },
+              "BugTrack.Browser.Loader": {
+                "label": "Browser"
+              },
+              "BugTrack.Browser.CDN.bundle": {
+                "label": "Browser"
+              }
+            }
+          export_to: output
+
+      - name: Add package label if applicable
+        # Note: We only add the label if the issue is still open
+        if: steps.packageLabel.outputs.label != ''
+        uses: actions-ecosystem/action-add-labels@v1
+        with:
+          labels: ${{ steps.packageLabel.outputs.label }}
+
+      - name: Map additional to issue label
+        # https://github.com/kanga333/variable-mapper
+        uses: kanga333/variable-mapper@v0.3.0
+        id: additionalLabel
+        if: steps.packageName.outputs.match != ''
+        with:
+          key: '${{ steps.packageName.outputs.group1 }}'
+          # Note: Since this is handled as a regex, and JSON parse wrangles slashes /, we just use `.` instead
+          map: |
+            {
+              "BugTrack.Browser.Loader": {
+                "label": "Loader Script"
+              },
+              "BugTrack.Browser.CDN.bundle": {
+                "label": "CDN Bundle"
+              }
+            }
+          export_to: output
+
+      - name: Add additional label if applicable
+        # Note: We only add the label if the issue is still open
+        if: steps.additionalLabel.outputs.label != ''
+        uses: actions-ecosystem/action-add-labels@v1
+        with:
+          labels: ${{ steps.additionalLabel.outputs.label }}

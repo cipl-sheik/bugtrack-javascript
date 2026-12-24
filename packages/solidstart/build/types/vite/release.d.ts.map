@@ -1,0 +1,1 @@
+{"version":3,"file":"release.d.ts","sources":["../../../src/vite/release.ts"],"names":[],"mappings":"AAEA,OAAO,EAAE,KAAK,oBAAoB,EAA6B,MAAM,gBAAgB,CAAC;AAEtF;;;;;GAKG;AACH,wBAAgB,iBAAiB,CAAC,OAAO,EAAE,IAAI,CAAC,oBAAoB,EAAE,SAAS,GAAG,YAAY,CAAC,GAAG,MAAM,GAAG,SAAS,CAUnH;AAED,2EAA2E;AAC3E,wBAAgB,uBAAuB,CAAC,QAAQ,EAAE,MAAM,GAAG,MAAM,CAOhE"}

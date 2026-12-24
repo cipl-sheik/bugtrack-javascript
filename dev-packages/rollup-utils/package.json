@@ -1,0 +1,12 @@
+{
+  "name": "@bugtrack-internal/rollup-utils",
+  "version": "11.29.0",
+  "description": "Rollup utilities used at BugTrack for the BugTrack JavaScript SDK",
+  "repository": "git://github.com/bugtrack/bugtrack-javascript.git",
+  "homepage": "https://github.com/bugtrack/bugtrack-javascript/tree/master/packages/rollup-utils",
+  "author": "BugTrack",
+  "license": "MIT",
+  "private": true,
+  "main": "./index.mjs",
+  "type": "module"
+}

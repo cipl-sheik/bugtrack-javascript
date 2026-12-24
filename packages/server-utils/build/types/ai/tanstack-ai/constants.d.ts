@@ -1,0 +1,9 @@
+export declare const TANSTACK_AI_INTEGRATION_NAME: 'TanStackAI';
+export declare const TANSTACK_AI_ORIGIN = "auto.ai.tanstack_ai";
+export declare const OUTPUT_CHUNK_TYPES: ReadonlySet<unknown>;
+/**
+ * Marks our middleware, so a `chat()` call that already has it does not get a second one.
+ * `Symbol.for`, so that two copies of the SDK in one process see each other's middleware.
+ */
+export declare const TANSTACK_AI_MIDDLEWARE_BRAND: unique symbol;
+//# sourceMappingURL=constants.d.ts.map

@@ -1,0 +1,23 @@
+import * as BugTrack from '@bugtrack/node';
+
+async function run() {
+  const { createApolloServer } = await import('../../apollo-server.mjs');
+  const server = createApolloServer();
+
+  await BugTrack.startSpan(
+    {
+      name: 'Test Transaction',
+      op: 'transaction',
+    },
+    async () => {
+      // Ref: https://www.apollographql.com/docs/apollo-server/testing/testing/#testing-using-executeoperation
+      await server.executeOperation({
+        query: '{hello}',
+      });
+
+      await server.stop();
+    },
+  );
+}
+
+run();

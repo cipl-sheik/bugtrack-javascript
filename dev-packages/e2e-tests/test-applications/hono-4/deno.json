@@ -1,0 +1,9 @@
+{
+  "imports": {
+    "@bugtrack/deno": "npm:@bugtrack/deno",
+    "@bugtrack/core": "npm:@bugtrack/core",
+    "@opentelemetry/api": "npm:@opentelemetry/api@^1.9.0",
+    "hono": "npm:hono@^4.13.1"
+  },
+  "nodeModulesDir": "manual"
+}

@@ -1,0 +1,22 @@
+{
+  "name": "@bugtrack/typescript",
+  "version": "11.29.0",
+  "description": "Typescript configuration used at BugTrack",
+  "repository": "git://github.com/bugtrack/bugtrack-javascript.git",
+  "homepage": "https://github.com/bugtrack/bugtrack-javascript/tree/master/packages/typescript",
+  "author": "BugTrack",
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "tsconfig.json"
+  ],
+  "peerDependencies": {
+    "typescript": "~5.8.0"
+  },
+  "scripts": {
+    "clean": "node ../../scripts/rm.mjs bugtrack-typescript-*.tgz",
+    "build:tarball": "pnpm pack"
+  }
+}
