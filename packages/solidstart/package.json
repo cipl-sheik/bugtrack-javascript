@@ -94,7 +94,7 @@
   "devDependencies": {
     "@bugtrack-internal/rollup-utils": "11.29.0",
     "@bugtrack/browser": "11.29.0",
-    "@solidjs/router": "^1.0.0",
+    "@solidjs/router": "^1.0.3",
     "@solidjs/start": "^1.3.2",
     "@solidjs/testing-library": "0.8.5",
     "@testing-library/jest-dom": "^6.9.1",
