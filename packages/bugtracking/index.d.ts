@@ -22,7 +22,9 @@ export interface BugTrackUser {
 
 export interface ReportContext {
   req?: IncomingMessage;
+  res?: { statusCode?: number; status?: number };
   user?: BugTrackUser | null;
+  status?: number;
 }
 
 export declare const VERSION: string;

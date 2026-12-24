@@ -59,6 +59,8 @@ app.use(bugtrack.requestHandler());
 app.use(bugtrack.errorHandler());
 ```
 
+`requestHandler()` reports HTTP error responses such as 401, 403, 404, and other 400–599 statuses, including responses that are returned without throwing.
+
 ## Manual report
 
 ```js

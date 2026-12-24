@@ -381,6 +381,7 @@ function eventToBugTrackIngest(event) {
 		stacktrace: mapFrames(frames),
 		breadcrumbs: event.breadcrumbs,
 		request: event.request,
+		response: event.contexts?.response,
 		user: event.user,
 		runtime: event.contexts?.runtime || event.contexts?.os,
 		tags: event.tags,

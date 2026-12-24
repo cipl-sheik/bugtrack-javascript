@@ -23,6 +23,7 @@ export interface BugTrackIngestEvent {
     stacktrace?: Array<Record<string, unknown>>;
     breadcrumbs?: unknown;
     request?: unknown;
+    response?: unknown;
     user?: unknown;
     runtime?: unknown;
     tags?: unknown;

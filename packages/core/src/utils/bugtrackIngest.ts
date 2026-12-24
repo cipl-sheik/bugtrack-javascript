@@ -25,6 +25,7 @@ export interface BugTrackIngestEvent {
   stacktrace?: Array<Record<string, unknown>>;
   breadcrumbs?: unknown;
   request?: unknown;
+  response?: unknown;
   user?: unknown;
   runtime?: unknown;
   tags?: unknown;
@@ -155,6 +156,7 @@ export function eventToBugTrackIngest(event: Event): BugTrackIngestEvent {
     stacktrace: mapFrames(frames),
     breadcrumbs: event.breadcrumbs,
     request: event.request,
+    response: event.contexts?.response,
     user: event.user,
     runtime: event.contexts?.runtime || event.contexts?.os,
     tags: event.tags,

@@ -1,9 +1,10 @@
 'use strict';
 
+const http = require('http');
 const sdk = require('@bugtrack/node');
 const { dsnFromBugTrackUrlAndKey } = require('@bugtrack/core');
 
-const VERSION = '1.1.0';
+const VERSION = '1.1.2';
 
 const DEFAULTS = {
   enabled: false,
@@ -89,6 +90,25 @@ function setConfig(patch = {}) {
   return getConfig();
 }
 
+function parseStatus(value) {
+  const status = Number.parseInt(String(value ?? ''), 10);
+  return Number.isFinite(status) ? status : undefined;
+}
+
+function getErrorStatus(error) {
+  if (!error || typeof error !== 'object') {
+    return undefined;
+  }
+  return parseStatus(error.status || error.statusCode || error.status_code || error.output?.statusCode);
+}
+
+function getResponseStatus(res) {
+  if (!res || typeof res !== 'object') {
+    return undefined;
+  }
+  return parseStatus(res.statusCode || res.status);
+}
+
 function isIgnored(error) {
   if (!(error instanceof Error)) {
     return false;
@@ -101,8 +121,26 @@ function isIgnored(error) {
       return true;
     }
   }
-  const status = error.status || error.statusCode;
-  return typeof status === 'number' && status < 500;
+  return false;
+}
+
+function httpStatusError(status) {
+  const label = http.STATUS_CODES[status] || 'Error';
+  const error = new Error(`HTTP ${status} ${label}`);
+  error.name = 'HttpError';
+  error.status = status;
+  error.statusCode = status;
+  return error;
+}
+
+function markReported(req) {
+  if (req && typeof req === 'object') {
+    req._bugtrackReported = true;
+  }
+}
+
+function wasReported(req) {
+  return Boolean(req && typeof req === 'object' && req._bugtrackReported);
 }
 
 async function report(error, context = {}) {
@@ -111,6 +149,11 @@ async function report(error, context = {}) {
   }
 
   const err = error instanceof Error ? error : new Error(typeof error === 'string' ? error : JSON.stringify(error));
+  const status = parseStatus(context.status) || getErrorStatus(err) || getResponseStatus(context.res);
+
+  if (context.req) {
+    markReported(context.req);
+  }
 
   sdk.withScope(scope => {
     if (context.user) {
@@ -118,6 +161,17 @@ async function report(error, context = {}) {
     }
     if (context.req) {
       scope.setSDKProcessingMetadata({ request: context.req });
+    }
+    if (typeof status === 'number') {
+      scope.setTag('status_code', String(status));
+      scope.setContext('response', {
+        status_code: status,
+        statusCode: status,
+        status,
+      });
+      if (status >= 400 && status < 500) {
+        scope.setLevel('warning');
+      }
     }
     sdk.captureException(err);
   });
@@ -128,7 +182,9 @@ async function report(error, context = {}) {
 function errorHandler(options = {}) {
   return function bugtrackErrorHandler(err, req, res, next) {
     const user = typeof options.getUser === 'function' ? options.getUser(req) : req.user || null;
-    Promise.resolve(report(err, { req, user })).catch(() => {});
+    const status = getErrorStatus(err) || getResponseStatus(res);
+    markReported(req);
+    Promise.resolve(report(err, { req, res, user, status })).catch(() => {});
     next(err);
   };
 }
@@ -137,9 +193,31 @@ function requestHandler() {
   return function bugtrackRequestHandler(req, res, next) {
     req.bugtrack = {
       report(error, extra = {}) {
-        return report(error, { req, user: req.user || null, ...extra });
+        return report(error, { req, res, user: req.user || null, ...extra });
       },
     };
+
+    const captureHttpStatus = () => {
+      if (wasReported(req)) {
+        return;
+      }
+      const status = getResponseStatus(res);
+      if (typeof status !== 'number' || status < 400) {
+        return;
+      }
+      markReported(req);
+      Promise.resolve(
+        report(httpStatusError(status), {
+          req,
+          res,
+          user: req.user || null,
+          status,
+        }),
+      ).catch(() => {});
+    };
+
+    res.on('finish', captureHttpStatus);
+    res.on('close', captureHttpStatus);
     next();
   };
 }
