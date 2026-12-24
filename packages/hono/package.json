@@ -101,7 +101,7 @@
     }
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "4.20250922.0",
+    "@cloudflare/workers-types": "4.20260702.1",
     "@bugtrack-internal/rollup-utils": "11.29.0",
     "@bugtrack/bun": "11.29.0",
     "@bugtrack/cloudflare": "11.29.0",
@@ -109,7 +109,7 @@
     "@bugtrack/deno": "11.29.0",
     "@bugtrack/node": "11.29.0",
     "@types/node": "^20.19.0",
-    "hono": "4.13.26",
+    "hono": "4.13.27",
     "hono-5": "npm:hono@5.0.0-rc.1"
   },
   "scripts": {

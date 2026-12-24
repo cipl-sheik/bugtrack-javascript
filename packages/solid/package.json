@@ -126,7 +126,7 @@
   "devDependencies": {
     "@bugtrack-internal/rollup-utils": "11.29.0",
     "@bugtrack/cloudflare": "11.29.0",
-    "@solidjs/router": "^1.0.0",
+    "@solidjs/router": "^1.0.3",
     "@solidjs/router-2": "npm:@solidjs/router@^2.0.0",
     "@solidjs/testing-library": "0.8.5",
     "@solidjs/web": "^2.0.0",
