@@ -1,0 +1,69 @@
+{
+  "name": "@ciplnew/bugtracking-react",
+  "version": "2.1.0",
+  "description": "Report React exceptions to BugTrack (AppRadar)",
+  "keywords": [
+    "bug",
+    "bugtrack",
+    "bugtracking",
+    "react",
+    "error-boundary",
+    "error-tracking"
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "ajithkumar.a",
+    "email": "ajithkumar.a@colanonline.com"
+  },
+  "type": "module",
+  "main": "./index.js",
+  "module": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js"
+    },
+    "./auto": {
+      "types": "./auto.d.ts",
+      "import": "./auto.js"
+    }
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "auto.js",
+    "auto.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "./auto.js"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@bugtrack/browser": "file:.deps/bugtrack-browser-11.29.0.tgz",
+    "@bugtrack/browser-utils": "file:.deps/bugtrack-browser-utils-11.29.0.tgz",
+    "@bugtrack/conventions": "file:.deps/bugtrack-conventions-0.39.0.tgz",
+    "@bugtrack/core": "file:.deps/bugtrack-core-11.29.0.tgz",
+    "@bugtrack/feedback": "file:.deps/bugtrack-feedback-11.29.0.tgz",
+    "@bugtrack/react": "file:.deps/bugtrack-react-11.29.0.tgz",
+    "@bugtrack/replay": "file:.deps/bugtrack-replay-11.29.0.tgz",
+    "@bugtrack/replay-canvas": "file:.deps/bugtrack-replay-canvas-11.29.0.tgz"
+  },
+  "bundleDependencies": [
+    "@bugtrack/browser",
+    "@bugtrack/browser-utils",
+    "@bugtrack/conventions",
+    "@bugtrack/core",
+    "@bugtrack/feedback",
+    "@bugtrack/react",
+    "@bugtrack/replay",
+    "@bugtrack/replay-canvas"
+  ],
+  "peerDependencies": {
+    "react": ">=17"
+  }
+}
