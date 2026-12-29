@@ -1,6 +1,6 @@
 {
   "name": "@ciplnew/bugtracking-react",
-  "version": "2.1.0",
+  "version": "2.2.2",
   "description": "Report React exceptions to BugTrack (AppRadar)",
   "keywords": [
     "bug",
@@ -19,6 +19,9 @@
   "main": "./index.js",
   "module": "./index.js",
   "types": "./index.d.ts",
+  "bin": {
+    "bugtracking-react": "./setup.mjs"
+  },
   "exports": {
     ".": {
       "types": "./index.d.ts",
@@ -34,6 +37,7 @@
     "index.d.ts",
     "auto.js",
     "auto.d.ts",
+    "setup.mjs",
     "README.md",
     "LICENSE"
   ],

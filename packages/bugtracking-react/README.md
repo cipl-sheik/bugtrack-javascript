@@ -7,11 +7,24 @@ Dashboard: https://appradar.colanapps.in/login
 
 ## Install
 
+Run these two commands in your React project's root folder:
+
 ```bash
 npm install @ciplnew/bugtracking-react
+npx @ciplnew/bugtracking-react setup
 ```
 
-## Setup
+`setup` adds BugTrack to your entry file (`src/main.tsx`, `src/main.jsx`, …) and the BugTrack settings to `.env`. It asks
+for your project token from AppRadar, or pass it with `--key btk_...`. Restart your dev server afterwards.
+
+It also finds apps in a `client/`, `frontend/` or `web/` folder, and writes `.env` to the folder Vite reads it from (the
+`root` or `envDir` in `vite.config`). If it can't find your entry file, pass it with `--entry client/src/main.tsx`.
+
+Uncaught errors, React render crashes, unhandled promise rejections and HTTP 401, 403, 404, 422 and 5xx responses are then
+reported automatically. A 401 from `/auth/me` or `/auth/login` is not reported, since it only means "not logged in" or
+"wrong password". To skip more URLs, set `VITE_BUGTRACK_IGNORE_URLS=/health,/api/v1/ping` in `.env`.
+
+## Manual setup
 
 1. Log in at https://appradar.colanapps.in/login
 2. Create a project and copy the **project token**
@@ -41,7 +54,7 @@ REACT_APP_BUGTRACK_ENVIRONMENT=production
 import '@ciplnew/bugtracking-react/auto';
 ```
 
-That's all. Uncaught errors, React render crashes, unhandled promise rejections and HTTP 401, 403, 404 and 5xx
+That's all. Uncaught errors, React render crashes, unhandled promise rejections and HTTP 401, 403, 404, 422 and 5xx
 responses are reported automatically.
 
 ### Optional: custom fallback UI and options
@@ -79,25 +92,25 @@ try {
 
 ## What is reported
 
-| Event                                     | Reported?            |
-| ----------------------------------------- | -------------------- |
-| React render crash (`BugTrackErrorBoundary`) | Yes               |
-| Uncaught errors and unhandled promises    | Yes, after `init()`  |
-| HTTP 401, 403, 404 and 5xx responses      | Yes, after `init()`  |
-| Manual `report(err)`                      | Yes                  |
+| Event                                        | Reported?           |
+| -------------------------------------------- | ------------------- |
+| React render crash (`BugTrackErrorBoundary`) | Yes                 |
+| Uncaught errors and unhandled promises       | Yes, after `init()` |
+| HTTP 401, 403, 404, 422 and 5xx responses    | Yes, after `init()` |
+| Manual `report(err)`                         | Yes                 |
 
 ## Options
 
-| Option        | Vite env                    | CRA env                          | Default      |
-| ------------- | --------------------------- | -------------------------------- | ------------ |
-| `enabled`     | `VITE_BUGTRACK_ENABLED`     | `REACT_APP_BUGTRACK_ENABLED`     | `false`      |
-| `url`         | `VITE_BUGTRACK_URL`         | `REACT_APP_BUGTRACK_URL`         | —            |
-| `key`         | `VITE_BUGTRACK_KEY`         | `REACT_APP_BUGTRACK_KEY`         | —            |
-| `environment` | `VITE_BUGTRACK_ENVIRONMENT` | `REACT_APP_BUGTRACK_ENVIRONMENT` | `production` |
-| `timeoutMs`   | `VITE_BUGTRACK_TIMEOUT_MS`  | `REACT_APP_BUGTRACK_TIMEOUT_MS`  | `3000`       |
-| `tracesSampleRate` | `VITE_BUGTRACK_TRACES_SAMPLE_RATE` | `REACT_APP_BUGTRACK_TRACES_SAMPLE_RATE` | `1.0` |
-| `failedRequestStatusCodes` | —              | —                                | `[401, 403, 404, [500, 599]]` |
-| `ignore`      | —                           | —                                | `[]`         |
+| Option                     | Vite env                           | CRA env                                 | Default                            |
+| -------------------------- | ---------------------------------- | --------------------------------------- | ---------------------------------- |
+| `enabled`                  | `VITE_BUGTRACK_ENABLED`            | `REACT_APP_BUGTRACK_ENABLED`            | `false`                            |
+| `url`                      | `VITE_BUGTRACK_URL`                | `REACT_APP_BUGTRACK_URL`                | —                                  |
+| `key`                      | `VITE_BUGTRACK_KEY`                | `REACT_APP_BUGTRACK_KEY`                | —                                  |
+| `environment`              | `VITE_BUGTRACK_ENVIRONMENT`        | `REACT_APP_BUGTRACK_ENVIRONMENT`        | `production`                       |
+| `timeoutMs`                | `VITE_BUGTRACK_TIMEOUT_MS`         | `REACT_APP_BUGTRACK_TIMEOUT_MS`         | `3000`                             |
+| `tracesSampleRate`         | `VITE_BUGTRACK_TRACES_SAMPLE_RATE` | `REACT_APP_BUGTRACK_TRACES_SAMPLE_RATE` | `1.0`                              |
+| `failedRequestStatusCodes` | —                                  | —                                       | `[401, 403, 404, 422, [500, 599]]` |
+| `ignore`                   | —                                  | —                                       | `[]`                               |
 
 Every other `@bugtrack/react` option and export is available too, for example performance tracing:
 

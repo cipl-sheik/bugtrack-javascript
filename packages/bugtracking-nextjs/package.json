@@ -1,0 +1,107 @@
+{
+  "name": "@ciplnew/bugtracking-nextjs",
+  "version": "1.0.2",
+  "description": "Report Next.js exceptions to BugTrack (AppRadar)",
+  "keywords": [
+    "bug",
+    "bugtrack",
+    "bugtracking",
+    "nextjs",
+    "next",
+    "error-tracking"
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "ajithkumar.a",
+    "email": "ajithkumar.a@colanonline.com"
+  },
+  "type": "module",
+  "main": "./index.server.js",
+  "module": "./index.server.js",
+  "types": "./index.d.ts",
+  "bin": {
+    "bugtracking-nextjs": "./setup.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "edge": "./index.server.js",
+      "edge-light": "./index.server.js",
+      "worker": "./index.server.js",
+      "workerd": "./index.server.js",
+      "browser": "./index.client.js",
+      "default": "./index.server.js"
+    },
+    "./config": {
+      "types": "./config.d.ts",
+      "default": "./config.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.client.js",
+    "index.server.js",
+    "index.d.ts",
+    "config.cjs",
+    "config.d.ts",
+    "setup.mjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20.19.0 <22.0.0 || >=22.12.0 <23.0.0 || >=23.2.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@bugtrack/browser": "file:.deps/bugtrack-browser-11.29.0.tgz",
+    "@bugtrack/browser-utils": "file:.deps/bugtrack-browser-utils-11.29.0.tgz",
+    "@bugtrack/bundler-plugins": "file:.deps/bugtrack-bundler-plugins-11.29.0.tgz",
+    "@bugtrack/cloudflare": "file:.deps/bugtrack-cloudflare-11.29.0.tgz",
+    "@bugtrack/conventions": "file:.deps/bugtrack-conventions-0.39.0.tgz",
+    "@bugtrack/core": "file:.deps/bugtrack-core-11.29.0.tgz",
+    "@bugtrack/feedback": "file:.deps/bugtrack-feedback-11.29.0.tgz",
+    "@bugtrack/nextjs": "file:.deps/bugtrack-nextjs-11.29.0.tgz",
+    "@bugtrack/node": "file:.deps/bugtrack-node-11.29.0.tgz",
+    "@bugtrack/opentelemetry": "file:.deps/bugtrack-opentelemetry-11.29.0.tgz",
+    "@bugtrack/react": "file:.deps/bugtrack-react-11.29.0.tgz",
+    "@bugtrack/replay": "file:.deps/bugtrack-replay-11.29.0.tgz",
+    "@bugtrack/replay-canvas": "file:.deps/bugtrack-replay-canvas-11.29.0.tgz",
+    "@bugtrack/server-runtime-injection": "file:.deps/bugtrack-server-runtime-injection-11.29.0.tgz",
+    "@bugtrack/server-utils": "file:.deps/bugtrack-server-utils-11.29.0.tgz",
+    "@bugtrack/vercel-edge": "file:.deps/bugtrack-vercel-edge-11.29.0.tgz",
+    "bugtrack": "file:.deps/bugtrack-0.50.0.tgz",
+    "@opentelemetry/api": "^1.9.1",
+    "@rollup/plugin-commonjs": "28.0.1",
+    "glob": "^14.0.6",
+    "magic-string": "~0.30.21",
+    "oxc-parser": "^0.152.0",
+    "rollup": "^4.60.3",
+    "web-vitals": "^6.2.3"
+  },
+  "bundleDependencies": [
+    "@bugtrack/browser",
+    "@bugtrack/browser-utils",
+    "@bugtrack/bundler-plugins",
+    "@bugtrack/cloudflare",
+    "@bugtrack/conventions",
+    "@bugtrack/core",
+    "@bugtrack/feedback",
+    "@bugtrack/nextjs",
+    "@bugtrack/node",
+    "@bugtrack/opentelemetry",
+    "@bugtrack/react",
+    "@bugtrack/replay",
+    "@bugtrack/replay-canvas",
+    "@bugtrack/server-runtime-injection",
+    "@bugtrack/server-utils",
+    "@bugtrack/vercel-edge",
+    "bugtrack"
+  ],
+  "peerDependencies": {
+    "next": "^14.0 || ^15.0.0-rc.0 || ^16.0.0-0",
+    "react": "17.x || 18.x || 19.x"
+  }
+}

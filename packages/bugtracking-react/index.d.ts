@@ -18,8 +18,13 @@ export interface BugTrackConfig extends Omit<BrowserOptions, 'dsn' | 'environmen
   ignore?: Array<string | (new (...args: any[]) => Error)>;
   /** How long `report()` waits for the error to be sent. Defaults to `BUGTRACK_TIMEOUT_MS`, otherwise 3000. */
   timeoutMs?: number;
-  /** HTTP response statuses that are reported. Defaults to `[401, 403, 404, [500, 599]]`. */
+  /** HTTP response statuses that are reported. Defaults to `[401, 403, 404, 422, [500, 599]]`. */
   failedRequestStatusCodes?: Array<number | [number, number]>;
+  /**
+   * Request URLs whose HTTP errors are not reported. Defaults to `BUGTRACK_IGNORE_URLS` (comma-separated).
+   * A 401 from `/auth/me` or `/auth/login` is never reported.
+   */
+  ignoreUrls?: Array<string | RegExp>;
 }
 
 export interface BugTrackUser {

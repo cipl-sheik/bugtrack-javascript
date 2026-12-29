@@ -4,9 +4,44 @@ import { dsnFromBugTrackUrlAndKey } from '@bugtrack/core';
 
 export * from '@bugtrack/react';
 
-export const VERSION = '2.1.0';
+export const VERSION = '2.2.2';
 
-const DEFAULT_FAILED_REQUEST_STATUS_CODES = [401, 403, 404, [500, 599]];
+const DEFAULT_FAILED_REQUEST_STATUS_CODES = [401, 403, 404, 422, [500, 599]];
+
+// A 401 from these is the normal "not logged in" or "wrong password" answer, not a bug.
+const EXPECTED_UNAUTHORIZED_PATHS = /\/auth\/(me|login)\/?$/;
+
+function requestPath(url) {
+  try {
+    return new URL(url, 'http://localhost').pathname;
+  } catch {
+    return String(url || '');
+  }
+}
+
+// Runs before `Dedupe`: otherwise a dropped 401 would still count as the "previous event", and Dedupe would then drop
+// the next real 401 from a different URL, because all HTTP errors with the same status share a message and stack.
+function httpErrorFilterIntegration(ignoreUrls) {
+  return {
+    name: 'BugTrackHttpErrorFilter',
+    processEvent(event) {
+      const url = event.request?.url;
+      const status = event.contexts?.response?.status_code;
+      if (!url || status === undefined) {
+        return event;
+      }
+      const path = requestPath(url);
+      if (status === 401 && EXPECTED_UNAUTHORIZED_PATHS.test(path)) {
+        return null;
+      }
+      if (ignoreUrls.some(pattern => (typeof pattern === 'string' ? url.includes(pattern) : pattern.test(url)))) {
+        return null;
+      }
+      event.fingerprint ??= ['http-client-error', String(status), event.request.method || 'GET', path];
+      return event;
+    },
+  };
+}
 
 let timeoutMs = 3000;
 
@@ -57,9 +92,10 @@ function toUser(user) {
  * Starts BugTrack error reporting. Call once at app startup, before rendering.
  *
  * Options fall back to env vars: `VITE_BUGTRACK_*` (Vite), `REACT_APP_BUGTRACK_*` (Create React App)
- * or `BUGTRACK_*`, for `ENABLED`, `URL`, `KEY`, `DSN`, `ENVIRONMENT`, `TIMEOUT_MS` and `TRACES_SAMPLE_RATE`.
- * Reports uncaught errors, unhandled promise rejections and HTTP 401, 403, 404 and 5xx responses, and traces page loads
- * and navigations. Any other `@bugtrack/react` init option is passed through.
+ * or `BUGTRACK_*`, for `ENABLED`, `URL`, `KEY`, `DSN`, `ENVIRONMENT`, `TIMEOUT_MS`, `TRACES_SAMPLE_RATE` and
+ * `IGNORE_URLS` (comma-separated).
+ * Reports uncaught errors, unhandled promise rejections and HTTP 401, 403, 404, 422 and 5xx responses, and traces
+ * page loads and navigations. Any other `@bugtrack/react` init option is passed through.
  */
 export function init(options = {}) {
   const {
@@ -71,6 +107,10 @@ export function init(options = {}) {
     ignore,
     timeoutMs: timeout,
     failedRequestStatusCodes = DEFAULT_FAILED_REQUEST_STATUS_CODES,
+    ignoreUrls = (readHostEnv('BUGTRACK_IGNORE_URLS') || '')
+      .split(',')
+      .map(entry => entry.trim())
+      .filter(Boolean),
     ...rest
   } = options;
 
@@ -83,21 +123,28 @@ export function init(options = {}) {
     return existingClient;
   }
 
-  const defaultIntegrations = [
-    BugTrack.browserTracingIntegration(),
-    BugTrack.httpClientIntegration({ failedRequestStatusCodes }),
-  ];
   const userIntegrations = rest.integrations;
-  const integrations = Array.isArray(userIntegrations)
-    ? [
-        ...defaultIntegrations.filter(
+  const integrations = sdkDefaults => {
+    const withPackageDefaults = [
+      ...sdkDefaults.filter(integration => integration.name !== 'Dedupe'),
+      BugTrack.browserTracingIntegration(),
+      BugTrack.httpClientIntegration({ failedRequestStatusCodes }),
+      httpErrorFilterIntegration(ignoreUrls),
+      BugTrack.dedupeIntegration(),
+    ];
+    if (typeof userIntegrations === 'function') {
+      return userIntegrations(withPackageDefaults);
+    }
+    if (Array.isArray(userIntegrations)) {
+      return [
+        ...withPackageDefaults.filter(
           integration => !userIntegrations.some(userIntegration => userIntegration.name === integration.name),
         ),
         ...userIntegrations,
-      ]
-    : typeof userIntegrations === 'function'
-      ? defaults => userIntegrations([...defaults, ...defaultIntegrations])
-      : defaultIntegrations;
+      ];
+    }
+    return withPackageDefaults;
+  };
 
   const parsedSampleRate = Number.parseFloat(String(readHostEnv('BUGTRACK_TRACES_SAMPLE_RATE') ?? ''));
 

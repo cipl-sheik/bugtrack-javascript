@@ -1,0 +1,65 @@
+{
+  "name": "@ciplnew/bugtracking-vue",
+  "version": "1.0.2",
+  "description": "Report Vue exceptions to BugTrack (AppRadar)",
+  "keywords": [
+    "bug",
+    "bugtrack",
+    "bugtracking",
+    "vue",
+    "error-handler",
+    "error-tracking"
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "ajithkumar.a",
+    "email": "ajithkumar.a@colanonline.com"
+  },
+  "type": "module",
+  "main": "./index.js",
+  "module": "./index.js",
+  "types": "./index.d.ts",
+  "bin": {
+    "bugtracking-vue": "./setup.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js"
+    }
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "setup.mjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@bugtrack/browser": "file:.deps/bugtrack-browser-11.29.0.tgz",
+    "@bugtrack/browser-utils": "file:.deps/bugtrack-browser-utils-11.29.0.tgz",
+    "@bugtrack/conventions": "file:.deps/bugtrack-conventions-0.39.0.tgz",
+    "@bugtrack/core": "file:.deps/bugtrack-core-11.29.0.tgz",
+    "@bugtrack/feedback": "file:.deps/bugtrack-feedback-11.29.0.tgz",
+    "@bugtrack/replay": "file:.deps/bugtrack-replay-11.29.0.tgz",
+    "@bugtrack/replay-canvas": "file:.deps/bugtrack-replay-canvas-11.29.0.tgz",
+    "@bugtrack/vue": "file:.deps/bugtrack-vue-11.29.0.tgz"
+  },
+  "bundleDependencies": [
+    "@bugtrack/browser",
+    "@bugtrack/browser-utils",
+    "@bugtrack/conventions",
+    "@bugtrack/core",
+    "@bugtrack/feedback",
+    "@bugtrack/replay",
+    "@bugtrack/replay-canvas",
+    "@bugtrack/vue"
+  ],
+  "peerDependencies": {
+    "vue": "2.x || 3.x"
+  }
+}
