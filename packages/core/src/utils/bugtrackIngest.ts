@@ -201,7 +201,7 @@ export function eventToBugTrackTransaction(event: Event): BugTrackPerfTransactio
     spans: event.spans?.slice(0, 200).map(span => ({
       span_id: String(span.span_id || '').slice(0, 64),
       parent_span_id: span.parent_span_id,
-      operation: span.op || '',
+      operation: span.op || 'span',
       description: span.description || '',
       duration_ms: durationMs(span.start_timestamp, span.timestamp),
       status: span.status || 'ok',
