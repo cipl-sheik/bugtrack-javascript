@@ -65,7 +65,7 @@
     "@bugtrack/vue": "11.29.0"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^4.20260519.1",
+    "@cloudflare/workers-types": "^4.20260702.1",
     "@nuxt/nitro-server": "^4.6.4",
     "@nuxt/schema": "^4.6.4",
     "@bugtrack-internal/rollup-utils": "11.29.0",
